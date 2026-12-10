@@ -23,3 +23,5 @@ The open-source packages behind the tutorials:
 - [Flutter Capture Vision](/projects/flutter-capture-vision/) — barcode, MRZ, and document detection on six platforms.
 - [Flutter Lite Camera](/projects/flutter-lite-camera/) — lightweight camera preview and RGB888 frame capture on six platforms.
 - [LiteCam for Python](/projects/python-lite-camera/) — cross-platform camera capture for Windows, Linux, and macOS.
+
+*This site is built with [Hugo](https://gohugo.io/) and the [PaperMod](https://github.com/adityatelange/hugo-PaperMod) theme.*

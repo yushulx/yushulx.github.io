@@ -91,6 +91,15 @@ outputs:
     - HTML
     - RSS
     - JSON
+    - LLMS
+
+outputFormats:
+  LLMS:
+    mediaType: "text/plain"
+    baseName: "llms"
+    isPlainText: true
+    rel: "alternate"
+    noUgly: true
 
 markup:
   goldmark:

@@ -1,0 +1,26 @@
+# {{ site.Title }}
+> {{ site.Params.description }}
+
+This site belongs to Xiao Ling (yushulx): an open-source author and technical content writer. It hosts the packages he builds (Flutter and Python camera, barcode, MRZ, and document-capture tooling) and the engineering notes behind them. Most of his developer tutorials are published on Dynamsoft CodePool.
+
+## Projects
+{{- range where site.RegularPages "Type" "projects" }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Description | default .Summary }}
+{{- end }}
+
+## Articles
+{{- range where site.RegularPages "Type" "posts" }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Summary | plainify | htmlUnescape | truncate 240 }}
+{{- end }}
+
+## Pages
+- [About]({{ "about/" | absURL }}): who Xiao Ling is and what he writes about.
+- [Posts]({{ "posts/" | absURL }}): all articles.
+- [Projects]({{ "projects/" | absURL }}): all open-source packages.
+- [Sitemap]({{ "sitemap.xml" | absURL }}): full URL list.
+- [RSS]({{ "index.xml" | absURL }}): feed of new articles.
+
+## Contact
+- GitHub: https://github.com/yushulx
+- X: https://x.com/yushulx
+- CodePool: https://www.dynamsoft.com/codepool/
