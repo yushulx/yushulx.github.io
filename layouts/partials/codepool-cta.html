@@ -1,0 +1,9 @@
+{{- $campaign := .campaign | default "general" }}
+{{- $title := .title | default "Want the full sample apps?" }}
+{{- $text := .text | default "I publish runnable samples for barcode scanning, MRZ recognition, document capture, document viewing, and web scanning on Dynamsoft CodePool — the code behind these packages, plus working demos you can try in the browser." }}
+{{- $url := printf "https://www.dynamsoft.com/codepool/demos/?utm_source=yushulx.me&utm_medium=referral&utm_campaign=%s" $campaign }}
+<div class="codepool-cta">
+    <p class="cta-title"><strong>{{ $title }}</strong></p>
+    <p>{{ $text }}</p>
+    <a class="cta-button" href="{{ $url }}" target="_blank" rel="noopener">Explore Dynamsoft CodePool →</a>
+</div>

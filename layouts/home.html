@@ -1,0 +1,66 @@
+{{- define "main" }}
+
+<section class="home-hero">
+    <div class="hero-kicker">Technical content writer</div>
+    <h1>Hi, I'm Xiao Ling.</h1>
+    <p class="hero-subtitle">
+        I write developer tutorials about barcode scanning, document capture, MRZ recognition, and camera APIs —
+        200+ published guides across Flutter, Python, C++, JavaScript, .NET, Java, Go, Node.js, and mobile.
+        This site collects the open-source packages I build for those tutorials, and the engineering notes behind them.
+    </p>
+    <div class="hero-actions">
+        <a class="primary" href="/projects/">Browse projects</a>
+        <a href="/posts/">Read the blog</a>
+        <a href="https://github.com/yushulx" target="_blank" rel="noopener">GitHub</a>
+    </div>
+</section>
+
+{{- $projects := where site.RegularPages "Type" "projects" }}
+{{- $projects = where $projects "Params.featured" true }}
+{{- if $projects }}
+<section class="home-section">
+    <div class="section-header">
+        <h2>Projects</h2>
+        <a href="/projects/">All projects →</a>
+    </div>
+    <div class="project-grid">
+        {{- range $projects.ByWeight }}
+        {{- partial "project-card.html" (dict "page" .) }}
+        {{- end }}
+    </div>
+</section>
+{{- end }}
+
+{{- $posts := where site.RegularPages "Type" "posts" }}
+{{- with first 3 $posts }}
+<section class="home-section">
+    <div class="section-header">
+        <h2>Recent posts</h2>
+        <a href="/posts/">All posts →</a>
+    </div>
+    <div class="home-posts">
+        {{- range . }}
+        <article class="post-entry">
+            <header class="entry-header">
+                <h2 class="entry-hint-parent">
+                    {{ .Title }}
+                </h2>
+            </header>
+            <div class="entry-content">
+                <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p>
+            </div>
+            <footer class="entry-footer">
+                <span class="post-meta">{{ .Date | time.Format ":date_long" }} · {{ .ReadingTime }} min read</span>
+            </footer>
+            <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+        </article>
+        {{- end }}
+    </div>
+</section>
+{{- end }}
+
+<section class="home-section">
+    {{- partial "codepool-cta.html" (dict "campaign" "home") }}
+</section>
+
+{{- end }}

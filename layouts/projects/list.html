@@ -1,0 +1,26 @@
+{{- define "main" }}
+
+<header class="page-header">
+    {{- partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+    <div class="post-description">{{ . | markdownify }}</div>
+    {{- end }}
+</header>
+
+{{- with .Content }}
+<div class="post-content md-content">
+    {{- . }}
+</div>
+{{- end }}
+
+{{- $projects := where site.RegularPages "Type" "projects" }}
+{{- if $projects }}
+<div class="project-grid" style="margin-top: 2rem;">
+    {{- range $projects.ByWeight }}
+    {{- partial "project-card.html" (dict "page" .) }}
+    {{- end }}
+</div>
+{{- end }}
+
+{{- end }}

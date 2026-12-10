@@ -1,0 +1,70 @@
+{{- define "main" }}
+
+<article class="post-single">
+    <header class="post-header">
+        {{- partial "breadcrumbs.html" . }}
+        <h1 class="post-title">{{ .Title }}</h1>
+        {{- with .Description }}
+        <div class="post-description">{{ . }}</div>
+        {{- end }}
+
+        <div class="project-detail-meta">
+            {{- with .Params.platforms }}
+            <div class="platform-list">
+                {{- range . }}
+                <span class="platform-badge">{{ . }}</span>
+                {{- end }}
+            </div>
+            {{- end }}
+
+            <div class="project-links">
+                {{- with .Params.github }}
+                <a href="{{ . }}" target="_blank" rel="noopener">GitHub →</a>
+                {{- end }}
+                {{- with .Params.registry }}
+                <a href="{{ . }}" target="_blank" rel="noopener">{{ $.Params.registryLabel | default "Package" }} →</a>
+                {{- end }}
+                {{- with .Params.demo }}
+                <a href="{{ . }}" target="_blank" rel="noopener">Live demo →</a>
+                {{- end }}
+            </div>
+        </div>
+    </header>
+
+    <div class="post-content md-content">
+        {{- .Content }}
+    </div>
+
+    {{- $slug := path.Base .RelPermalink }}
+
+    {{- $posts := where (where site.RegularPages "Type" "posts") "Params.project" $slug }}
+    {{- with $posts }}
+    <section class="home-section">
+        <div class="section-header">
+            <h2>Deep dives</h2>
+        </div>
+        {{- range . }}
+        <article class="post-entry">
+            <header class="entry-header">
+                <h2 class="entry-hint-parent">{{ .Title }}</h2>
+            </header>
+            <div class="entry-content">
+                <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p>
+            </div>
+            <footer class="entry-footer">
+                <span class="post-meta">{{ .Date | time.Format ":date_long" }} · {{ .ReadingTime }} min read</span>
+            </footer>
+            <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+        </article>
+        {{- end }}
+    </section>
+    {{- end }}
+
+    <footer class="post-footer">
+        {{- with .Params.github }}
+        <a class="cta-button" href="{{ . }}" target="_blank" rel="noopener">View source on GitHub →</a>
+        {{- end }}
+    </footer>
+</article>
+
+{{- end }}

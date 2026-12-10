@@ -1,0 +1,255 @@
+/* ---------- Media sizing ---------- */
+
+/* Never let an image outgrow its column, and keep tall screenshots sane on phones. */
+.md-content img,
+.post-content img,
+.post-single img,
+figure img,
+.entry-cover img {
+    max-width: 100%;
+    height: auto;
+}
+
+.entry-cover img {
+    max-height: 420px;
+    object-fit: contain;
+}
+
+@media (max-width: 640px) {
+    .entry-cover img {
+        max-height: 280px;
+    }
+}
+
+video {
+    display: block;
+    margin: 1.5rem auto;
+    width: 100%;
+    max-width: 100%;
+    background: var(--code-block-bg);
+}
+
+/* ---------- Home hero ---------- */
+
+.home-hero {
+    padding: 2.5rem 0 1rem;
+    text-align: center;
+}
+
+.home-hero .hero-kicker {
+    color: var(--secondary);
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+}
+
+.home-hero h1 {
+    font-size: 2.2rem;
+    line-height: 1.25;
+    margin: 0 0 1rem;
+}
+
+.home-hero .hero-subtitle {
+    color: var(--secondary);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 46rem;
+    margin: 0 auto 1.75rem;
+}
+
+.home-hero .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+}
+
+.home-hero .hero-actions a {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.5rem 1.1rem;
+    color: var(--primary);
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+}
+
+.home-hero .hero-actions a:hover {
+    border-color: var(--secondary);
+}
+
+.home-hero .hero-actions a.primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--theme);
+}
+
+/* ---------- Section headers ---------- */
+
+.home-section {
+    margin-top: 3rem;
+}
+
+.home-section .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+
+.home-section .section-header h2 {
+    font-size: 1.35rem;
+    margin: 0;
+}
+
+.home-section .section-header a {
+    color: var(--secondary);
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.home-section .section-header a:hover {
+    color: var(--primary);
+}
+
+/* ---------- Project cards ---------- */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 1.25rem;
+}
+
+.project-card {
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--secondary);
+}
+
+.project-card h2 {
+    font-size: 1.1rem;
+    margin: 0 0 0.5rem;
+}
+
+.project-card h2 a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.project-card .project-summary {
+    color: var(--secondary);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin: 0 0 0.9rem;
+    flex: 1;
+}
+
+.platform-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 1rem;
+}
+
+.platform-badge {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--secondary);
+    font-size: 0.72rem;
+    padding: 0.1rem 0.55rem;
+    white-space: nowrap;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    font-size: 0.85rem;
+}
+
+.project-links a {
+    color: var(--secondary);
+    text-decoration: none;
+}
+
+.project-links a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+/* ---------- Project detail page ---------- */
+
+.project-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 1rem 0 1.75rem;
+}
+
+.project-detail-meta .project-links {
+    margin-left: auto;
+}
+
+/* ---------- CodePool CTA box ---------- */
+
+.codepool-cta {
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
+    margin: 2rem 0;
+}
+
+.codepool-cta .cta-title {
+    margin: 0 0 0.4rem;
+    font-size: 1rem;
+}
+
+.codepool-cta p {
+    color: var(--secondary);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin: 0 0 0.8rem;
+}
+
+.codepool-cta a.cta-button {
+    display: inline-block;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.35rem 0.9rem;
+    color: var(--primary);
+    font-size: 0.88rem;
+    text-decoration: none;
+}
+
+.codepool-cta a.cta-button:hover {
+    border-color: var(--primary);
+}
+
+/* ---------- Post list entries (home) ---------- */
+
+.home-posts .post-entry {
+    border-top: 1px solid var(--border);
+}
+
+.home-posts .post-entry:first-child {
+    border-top: none;
+}
+
+@media (max-width: 640px) {
+    .home-hero h1 {
+        font-size: 1.7rem;
+    }
+}

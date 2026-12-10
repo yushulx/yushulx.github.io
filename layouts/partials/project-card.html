@@ -1,0 +1,21 @@
+{{- $page := .page }}
+<article class="project-card">
+    <h2><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h2>
+    <p class="project-summary">{{ $page.Description | default $page.Summary }}</p>
+    {{- with $page.Params.platforms }}
+    <div class="platform-list">
+        {{- range . }}
+        <span class="platform-badge">{{ . }}</span>
+        {{- end }}
+    </div>
+    {{- end }}
+    <div class="project-links">
+        {{- with $page.Params.github }}
+        <a href="{{ . }}" target="_blank" rel="noopener">GitHub</a>
+        {{- end }}
+        {{- with $page.Params.registry }}
+        <a href="{{ . }}" target="_blank" rel="noopener">{{ $page.Params.registryLabel | default "Package" }}</a>
+        {{- end }}
+        <a href="{{ $page.RelPermalink }}">Details →</a>
+    </div>
+</article>
