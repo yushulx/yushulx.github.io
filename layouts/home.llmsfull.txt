@@ -1,0 +1,25 @@
+# Xiao Ling — Flutter Barcode, MRZ & Camera Tutorials (full text)
+> {{ site.Params.description }}
+
+Author: Xiao Ling (https://github.com/yushulx). Technical content writer covering barcode scanning, MRZ recognition, document capture, and camera APIs. Most tutorials are published on Dynamsoft CodePool (https://www.dynamsoft.com/codepool/).
+
+{{- range where site.RegularPages "Type" "projects" }}
+{{ printf "\n---\n" }}
+## {{ .Title }}
+URL: {{ .Permalink }}
+{{ with .Description }}Summary: {{ . }}
+{{ end }}{{ $plats := "" }}{{ range $i, $p := (.Params.platforms | default slice) }}{{ if $i }}{{ $plats = printf "%s, %s" $plats $p }}{{ else }}{{ $plats = $p }}{{ end }}{{ end }}{{ with $plats }}Platforms: {{ . }}
+{{ end }}{{ with .Params.github }}Code: {{ . }}
+{{ end }}{{ with .Params.registry }}Package: {{ . }}
+{{ end }}
+{{ .Plain }}
+{{- end }}
+{{- range where site.RegularPages "Type" "posts" }}
+{{ printf "\n---\n" }}
+## {{ .Title }}
+URL: {{ .Permalink }}
+Published: {{ .PublishDate.Format "2006-01-02" }} | Updated: {{ .Lastmod.Format "2006-01-02" }}
+{{ with .Summary }}Summary: {{ . | plainify | htmlUnescape }}{{ end }}
+
+{{ .Plain }}
+{{- end }}

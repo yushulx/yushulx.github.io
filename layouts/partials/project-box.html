@@ -1,0 +1,19 @@
+{{- with .Params.project }}
+{{- with site.GetPage (printf "/projects/%s" .) }}
+{{- $proj := . }}
+<section class="project-box">
+  <h2>The project behind this article</h2>
+  <p><a href="{{ $proj.RelPermalink }}"><strong>{{ $proj.Title }}</strong></a> — {{ $proj.Description | plainify }}</p>
+  {{- with $proj.Params.platforms }}
+  <div class="platform-list">
+    {{- range . }}<span class="platform-badge">{{ . }}</span>{{ end }}
+  </div>
+  {{- end }}
+  <p class="project-links">
+    {{- with $proj.Params.github }}<a href="{{ . }}" target="_blank" rel="noopener">GitHub →</a>{{ end }}
+    {{- with $proj.Params.registry }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $proj.Params.registryLabel | default "Package" }} →</a>{{ end }}
+    <a href="{{ $proj.RelPermalink }}">Project page →</a>
+  </p>
+</section>
+{{- end }}
+{{- end }}

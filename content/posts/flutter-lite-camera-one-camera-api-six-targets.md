@@ -2,8 +2,21 @@
 title: "Building flutter_lite_camera: One Camera API for Six Flutter Targets"
 date: 2026-12-09
 summary: "How a lightweight camera plugin renders zero-copy previews on desktop, mobile, and web — and returns RGB888 frames on demand for any recognition SDK."
+description: "How a lightweight camera plugin renders zero-copy previews on desktop, mobile, and web — and returns RGB888 frames on demand for any recognition SDK."
+lastmod: 2026-12-11
 tags: ["flutter", "camera", "plugin", "dynamsoft"]
 project: flutter-lite-camera
+faqs:
+  - q: "Does flutter_lite_camera work where Flutter's official camera plugin does not?"
+    a: "Yes. The official camera plugin covers Android, iOS, and the web; this plugin adds Windows, Linux, and macOS behind the same API, so one camera code path runs on all six Flutter targets."
+  - q: "How does the preview avoid copying frames through Dart?"
+    a: "Each platform registers a native texture (Media Foundation, V4L2, AVFoundation, Camera2, or a getUserMedia video element) that Flutter's compositor samples directly. Dart only sees a texture id; captureFrame() copies exactly one RGB888 frame on demand."
+  - q: "Is the requested resolution guaranteed?"
+    a: "No — setResolution()/setResolutionPreset() is a request. The platform picks the closest supported size, and getWidth()/getHeight() report the actual negotiated size. Request at least 1080p for MRZ recognition."
+  - q: "What permissions do I need per platform?"
+    a: "Android: CAMERA permission in AndroidManifest.xml (runtime request is automatic). iOS: NSCameraUsageDescription in Info.plist. macOS: com.apple.security.device.camera entitlement. Web: HTTPS or localhost. Windows/Linux: nothing beyond the desktop toolchain."
+  - q: "Which recognition SDKs can consume its frames?"
+    a: "Any decoder that accepts an RGB888 buffer plus geometry and rotation — flutter_barcode_sdk, flutter_capture_vision, or a custom OpenCV pipeline via FFI."
 cover:
   image: "/images/lite-camera-preview.jpg"
   alt: "flutter_lite_camera preview app capturing frames for barcode decoding"
@@ -11,11 +24,15 @@ cover:
   relative: false
 ---
 
+{{< tldr >}}
+`flutter_lite_camera` is a lightweight Flutter camera plugin for **all six targets** — Android, iOS, web, Windows, Linux, and macOS — including the desktop platforms Flutter's official [camera plugin](https://pub.dev/packages/camera) does not cover. It renders a zero-copy native-texture preview and returns single **RGB888 frames** on demand (`captureFrame()`), ready to feed a barcode, MRZ, or OpenCV pipeline.
+{{< /tldr >}}
+
 Flutter's official camera plugin is excellent — on Android, iOS, and the web. On Windows, Linux, and macOS it has never shipped a camera implementation, which means a scanner app that has to run on all six Flutter targets cannot be built on the official plugin alone.
 
 That gap is why I wrote **[flutter_lite_camera](https://github.com/yushulx/flutter_lite_camera)**: a camera plugin built around the two jobs a recognition app actually has — show a live preview, and hand the recognition SDK a clean RGB frame when it asks for one. It is deliberately not a camera *app* plugin: no filters, no gallery, no capture modes. Just preview and frames.
 
-## The contract: preview is a texture, frames are pixels
+## How does preview avoid copying frames through Dart?
 
 The API is small, and the split between the two jobs is the whole design:
 
@@ -54,7 +71,7 @@ Two details worth calling out, because they are where a camera plugin lives or d
 
 **Rotation is platform-specific, and it is real.** Desktop cameras expose frames in window orientation, so desktop backends report `0`. Phones do not: the capture pipeline hands you landscape frames from a portrait device, so `getRotation()` returns 90 on iOS in portrait. The plugin exposes the angle rather than silently fixing it, because both the preview widget and the decoded barcode coordinates must be rotated by the same value — that is what keeps an annotation overlay aligned with the code it drew.
 
-## Resolution: negotiate, don't fail
+## What resolution do you actually get?
 
 `setResolution()` is a request, not a command. Camera hardware supports a discrete set of formats, and demanding an unsupported 1280×720 would fail on half the devices in the field. The plugin queries the platform and picks the closest supported size; `getWidth()` / `getHeight()` report the actual result.
 
@@ -91,7 +108,7 @@ if (devices.isNotEmpty) {
 }
 ```
 
-## Feeding a recognition SDK
+## How do you feed frames into a recognition SDK?
 
 The plugin's reason to exist is this loop — preview on screen, frames into a decoder:
 

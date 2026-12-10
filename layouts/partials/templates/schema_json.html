@@ -1,0 +1,76 @@
+{{- /* Custom structured data: Person entity, SoftwareApplication for projects, BlogPosting for posts. */}}
+{{- $base := strings.TrimSuffix "/" site.BaseURL }}
+{{- $home := site.Home.Permalink }}
+{{- $personID := printf "%s#person" $base }}
+{{- $orgID := printf "%s#org" $base }}
+{{- $webID := printf "%s#website" $base }}
+{{- $personRef := dict "@type" "Person" "@id" $personID }}
+{{- $orgRef := dict "@type" "Organization" "@id" $orgID }}
+{{- $webRef := dict "@type" "WebSite" "@id" $webID }}
+{{- $sameAs := slice "https://github.com/yushulx" }}
+{{- $desc := (.Description | default .Summary | plainify) }}
+{{- $img := "" }}
+{{- with .Params.cover.image }}{{ $img = . | absURL }}{{ end }}
+{{- $dateFmt := "2006-01-02T15:04:05-07:00" }}
+
+{{- if .IsHome }}
+{{- $person := dict "@type" "Person" "@id" $personID "name" site.Params.author "url" $home "jobTitle" "Technical content writer" "description" site.Params.description "sameAs" $sameAs "knowsAbout" (slice "Barcode scanning" "QR code recognition" "MRZ recognition" "Passport scanning" "Document capture" "Camera APIs" "Flutter" "Python") }}
+{{- $org := dict "@type" "Organization" "@id" $orgID "name" site.Title "url" $home "logo" (dict "@type" "ImageObject" "url" (absURL "favicon.ico")) "sameAs" $sameAs }}
+{{- $website := dict "@type" "WebSite" "@id" $webID "url" $home "name" site.Title "description" site.Params.description "inLanguage" "en" "publisher" $orgRef "author" $personRef }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice $person $org $website) | jsonify | safeJS }}</script>
+{{- else }}
+{{- /* BreadcrumbList */}}
+{{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" site.Title "item" $home) }}
+{{- if eq .Kind "page" }}
+  {{- if in (slice "posts" "projects") .Type }}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" .Parent.Title "item" .Parent.Permalink) }}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink) }}
+  {{- else }}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) }}
+  {{- end }}
+{{- else if eq .Kind "section" }}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) }}
+{{- else if eq .Kind "term" }}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" "Tags" "item" (absURL "tags/")) }}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink) }}
+{{- else if eq .Kind "taxonomy" }}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) }}
+{{- end }}
+{{- $breadcrumb := dict "@type" "BreadcrumbList" "itemListElement" $crumbs }}
+
+{{- $main := dict "@type" "WebPage" "@id" .Permalink "url" .Permalink "name" .Title "inLanguage" "en" "isPartOf" $webRef }}
+{{- if eq .RelPermalink "/about/" }}
+  {{- $main = dict "@type" "ProfilePage" "@id" (printf "%s#profile" .Permalink) "url" .Permalink "name" "About Xiao Ling" "inLanguage" "en" "mainEntity" $personRef "isPartOf" $webRef }}
+{{- else if and (eq .Kind "page") (eq .Type "posts") }}
+  {{- $main = dict "@type" "BlogPosting" "@id" (printf "%s#article" .Permalink) "headline" (.Title | plainify) "name" (.Title | plainify) "description" $desc "url" .Permalink "inLanguage" "en" "articleSection" .Section "keywords" (.Params.tags | default slice) "wordCount" .WordCount "datePublished" (.PublishDate.Format $dateFmt) "dateModified" (.Lastmod.Format $dateFmt) "author" $personRef "publisher" $orgRef "mainEntityOfPage" $webRef "isPartOf" $webRef }}
+  {{- with $img }}{{ $main = merge $main (dict "image" $img) }}{{ end }}
+{{- else if and (eq .Kind "page") (eq .Type "projects") }}
+  {{- $osList := "" }}
+  {{- range $i, $p := (.Params.platforms | default slice) }}{{ if $i }}{{ $osList = printf "%s, %s" $osList $p }}{{ else }}{{ $osList = $p }}{{ end }}{{ end }}
+  {{- $main = dict "@type" "SoftwareApplication" "@id" (printf "%s#software" .Permalink) "name" (.Title | plainify) "description" $desc "url" .Permalink "applicationCategory" "DeveloperApplication" "operatingSystem" $osList "inLanguage" "en" "datePublished" (.PublishDate.Format $dateFmt) "dateModified" (.Lastmod.Format $dateFmt) "author" $personRef "publisher" $orgRef "isPartOf" $webRef }}
+  {{- with $img }}{{ $main = merge $main (dict "image" $img) }}{{ end }}
+  {{- with .Params.github }}{{ $main = merge $main (dict "codeRepository" .) }}{{ end }}
+  {{- with .Params.registry }}{{ $main = merge $main (dict "downloadUrl" .) }}{{ end }}
+  {{- if eq (.Params.license | default "") "MIT" }}{{ $main = merge $main (dict "license" "https://opensource.org/licenses/MIT") }}{{ end }}
+{{- else if in (slice "section" "term") .Kind }}
+  {{- $items := slice }}
+  {{- range $i, $p := .Pages }}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "name" ($p.Title | plainify) "url" $p.Permalink) }}
+  {{- end }}
+  {{- $main = dict "@type" "CollectionPage" "@id" .Permalink "url" .Permalink "name" (.Title | plainify) "description" $desc "inLanguage" "en" "isPartOf" $webRef "mainEntity" (dict "@type" "ItemList" "numberOfItems" (len $items) "itemListElement" $items) }}
+{{- end }}
+
+{{- if eq .Kind "404" }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice $main) | jsonify | safeJS }}</script>
+{{- else }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice $main $breadcrumb) | jsonify | safeJS }}</script>
+{{- end }}
+
+{{- with .Params.faqs }}
+{{- $questions := slice }}
+{{- range . }}
+  {{- $questions = $questions | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" (.a | markdownify | plainify))) }}
+{{- end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "FAQPage" "mainEntity" $questions | jsonify | safeJS }}</script>
+{{- end }}
+{{- end }}

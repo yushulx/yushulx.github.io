@@ -6,12 +6,12 @@ enableRobotsTXT: true
 buildDrafts: false
 buildFuture: false
 enableEmoji: true
+enableGitInfo: true
 
 pagination:
   pagerSize: 10
 
 taxonomies:
-  category: categories
   tag: tags
 
 menu:
@@ -58,7 +58,7 @@ params:
   ShowBreadCrumbs: true
   ShowCodeCopyButtons: true
   ShowToc: true
-  TocOpen: false
+  TocOpen: true
   ShowWordCount: false
   disableSpecial1stPost: true
   disableScrollToTop: false
@@ -72,8 +72,6 @@ params:
   socialIcons:
     - name: github
       url: https://github.com/yushulx
-    - name: x
-      url: https://x.com/yushulx
     - name: rss
       url: /index.xml
   fuseOpts:
@@ -92,11 +90,18 @@ outputs:
     - RSS
     - JSON
     - LLMS
+    - LLMSFULL
 
 outputFormats:
   LLMS:
     mediaType: "text/plain"
     baseName: "llms"
+    isPlainText: true
+    rel: "alternate"
+    noUgly: true
+  LLMSFULL:
+    mediaType: "text/plain"
+    baseName: "llms-full"
     isPlainText: true
     rel: "alternate"
     noUgly: true

@@ -11,7 +11,26 @@ registry: "https://pypi.org/project/lite-camera/"
 registryLabel: "PyPI"
 license: "MIT"
 platforms: ["Windows", "Linux", "macOS"]
+lastmod: 2026-12-11
+cover:
+  image: "/images/litecam-pipeline.png"
+  alt: "LiteCam pipeline: native capture backends feeding PyCamera.captureFrame() and PyWindow"
+  caption: "One frame API, three native backends, any consumer — OpenCV, a barcode SDK, or the built-in preview window."
+  relative: false
+faqs:
+  - q: "How do I install LiteCam for Python?"
+    a: "pip install lite-camera (PyPI). It is a CPython extension over a C++ capture library; no OpenCV installation is required for capture."
+  - q: "Which platforms and camera backends are supported?"
+    a: "Windows via DirectShow, Linux via V4L2, and macOS via AVFoundation — all behind the same PyCamera API (open, getDeviceList, setResolution, captureFrame, getWidth/getHeight, release)."
+  - q: "What does captureFrame() return?"
+    a: "A (width, height, size, data) tuple: data is row-major RGB888 bytes ready for OpenCV (wrap with numpy and convert RGB to BGR) or for a barcode, OCR, or capture-vision SDK. The built-in PyWindow shows frames live and can draw contours and text."
+  - q: "When should I use LiteCam instead of OpenCV VideoCapture?"
+    a: "When you need raw RGB frames for a recognition pipeline with a thin capture layer that behaves the same on Windows, Linux, and macOS, without pulling OpenCV in just for capture. The two compose: LiteCam captures, OpenCV processes."
 ---
+
+{{< tldr >}}
+`lite-camera` is a small CPython extension for grabbing **RGB frames from a camera on Windows, Linux, and macOS** (DirectShow / V4L2 / AVFoundation) behind one API — no OpenCV installation required. `captureFrame()` returns raw RGB888 bytes for OpenCV or any recognition SDK, and a built-in preview window (`PyWindow`) shows frames live. Install: `pip install lite-camera`.
+{{< /tldr >}}
 
 **`lite-camera` is a small CPython extension for grabbing RGB frames from a camera and putting them on screen — on Windows (DirectShow), Linux (V4L2), and macOS (AVFoundation).** No OpenCV installation required, no global dependency tree; `captureFrame()` returns the pixel buffer and you take it from there.
 

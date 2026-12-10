@@ -2,8 +2,21 @@
 title: "How I Built flutter_barcode_sdk: One Flutter Codebase, Six Platforms"
 date: 2026-12-08
 summary: "The architecture behind a six-platform Flutter barcode plugin: federated packages, a MethodChannel contract, C++ desktop shims, and a self-hosted WASM build for the web."
+description: "The architecture behind a six-platform Flutter barcode plugin: federated packages, a MethodChannel contract, C++ desktop shims, and a self-hosted WASM build for the web."
+lastmod: 2026-12-11
 tags: ["flutter", "barcode", "plugin", "dynamsoft"]
 project: flutter-barcode-sdk
+faqs:
+  - q: "Which platforms does flutter_barcode_sdk support?"
+    a: "Android, iOS, web, Windows, Linux, and macOS — behind one Dart API (`decodeFile()` / `decodeImageBuffer()`), with each platform's native Dynamsoft Barcode Reader SDK bound underneath."
+  - q: "Does the plugin open the camera itself?"
+    a: "No. It is camera-agnostic: it decodes image files and raw pixel buffers (bytes plus width, height, stride, pixel format, rotation), so it composes with any camera plugin — including flutter_lite_camera on the same six platforms."
+  - q: "Do I need a Dynamsoft license?"
+    a: "Yes. The plugin wraps the Dynamsoft Barcode Reader SDKs, so you call `setLicense()` with a license key; a 30-day trial is available from Dynamsoft."
+  - q: "Why is the package split into eight pub packages?"
+    a: "pub.dev caps a single package at 100 MB, and all six platforms' native libraries cannot fit in one. The facade endorses one implementation package per platform, so each stays publishable and releases independently."
+  - q: "What causes macOS InitSettings error -10030?"
+    a: "The Dynamsoft engine resolves its Templates/ and Models/ resource folders relative to its own location, and a Flutter plugin cannot copy them into the host app's bundle. The fix is a documented `post_install` snippet in the app's Podfile that adds a 'Copy Dynamsoft Resources' build phase — see the macOS package README."
 cover:
   image: "/images/barcode-example.jpg"
   alt: "The flutter_barcode_sdk example app decoding barcodes from an image"
@@ -11,13 +24,17 @@ cover:
   relative: false
 ---
 
+{{< tldr >}}
+`flutter_barcode_sdk` gives Flutter apps **one Dart API for 1D and 2D barcode recognition on Android, iOS, web, Windows, Linux, and macOS**. It is a federated plugin: each platform's native Dynamsoft Barcode Reader SDK sits behind a single `decodeFile()` / `decodeImageBuffer()` contract, the plugin itself opens no camera, and a Dynamsoft license key (trial available) is required.
+{{< /tldr >}}
+
 Flutter is a wonderful place to build a barcode scanner app — until you ship it to a desktop or a browser. The camera and scanning plugins that make mobile pleasant tend to stop at the mobile boundary: Android and iOS get first-class support, while Windows, Linux, macOS, and the web are left with partial implementations or nothing at all.
 
 That gap is why I built **[flutter_barcode_sdk](https://github.com/yushulx/flutter_barcode_sdk)**. It gives Flutter developers a single Dart API for barcode recognition on **Android, iOS, web, Windows, Linux, and macOS**. This article is about how it is built — the package architecture, the platform bindings, and the decisions that made "one codebase, six platforms" survive contact with reality.
 
 It was also the first package of a family. Once barcodes worked on six platforms, the next request was unavoidable: passports and document capture. That became [flutter_capture_vision](/posts/flutter-capture-vision-from-barcodes-to-passports/), built on the same architecture — but that is a story for the next article.
 
-## The problem: one app, six targets
+## What problem does one Flutter codebase have to solve?
 
 A barcode scanner is a solved problem per platform. The trouble is that "per platform" is doing a lot of work in that sentence: each target ships its own scanning SDK, its own threading rules, its own permission model, and its own way of handing you a frame buffer.
 
@@ -42,7 +59,7 @@ One `FlutterBarcodeSdk` instance, one `decodeImageBuffer()` call, six builds. Th
 
 ## The architecture: a federated plugin
 
-The package is not one package. It is a monorepo of **eight pub packages**, following the same federated-plugin pattern Flutter uses for its own `camera` package:
+The package is not one package. It is a monorepo of **eight pub packages**, following the same [federated-plugin pattern](https://docs.flutter.dev/packages-and-plugins/developing-packages#federated-plugins) Flutter uses for its own `camera` package:
 
 | Package | Role |
 | --- | --- |
@@ -136,7 +153,7 @@ The beauty of a federated plugin is that each shim is small, boring, and idiomat
 
 **Web** is Dart JS interop end to end: the package ships the Dynamsoft capture-vision bundle as assets, awaits its initialization, and calls `decode()` with the frame's `ImageData`. The only web requirement is serving over HTTPS or `localhost`, because the WASM module needs a secure context.
 
-## One API, six cameras
+## How do you feed camera frames into the decoder?
 
 The plugin deliberately does **not** open cameras. It decodes *files* and *buffers*. That decision has a big consequence: the plugin composes with whatever camera implementation your app already uses — including Flutter's mobile `camera` plugin, and including my own [flutter_lite_camera](/projects/flutter-lite-camera/), which provides preview and RGB888 frame capture on the same six platforms.
 
@@ -170,7 +187,7 @@ final results = await reader.decodeImageBuffer(
 
 That is the whole integration. No platform branching, no conditional imports, no different build steps — the same code runs on a Windows kiosk, an Android tablet, and a Chrome tab.
 
-## What it decodes
+## Which barcode symbologies are supported?
 
 The plugin exposes the full Dynamsoft Barcode Reader symbology set:
 

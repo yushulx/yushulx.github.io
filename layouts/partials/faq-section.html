@@ -1,0 +1,9 @@
+{{- with .Params.faqs }}
+<section class="faq-section" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">FAQ</h2>
+  {{- range . }}
+  <h3>{{ .q }}</h3>
+  <div class="faq-a">{{ .a | markdownify }}</div>
+  {{- end }}
+</section>
+{{- end }}

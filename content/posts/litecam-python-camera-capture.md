@@ -2,8 +2,19 @@
 title: "LiteCam for Python: Native Camera Capture on Windows, Linux, and macOS"
 date: 2026-12-10
 summary: "A small CPython extension that grabs RGB frames from a camera and puts them on screen — DirectShow, V4L2, and AVFoundation behind one API, ready for OpenCV or a barcode SDK."
+description: "A small CPython extension that grabs RGB frames from a camera and puts them on screen — DirectShow, V4L2, and AVFoundation behind one API, ready for OpenCV or a barcode SDK."
+lastmod: 2026-12-11
 tags: ["python", "camera", "opencv"]
 project: python-lite-camera
+faqs:
+  - q: "LiteCam or OpenCV for Python camera capture?"
+    a: "Use LiteCam when you need raw RGB frames for a recognition SDK with a small capture layer and a plain preview window, identically on Windows, Linux, and macOS. Use OpenCV when you need its image processing anyway; the two compose well (LiteCam captures, OpenCV processes)."
+  - q: "Which platforms and backends are supported?"
+    a: "Windows (DirectShow), Linux (V4L2), and macOS (AVFoundation), behind one PyCamera API."
+  - q: "What format does captureFrame() return?"
+    a: "A (width, height, size, data) tuple where data is row-major RGB888 bytes. Wrap it with numpy.frombuffer(...).reshape(height, width, 3) for OpenCV, remembering to convert RGB to BGR for OpenCV."
+  - q: "How do I install it?"
+    a: "pip install lite-camera (PyPI). No OpenCV installation is required for capture."
 cover:
   image: "/images/litecam-pipeline.png"
   alt: "LiteCam capture pipeline: DirectShow, V4L2, and AVFoundation feed PyCamera.captureFrame(), which returns RGB888 frames to OpenCV or a barcode SDK"
@@ -11,11 +22,15 @@ cover:
   relative: false
 ---
 
+{{< tldr >}}
+LiteCam (`pip install lite-camera`) is a small CPython extension that captures **RGB888 frames from a camera on Windows (DirectShow), Linux (V4L2), and macOS (AVFoundation)** behind one API — no OpenCV required for the capture part. `captureFrame()` returns raw `(width, height, size, data)` bytes ready for OpenCV or a barcode/MRZ SDK, and a built-in `PyWindow` preview helps debug a scanning pipeline live.
+{{< /tldr >}}
+
 `pip install opencv-python` gives you `cv2.VideoCapture` and a lot of convenience — along with a heavy dependency graph, an opaque backend selection, and GUI windows that behave differently on every desktop. For quick experiments that is fine. For a recognition pipeline that needs *one clean RGB frame per request*, a camera abstraction that thin is both more than you want and less than you need.
 
 **[LiteCam for Python](https://github.com/yushulx/python-lite-camera)** is the alternative: a small CPython extension over a C++ camera library (`litecam`), giving you RGB frames and a plain preview window on **Windows, Linux, and macOS** — without pulling OpenCV in for the capture part.
 
-## What it is
+## What is LiteCam for Python?
 
 LiteCam is a thin wrapper over a C++ library that talks to each platform's native capture API:
 
@@ -25,9 +40,7 @@ LiteCam is a thin wrapper over a C++ library that talks to each platform's nativ
 | Linux | V4L2 |
 | macOS | AVFoundation |
 
-The Python package ships as `lite-camera` on PyPI and exposes two objects: `PyCamera` for capture and `PyWindow` for display.
-
-{{< figure src="/images/litecam-pipeline.png" alt="LiteCam pipeline: native capture backends feeding PyCamera.captureFrame() and PyWindow" caption="One frame API, three native backends, any consumer — OpenCV, a barcode SDK, or the built-in preview window." >}}
+The Python package ships as `lite-camera` on PyPI and exposes two objects: `PyCamera` for capture and `PyWindow` for display. (The pipeline diagram is the cover image at the top of this article.)
 
 ## The API
 
@@ -74,7 +87,7 @@ if camera.open(0):
     camera.release()
 ```
 
-## The frame format
+## What format does captureFrame() return?
 
 `captureFrame()` returns a tuple, not an image object:
 
@@ -124,7 +137,7 @@ python setup.py sdist       # source distribution
 
 The extension links the `litecam` C++ library, which lives next to the other native capture code in the `cmake-cpp-barcode-qrcode-mrz` repository. Building requires the platform's C++ toolchain — MSVC on Windows, a normal `build-essential` setup on Linux, Xcode command-line tools on macOS.
 
-## When to use it — and when not to
+## When should you use LiteCam instead of OpenCV?
 
 Use LiteCam when:
 

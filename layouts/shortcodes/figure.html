@@ -1,0 +1,12 @@
+{{- /* Figure with intrinsic dimensions for static images (avoids layout shift). */}}
+{{- $src := .Get "src" }}
+{{- $alt := .Get "alt" }}
+{{- $caption := .Get "caption" }}
+{{- $link := .Get "link" }}
+{{- $title := .Get "title" }}
+<figure>
+  {{- if $link }}<a href="{{ $link }}">{{ end }}
+  <img src="{{ $src }}"{{ with $alt }} alt="{{ . }}"{{ end }}{{ with $title }} title="{{ . }}"{{ end }} decoding="async" loading="lazy"{{ if strings.HasPrefix $src "/" }}{{ if fileExists (printf "static%s" $src) }}{{ with imageConfig (printf "static%s" $src) }} width="{{ .Width }}" height="{{ .Height }}"{{ end }}{{ end }}{{ end }}>
+  {{- if $link }}</a>{{ end }}
+  {{- with $caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

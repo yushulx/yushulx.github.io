@@ -35,6 +35,8 @@
         {{- .Content }}
     </div>
 
+    {{- partial "faq-section.html" . }}
+
     {{- $slug := path.Base .RelPermalink }}
 
     {{- $posts := where (where site.RegularPages "Type" "posts") "Params.project" $slug }}
@@ -59,6 +61,9 @@
         {{- end }}
     </section>
     {{- end }}
+
+    {{- partial "codepool-cta.html" (dict "campaign" (printf "project-%s" (path.Base .RelPermalink))) }}
+    {{- partial "author-box.html" . }}
 
     <footer class="post-footer">
         {{- with .Params.github }}

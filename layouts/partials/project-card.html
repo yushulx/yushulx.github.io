@@ -1,5 +1,10 @@
 {{- $page := .page }}
 <article class="project-card">
+    {{- with $page.Params.cover.image }}
+    <a class="project-card-cover" href="{{ $page.RelPermalink }}" aria-label="{{ $page.Title }} screenshot">
+        <img src="{{ . }}" alt="{{ $page.Params.cover.alt | default $page.Title }}" loading="lazy" decoding="async">
+    </a>
+    {{- end }}
     <h2><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h2>
     <p class="project-summary">{{ $page.Description | default $page.Summary }}</p>
     {{- with $page.Params.platforms }}
@@ -15,6 +20,9 @@
         {{- end }}
         {{- with $page.Params.registry }}
         <a href="{{ . }}" target="_blank" rel="noopener">{{ $page.Params.registryLabel | default "Package" }}</a>
+        {{- end }}
+        {{- with $page.Params.demo }}
+        <a href="{{ . }}" target="_blank" rel="noopener">Live demo</a>
         {{- end }}
         <a href="{{ $page.RelPermalink }}">Details →</a>
     </div>

@@ -2,14 +2,31 @@
 title: "From Barcodes to Passports: flutter_capture_vision and the Architecture Behind It"
 date: 2026-12-10
 summary: "How the six-platform barcode plugin grew MRZ recognition and document detection: one Capture Vision router, three tasks, and the same federated Flutter architecture."
+description: "How the six-platform barcode plugin grew MRZ recognition and document detection: one Capture Vision router, three tasks, and the same federated Flutter architecture."
+lastmod: 2026-12-11
 tags: ["flutter", "mrz", "document", "barcode", "dynamsoft"]
 project: flutter-capture-vision
+faqs:
+  - q: "Should I use flutter_capture_vision or flutter_barcode_sdk?"
+    a: "Use flutter_barcode_sdk for barcode scanning only (smallest bundle). Use flutter_capture_vision when you also need passport/ID MRZ recognition or document boundary detection. They are siblings on the same six platforms, not alternatives."
+  - q: "Which MRZ formats are supported?"
+    a: "TD3 passports (two lines of 44 characters), TD1 ID cards (three lines of 30), and TD2 (two lines of 36). Fields such as document number and date of birth come back parsed, with check digits validated by the parser."
+  - q: "What camera resolution do I need for MRZ?"
+    a: "At least 1080p. A 640x480 feed is not enough because MRZ characters are only a few pixels tall at that size. Request the highest preset and verify the negotiated size with getWidth()/getHeight()."
+  - q: "What are the platform requirements?"
+    a: "iOS 16+ (the MRZ models set the floor) and Android minSdkVersion 21. On the web, serve over HTTPS or localhost because the self-hosted WASM bundle needs a secure context."
+  - q: "Do I need a Dynamsoft license?"
+    a: "Yes. Initialization takes a license key (`initialize(licenseKey: ...)`); a trial is available from Dynamsoft."
 cover:
   image: "/images/capture-vision-example.jpg"
   alt: "The flutter_capture_vision example app showing MRZ results"
   caption: "The plugin's own example app: MRZ recognized from a passport image and parsed into fields."
   relative: false
 ---
+
+{{< tldr >}}
+`flutter_capture_vision` extends the six-platform barcode plugin with two more capabilities — **MRZ recognition for passports and ID cards** and **document boundary detection** — behind one Dart API on Android, iOS, web, Windows, Linux, and macOS. One Dynamsoft Capture Vision router runs whichever tasks the request asks for (`VisionTask.barcode`, `.mrz`, `.documentDetection`); a Dynamsoft license key is required, and MRZ needs at least a 1080p camera feed.
+{{< /tldr >}}
 
 [flutter_barcode_sdk](/posts/flutter-barcode-sdk-one-codebase-six-platforms/) proved a pattern: bind each platform's native Dynamsoft engine, hide it behind one Dart API, ship it as a federated plugin, and a Flutter app gets barcode scanning on Android, iOS, web, Windows, Linux, and macOS without writing a single line of platform code.
 
@@ -22,7 +39,7 @@ Neither is a barcode problem. Both come from the same family of "capture" capabi
 
 So I built **[flutter_capture_vision](https://github.com/yushulx/flutter_capture_vision)**. This article is about its architecture, the three tasks it exposes, and the parts of DCV that make "one image, several recognizers" work without turning the Dart API into a native object model.
 
-## One router, three tasks
+## How does one router run three tasks?
 
 DCV's central abstraction is the **capture-vision router**: you hand it an image and a template name; the template declares which capabilities run, in what order, with what parameters. The plugin's `VisionTask` enum maps each built-in capability to its factory template:
 
@@ -96,7 +113,7 @@ The native implementations are thin by design. On the desktop, a C++ `VisionRout
 
 On Android and iOS the same job is done in Java and Swift. On the web, the package initializes the self-hosted `dynamsoft-capture-vision-bundle` WASM build and calls the JS API through interop, shipping an MRZ template document alongside it.
 
-## MRZ: the part that makes this more than OCR
+## Why is MRZ more than OCR?
 
 A machine-readable zone is a fixed-width block of OCR-B text at the bottom of a passport or ID:
 
@@ -149,7 +166,7 @@ for (final doc in result.documentDetections) {
 
 This is the geometric foundation for a document scanner: draw the overlay during live capture, then use the same four points with a perspective transform to produce a rectified page image. The corners come back in the source image's coordinate system, so with the preview rotation applied consistently (the same rotation value you pass into `VisionImageBuffer`), the overlay lines up with what the user sees.
 
-## Packaging: what each platform actually ships
+## What does each platform package actually ship?
 
 Because the plugin vendors real SDK binaries, version alignment is a design constraint, not a detail. And the same 100 MB pub.dev ceiling that shaped the barcode plugin shapes this one too: the MRZ neural models, template documents, parser resources, and five native SDK builds cannot fit in a single package, so every platform ships as its own package and each gets the full per-package budget.
 

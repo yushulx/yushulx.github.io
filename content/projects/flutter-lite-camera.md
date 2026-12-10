@@ -12,7 +12,26 @@ registryLabel: "pub.dev"
 demo: "https://www.dynamsoft.com/codepool/demos/flutter-camera-barcode-scanner/"
 license: "MIT"
 platforms: ["Android", "iOS", "Web", "Windows", "Linux", "macOS"]
+lastmod: 2026-12-11
+cover:
+  image: "/images/lite-camera-preview.jpg"
+  alt: "Flutter lite camera preview app with barcode scanning"
+  caption: "Preview and frame capture with the same Dart code on macOS; the captured frame feeds straight into a barcode reader."
+  relative: false
+faqs:
+  - q: "Why use this instead of Flutter's official camera plugin?"
+    a: "The official camera plugin has no Windows, Linux, or macOS implementation. flutter_lite_camera covers all six Flutter targets (Android, iOS, web, Windows, Linux, macOS) with one preview-and-frames API, and returns raw RGB888 frames for recognition SDKs."
+  - q: "How do I install it and what does it require?"
+    a: "Install with `flutter pub add flutter_lite_camera`. Requires Flutter 3.27+ (3.44+ with Swift Package Manager), Android CAMERA permission, NSCameraUsageDescription and camera entitlements on Apple platforms, and HTTPS or localhost on the web."
+  - q: "Is the requested resolution guaranteed?"
+    a: "No. Resolution is negotiated: the platform picks the closest supported size and getWidth()/getHeight() report the actual result. Request a high preset (1080p or above) for MRZ work."
+  - q: "Does it recognize barcodes or MRZ itself?"
+    a: "No. It only captures: open a camera, show a zero-copy preview, and captureFrame() hands back one RGB888 frame (plus getRotation()) to feed any decoder such as flutter_barcode_sdk or flutter_capture_vision."
 ---
+
+{{< tldr >}}
+A lightweight Flutter camera plugin for **Android, iOS, web, Windows, Linux, and macOS** — including the desktop targets Flutter's official camera plugin doesn't cover. It shows a zero-copy native preview and returns **RGB888 frames on demand** (`captureFrame()`), which is the input format barcode, MRZ, and capture-vision SDKs want. Install: `flutter pub add flutter_lite_camera`.
+{{< /tldr >}}
 
 **A camera plugin for the jobs Flutter's camera plugin doesn't cover: desktop and web, with raw RGB frames.** `flutter_lite_camera` opens a camera, shows a zero-copy preview, and hands you a single **RGB888** frame on demand — the exact input format that barcode, OCR, and capture-vision SDKs want.
 

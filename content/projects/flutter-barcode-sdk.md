@@ -12,7 +12,26 @@ registryLabel: "pub.dev"
 demo: "https://www.dynamsoft.com/codepool/demos/flutter-barcode-sdk-scanner/"
 license: "MIT"
 platforms: ["Android", "iOS", "Web", "Windows", "Linux", "macOS"]
+lastmod: 2026-12-11
+cover:
+  image: "/images/barcode-example.jpg"
+  alt: "The flutter_barcode_sdk example app decoding barcodes from an image"
+  caption: "The example app: QR Code, Code 128, and EAN-13 decoded from an image file, with an annotation overlay."
+  relative: false
+faqs:
+  - q: "Which platforms does Flutter Barcode SDK support?"
+    a: "Android, iOS, web, Windows, Linux, and macOS, all behind one Dart API. Install with `flutter pub add flutter_barcode_sdk`."
+  - q: "Which barcode formats can it decode?"
+    a: "1D and 2D symbologies including QR/Micro QR, Data Matrix, PDF417, Aztec, MaxiCode, DotCode; Code 39/93/128/11/32, Codabar, Interleaved 2 of 5, EAN-8/13, UPC-A/E and more; the GS1 DataBar family; postal codes; and Patch Code / GS1 Composite / Pharmacode. Narrow the search with setBarcodeFormats()."
+  - q: "Do I need a license, and does it capture camera frames?"
+    a: "It wraps the Dynamsoft Barcode Reader SDKs, so a license key is required (30-day trial available). It does not open cameras: decode an image file with decodeFile() or feed raw buffers with decodeImageBuffer(), e.g. from flutter_lite_camera."
+  - q: "Why is it split into eight pub packages, and what is macOS error -10030?"
+    a: "pub.dev caps one package at 100 MB, so each platform's native libraries ship in their own endorsed package. On macOS, bundle the SDK Templates/ and Models/ folders into the host app via the documented Podfile post_install snippet, otherwise initialization fails with InitSettings error -10030."
 ---
+
+{{< tldr >}}
+A cross-platform Flutter plugin for barcode reading — **one Dart API on Android, iOS, web, Windows, Linux, and macOS**. It wraps each platform's native Dynamsoft Barcode Reader SDK behind a single stable contract (`decodeFile()` / `decodeImageBuffer()`), decodes 1D and 2D barcodes from files or raw camera frames, and needs a Dynamsoft license key (trial available). Install: `flutter pub add flutter_barcode_sdk`.
+{{< /tldr >}}
 
 **A cross-platform Flutter plugin for barcode reading — one codebase, six platforms.** The plugin wraps the Dynamsoft Barcode Reader SDK of each platform behind a single, stable Dart API, and decodes 1D and 2D barcodes from image files or raw camera frames.
 

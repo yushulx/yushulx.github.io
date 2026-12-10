@@ -8,11 +8,6 @@
         200+ published guides across Flutter, Python, C++, JavaScript, .NET, Java, Go, Node.js, and mobile.
         This site collects the open-source packages I build for those tutorials, and the engineering notes behind them.
     </p>
-    <div class="hero-actions">
-        <a class="primary" href="/projects/">Browse projects</a>
-        <a href="/posts/">Read the blog</a>
-        <a href="https://github.com/yushulx" target="_blank" rel="noopener">GitHub</a>
-    </div>
 </section>
 
 {{- $projects := where site.RegularPages "Type" "projects" }}
@@ -41,6 +36,12 @@
     <div class="home-posts">
         {{- range . }}
         <article class="post-entry">
+            {{- $post := . }}
+            {{- with .Params.cover.image }}
+            <figure class="entry-cover home-entry-cover">
+                <img src="{{ . }}" alt="{{ $post.Params.cover.alt | default $post.Title }}" loading="lazy" decoding="async">
+            </figure>
+            {{- end }}
             <header class="entry-header">
                 <h2 class="entry-hint-parent">
                     {{ .Title }}

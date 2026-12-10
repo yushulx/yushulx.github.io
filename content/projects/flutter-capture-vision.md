@@ -12,7 +12,26 @@ registryLabel: "pub.dev"
 demo: "https://www.dynamsoft.com/codepool/demos/flutter-capture-vision-scanner/"
 license: "MIT"
 platforms: ["Android", "iOS", "Web", "Windows", "Linux", "macOS"]
+lastmod: 2026-12-11
+cover:
+  image: "/images/capture-vision-example.jpg"
+  alt: "The flutter_capture_vision example app showing MRZ results"
+  caption: "The example app: MRZ recognized from a passport image and parsed into fields."
+  relative: false
+faqs:
+  - q: "What can Flutter Capture Vision do?"
+    a: "Run any combination of three tasks per request on six platforms: barcode reading (VisionTask.barcode), MRZ recognition for passports and ID cards (VisionTask.mrz), and document boundary detection returning the four page corners (VisionTask.documentDetection)."
+  - q: "How is it different from flutter_barcode_sdk?"
+    a: "flutter_barcode_sdk decodes barcodes only and is the smaller bundle. flutter_capture_vision adds MRZ parsing and document detection through the Dynamsoft Capture Vision router, with custom DCV templates supported via initSettings()."
+  - q: "Which MRZ formats and platform versions are supported?"
+    a: "TD3 passports (two lines of 44 characters), TD1 ID cards (three lines of 30), and TD2 (two lines of 36), returned as parsed fields. Requirements: Android minSdkVersion 21, iOS 16+, and HTTPS or localhost on the web."
+  - q: "Do I need a license?"
+    a: "Yes. Initialize with a Dynamsoft license key: `await vision.initialize(licenseKey: 'YOUR-LICENSE-KEY')`. Install with `flutter pub add flutter_capture_vision`."
 ---
+
+{{< tldr >}}
+One Dart API for **barcode scanning, MRZ (passport/ID) recognition, and document boundary detection** on Android, iOS, web, Windows, Linux, and macOS. Each request runs any subset of the three `VisionTask`s through the Dynamsoft Capture Vision router (license key required, trial available); MRZ results return parsed fields with check digits validated. Install: `flutter pub add flutter_capture_vision`.
+{{< /tldr >}}
 
 **The sequel to [flutter_barcode_sdk](/projects/flutter-barcode-sdk/).** After the barcode plugin was in use, people kept asking for the two things a barcode decoder cannot do: reading **passports and ID cards** (the machine-readable zone), and finding the **four corners of a document** so it can be cropped and normalized before capture.
 
@@ -22,7 +41,7 @@ platforms: ["Android", "iOS", "Web", "Windows", "Linux", "macOS"]
 
 ## Why it exists
 
-A barcode reader is one capability, not a platform. Passports, visas, and national ID cards carry a **machine-readable zone** — three lines of 44 characters (TD3) or three 30-character lines (TD1), encoded with check digits. Turning that into a name, passport number, and date of birth is a parsing problem on top of OCR, not a barcode problem.
+A barcode reader is one capability, not a platform. Passports, visas, and national ID cards carry a **machine-readable zone** — two lines of 44 characters (TD3), three 30-character lines (TD1), or two 36-character lines (TD2) — encoded with check digits. Turning that into a name, passport number, and date of birth is a parsing problem on top of OCR, not a barcode problem.
 
 Separately, document capture needs **geometry**: where exactly the page is in the frame, so the app can draw an overlay, auto-crop, or send a rectified image downstream.
 

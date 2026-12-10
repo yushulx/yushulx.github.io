@@ -1,26 +1,42 @@
-# {{ site.Title }}
+# Xiao Ling — Flutter Barcode, MRZ & Camera Tutorials
 > {{ site.Params.description }}
 
 This site belongs to Xiao Ling (yushulx): an open-source author and technical content writer. It hosts the packages he builds (Flutter and Python camera, barcode, MRZ, and document-capture tooling) and the engineering notes behind them. Most of his developer tutorials are published on Dynamsoft CodePool.
 
+Author entity: Xiao Ling, technical content writer for barcode scanning, QR code recognition, MRZ (passport/ID) recognition, document capture, and camera APIs across Flutter, Python, C++, JavaScript, .NET, Java, Go, Node.js, Android, iOS, macOS, Windows, Linux, and the web.
+- GitHub: https://github.com/yushulx
+- Dynamsoft CodePool: https://www.dynamsoft.com/codepool/
+
 ## Projects
 {{- range where site.RegularPages "Type" "projects" }}
-- [{{ .Title }}]({{ .Permalink }}): {{ .Description | default .Summary }}
+{{- $plats := "" }}{{- range $i, $p := (.Params.platforms | default slice) }}{{- if $i }}{{- $plats = printf "%s, %s" $plats $p }}{{- else }}{{- $plats = $p }}{{ end }}{{ end }}
+- [{{ .Title }}]({{ .Permalink }}) (updated {{ .Lastmod.Format "2006-01-02" }}): {{ .Description | default .Summary }}
+  Platforms: {{ $plats }} | License: {{ .Params.license | default "see repository" }}{{ with .Params.github }} | Code: {{ . }}{{ end }}{{ with .Params.registry }} | Package: {{ . }}{{ end }}{{ with .Params.demo }} | Demo: {{ . }}{{ end }}
 {{- end }}
 
 ## Articles
 {{- range where site.RegularPages "Type" "posts" }}
-- [{{ .Title }}]({{ .Permalink }}): {{ .Summary | plainify | htmlUnescape | truncate 240 }}
+{{- $topics := "" }}{{- range $i, $p := (.Params.tags | default slice) }}{{- if $i }}{{- $topics = printf "%s, %s" $topics $p }}{{- else }}{{- $topics = $p }}{{ end }}{{ end }}
+- [{{ .Title }}]({{ .Permalink }}) (published {{ .PublishDate.Format "2006-01-02" }}, updated {{ .Lastmod.Format "2006-01-02" }}): {{ .Summary | plainify | htmlUnescape | truncate 240 }}
+  Topics: {{ $topics }}
 {{- end }}
+
+## Topics
+- [Flutter]({{ "tags/flutter/" | absURL }}): cross-platform barcode, MRZ, document, and camera plugins.
+- [Barcode]({{ "tags/barcode/" | absURL }}): 1D/2D barcode and QR code recognition.
+- [MRZ]({{ "tags/mrz/" | absURL }}): passport and ID machine-readable-zone recognition and parsing.
+- [Camera]({{ "tags/camera/" | absURL }}): camera preview and RGB888 frame capture APIs.
+- [Python]({{ "tags/python/" | absURL }}): native camera capture for Python pipelines.
+- [Document]({{ "tags/document/" | absURL }}): document boundary detection and capture.
 
 ## Pages
 - [About]({{ "about/" | absURL }}): who Xiao Ling is and what he writes about.
 - [Posts]({{ "posts/" | absURL }}): all articles.
 - [Projects]({{ "projects/" | absURL }}): all open-source packages.
+- [Full text (llms-full.txt)]({{ "llms-full.txt" | absURL }}): complete plain text of all projects and articles on this site.
 - [Sitemap]({{ "sitemap.xml" | absURL }}): full URL list.
 - [RSS]({{ "index.xml" | absURL }}): feed of new articles.
 
 ## Contact
 - GitHub: https://github.com/yushulx
-- X: https://x.com/yushulx
 - CodePool: https://www.dynamsoft.com/codepool/
