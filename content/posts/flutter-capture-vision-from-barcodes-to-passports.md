@@ -6,6 +6,7 @@ description: "How the six-platform barcode plugin grew MRZ recognition and docum
 lastmod: 2026-12-11
 tags: ["flutter", "mrz", "document", "barcode", "dynamsoft"]
 project: flutter-capture-vision
+related: ["/posts/flutter-barcode-sdk-one-codebase-six-platforms", "/posts/why-agent-skills-for-dynamsoft-sdk"]
 faqs:
   - q: "Should I use flutter_capture_vision or flutter_barcode_sdk?"
     a: "Use flutter_barcode_sdk for barcode scanning only (smallest bundle). Use flutter_capture_vision when you also need passport/ID MRZ recognition or document boundary detection. They are siblings on the same six platforms, not alternatives."
@@ -28,16 +29,7 @@ cover:
 `flutter_capture_vision` extends the six-platform barcode plugin with two more capabilities — **MRZ recognition for passports and ID cards** and **document boundary detection** — behind one Dart API on Android, iOS, web, Windows, Linux, and macOS. One Dynamsoft Capture Vision router runs whichever tasks the request asks for (`VisionTask.barcode`, `.mrz`, `.documentDetection`); a Dynamsoft license key is required, and MRZ needs at least a 1080p camera feed.
 {{< /tldr >}}
 
-[flutter_barcode_sdk](/posts/flutter-barcode-sdk-one-codebase-six-platforms/) proved a pattern: bind each platform's native Dynamsoft engine, hide it behind one Dart API, ship it as a federated plugin, and a Flutter app gets barcode scanning on Android, iOS, web, Windows, Linux, and macOS without writing a single line of platform code.
-
-It also attracted requests the barcode plugin could not answer. Two kept repeating:
-
-1. **Passports and ID cards.** Scan the MRZ, hand the app structured fields — name, passport number, date of birth — with the check digits already validated.
-2. **Document boundaries.** Find the page in the frame and report its four corners, so the app can draw a capture overlay, auto-crop, or rectify the image before processing.
-
-Neither is a barcode problem. Both come from the same family of "capture" capabilities, and that's exactly what **Dynamsoft Capture Vision** (DCV) is: one router that dispatches an image to whichever capability the template asks for — barcode reading, text recognition, MRZ parsing, document normalization.
-
-So I built **[flutter_capture_vision](https://github.com/yushulx/flutter_capture_vision)**. This article is about its architecture, the three tasks it exposes, and the parts of DCV that make "one image, several recognizers" work without turning the Dart API into a native object model.
+[flutter_barcode_sdk](/posts/flutter-barcode-sdk-one-codebase-six-platforms/) proved the pattern: bind each platform's native engine, hide it behind one Dart API. This article is the engineering write-up behind [flutter_capture_vision](/projects/flutter-capture-vision/) — installation and the API surface are on the project page. Here is the design question: how does one Dynamsoft Capture Vision router dispatch an image to barcode, MRZ, and document tasks, and how do you expose that without turning the Dart API into a native object model?
 
 ## How does one router run three tasks?
 

@@ -11,6 +11,7 @@ registry: "https://pub.dev/packages/flutter_lite_camera"
 registryLabel: "pub.dev"
 demo: "https://www.dynamsoft.com/codepool/demos/flutter-camera-barcode-scanner/"
 license: "MIT"
+install: "flutter pub add flutter_lite_camera"
 platforms: ["Android", "iOS", "Web", "Windows", "Linux", "macOS"]
 lastmod: 2026-12-11
 cover:
@@ -37,15 +38,7 @@ A lightweight Flutter camera plugin for **Android, iOS, web, Windows, Linux, and
 
 {{< figure src="/images/lite-camera-preview.jpg" alt="Flutter lite camera preview app with barcode scanning" caption="Preview and frame capture with the same Dart code on macOS; the captured frame feeds straight into a barcode reader." >}}
 
-It exists because the [flutter_barcode_sdk](/projects/flutter-barcode-sdk/) and [flutter_capture_vision](/projects/flutter-capture-vision/) plugins are deliberately **camera-agnostic**: they decode frames, they don't open cameras. On mobile that's fine — the official camera plugin works. On Windows, Linux, macOS, and the web, a lightweight, uniformly-behaving frame source is what was missing.
-
-## Highlights
-
-- **Six platforms** — Android, iOS, web, Windows, Linux, and macOS.
-- **Zero-copy preview** — natively rendered video feed: `FlutterTexture` fed by BGRA buffers on iOS/macOS, an engine `SurfaceTexture` on Android, and an embedded `getUserMedia` video element on the web. No per-frame copies into Dart.
-- **On-demand RGB888 frames** — `captureFrame()` returns a frame without disturbing the preview stream, so scanning never freezes the UI.
-- **Resolution negotiation** — request a size or a preset (`low` … `ultraHigh`); the platform picks the closest supported one and `getWidth()` / `getHeight()` report the actual result. Important for MRZ, which needs a sharp 1080p feed.
-- **Rotation help** — `getRotation()` returns the clockwise angle to apply to both preview and decoded coordinates, so overlays line up on phones held upright.
+The recognition plugins ([flutter_barcode_sdk](/projects/flutter-barcode-sdk/), [flutter_capture_vision](/projects/flutter-capture-vision/)) are camera-agnostic; this package is the frame source they pair with.
 
 ## Install
 

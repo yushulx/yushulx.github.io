@@ -6,6 +6,7 @@ description: "A small CPython extension that grabs RGB frames from a camera and 
 lastmod: 2026-12-11
 tags: ["python", "camera", "opencv"]
 project: python-lite-camera
+related: ["/posts/flutter-lite-camera-one-camera-api-six-targets"]
 faqs:
   - q: "LiteCam or OpenCV for Python camera capture?"
     a: "Use LiteCam when you need raw RGB frames for a recognition SDK with a small capture layer and a plain preview window, identically on Windows, Linux, and macOS. Use OpenCV when you need its image processing anyway; the two compose well (LiteCam captures, OpenCV processes)."
@@ -26,9 +27,7 @@ cover:
 LiteCam (`pip install lite-camera`) is a small CPython extension that captures **RGB888 frames from a camera on Windows (DirectShow), Linux (V4L2), and macOS (AVFoundation)** behind one API — no OpenCV required for the capture part. `captureFrame()` returns raw `(width, height, size, data)` bytes ready for OpenCV or a barcode/MRZ SDK, and a built-in `PyWindow` preview helps debug a scanning pipeline live.
 {{< /tldr >}}
 
-`pip install opencv-python` gives you `cv2.VideoCapture` and a lot of convenience — along with a heavy dependency graph, an opaque backend selection, and GUI windows that behave differently on every desktop. For quick experiments that is fine. For a recognition pipeline that needs *one clean RGB frame per request*, a camera abstraction that thin is both more than you want and less than you need.
-
-**[LiteCam for Python](https://github.com/yushulx/python-lite-camera)** is the alternative: a small CPython extension over a C++ camera library (`litecam`), giving you RGB frames and a plain preview window on **Windows, Linux, and macOS** — without pulling OpenCV in for the capture part.
+This is the engineering write-up behind [LiteCam for Python](/projects/python-lite-camera/) — installation is on the project page (`pip install lite-camera`). The problem it solves: when a recognition pipeline needs *one clean RGB frame per request*, `cv2.VideoCapture` brings a heavy dependency graph, opaque backend selection, and GUI windows that behave differently on every desktop. LiteCam keeps the capture layer thin: one RGB frame API, no OpenCV required.
 
 ## What is LiteCam for Python?
 

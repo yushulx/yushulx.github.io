@@ -47,10 +47,6 @@
   {{- partial "faq-section.html" . }}
   {{- partial "project-box.html" . }}
   {{- partial "related-posts.html" . }}
-  {{- if eq .Type "posts" }}
-    {{- partial "codepool-cta.html" (dict "campaign" (printf "post-%s" (.Params.project | default "general"))) }}
-    {{- partial "author-box.html" . }}
-  {{- end }}
 
   <footer class="post-footer">
     {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}

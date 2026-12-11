@@ -6,6 +6,7 @@ description: "How a lightweight camera plugin renders zero-copy previews on desk
 lastmod: 2026-12-11
 tags: ["flutter", "camera", "plugin", "dynamsoft"]
 project: flutter-lite-camera
+related: ["/posts/litecam-python-camera-capture"]
 faqs:
   - q: "Does flutter_lite_camera work where Flutter's official camera plugin does not?"
     a: "Yes. The official camera plugin covers Android, iOS, and the web; this plugin adds Windows, Linux, and macOS behind the same API, so one camera code path runs on all six Flutter targets."
@@ -28,9 +29,7 @@ cover:
 `flutter_lite_camera` is a lightweight Flutter camera plugin for **all six targets** — Android, iOS, web, Windows, Linux, and macOS — including the desktop platforms Flutter's official [camera plugin](https://pub.dev/packages/camera) does not cover. It renders a zero-copy native-texture preview and returns single **RGB888 frames** on demand (`captureFrame()`), ready to feed a barcode, MRZ, or OpenCV pipeline.
 {{< /tldr >}}
 
-Flutter's official camera plugin is excellent — on Android, iOS, and the web. On Windows, Linux, and macOS it has never shipped a camera implementation, which means a scanner app that has to run on all six Flutter targets cannot be built on the official plugin alone.
-
-That gap is why I wrote **[flutter_lite_camera](https://github.com/yushulx/flutter_lite_camera)**: a camera plugin built around the two jobs a recognition app actually has — show a live preview, and hand the recognition SDK a clean RGB frame when it asks for one. It is deliberately not a camera *app* plugin: no filters, no gallery, no capture modes. Just preview and frames.
+This is the engineering write-up behind [flutter_lite_camera](/projects/flutter-lite-camera/) — installation, permissions, and the API are on the project page. The design problem: Flutter's official camera plugin covers Android, iOS, and web, but never shipped Windows, Linux, or macOS, so a scanner app targeting all six Flutter platforms needs its own frame source. Below is how the plugin splits the two jobs a recognition app actually has — a live preview and one clean RGB frame on demand — across five native backends.
 
 ## How does preview avoid copying frames through Dart?
 

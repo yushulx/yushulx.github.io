@@ -29,35 +29,6 @@ video {
     background: var(--code-block-bg);
 }
 
-/* ---------- Home hero ---------- */
-
-.home-hero {
-    padding: 2.5rem 0 1rem;
-    text-align: center;
-}
-
-.home-hero .hero-kicker {
-    color: var(--secondary);
-    font-size: 1rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 0.75rem;
-}
-
-.home-hero h1 {
-    font-size: 2.2rem;
-    line-height: 1.25;
-    margin: 0 0 1rem;
-}
-
-.home-hero .hero-subtitle {
-    color: var(--secondary);
-    font-size: 1.1rem;
-    line-height: 1.7;
-    max-width: 46rem;
-    margin: 0 auto;
-}
-
 /* ---------- Section headers ---------- */
 
 .home-section {
@@ -221,12 +192,6 @@ video {
     border-top: none;
 }
 
-@media (max-width: 640px) {
-    .home-hero h1 {
-        font-size: 1.7rem;
-    }
-}
-
 /* ---------- Skip link ---------- */
 
 .skip-link {
@@ -322,7 +287,6 @@ video {
     margin-right: 0.9rem;
 }
 
-.project-box,
 .related-posts {
     background: var(--entry);
     border: 1px solid var(--border);
@@ -331,7 +295,6 @@ video {
     margin: 2rem 0;
 }
 
-.project-box h2,
 .related-posts h2 {
     font-size: 1.05rem;
     margin-top: 0;
@@ -397,4 +360,149 @@ video {
 
 .home-posts .home-entry-cover {
     margin: 0 0 1rem;
+}
+
+/* ---------- Post prev / next ---------- */
+
+.paginav {
+    background: none;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-top: 1.5rem;
+    justify-content: space-between;
+}
+
+.paginav a {
+    display: block;
+    width: auto;
+    flex: none;
+    padding: 0;
+    border-radius: 0;
+    color: var(--secondary);
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.paginav a:hover {
+    background: none;
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+/* ---------- Palette ---------- */
+
+:root {
+    --theme: #ffffff;
+    --entry: #ffffff;
+    --primary: #17222e;
+    --secondary: #46536a;
+    --tertiary: #9fb0c3;
+    --content: #253242;
+    --code-block-bg: #141e29;
+    --code-bg: #e8edf3;
+    --border: #bcc9d9;
+    --accent: #065fc0;
+    --accent-soft: rgba(6, 95, 192, 0.16);
+}
+
+:root[data-theme="dark"] {
+    --theme: #1d1e20;
+    --entry: #1b232e;
+    --primary: #e6edf3;
+    --secondary: #93a3b5;
+    --tertiary: #3a4656;
+    --content: #c3cedb;
+    --code-block-bg: #0c1219;
+    --code-bg: #1d2733;
+    --border: #2a3542;
+    --accent: #6cb3ff;
+    --accent-soft: rgba(108, 179, 255, 0.25);
+}
+
+.md-content a:not(.anchor) {
+    color: var(--accent);
+}
+
+/* Single pages (About, posts) use --theme as the page background.
+   PaperMod paints list pages with --code-bg instead; unify them
+   to the same background everywhere. */
+
+.list {
+    background: var(--theme);
+}
+
+.menu a:hover,
+.breadcrumbs a:hover,
+.post-meta a:hover,
+.footer a:hover,
+.terms-tags a:hover,
+.entry-header h2 a:hover {
+    color: var(--accent);
+}
+
+.post-tags a:hover {
+    background: var(--code-bg);
+    color: var(--accent);
+}
+
+.tldr-box {
+    border-left-color: var(--accent);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+::selection {
+    background: var(--accent-soft);
+}
+
+/* FAQ sits outside .md-content, so give its code blocks the same
+   dark-block styling the theme applies to in-content blocks. */
+
+.faq-a .highlight:not(table) {
+    background: var(--code-block-bg) !important;
+    border-radius: var(--radius);
+    margin: 0 0 1rem;
+}
+
+.faq-a pre code {
+    display: grid;
+    margin: auto 0;
+    padding: 10px;
+    color: rgb(213, 213, 214);
+    background: var(--code-block-bg) !important;
+    border-radius: var(--radius);
+    overflow-x: auto;
+    word-break: break-all;
+}
+
+/* ---------- Project install chip ---------- */
+
+.project-install {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.35rem 0.7rem;
+    font-size: 0.88rem;
+    color: var(--content);
+}
+
+.section-intro {
+    color: var(--secondary);
+    margin: 0.25rem 0 1.25rem;
+}
+
+.project-inline {
+    margin: 2rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--secondary);
+    font-size: 0.95rem;
+}
+
+.project-inline a {
+    color: var(--accent);
 }

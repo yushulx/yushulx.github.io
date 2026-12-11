@@ -1,23 +1,12 @@
 {{- if eq .Type "posts" }}
-{{- $current := . }}
-{{- $related := slice }}
-{{- range where site.RegularPages "Type" "posts" }}
-  {{- if ne .RelPermalink $current.RelPermalink }}
-    {{- $match := eq (.Params.project | default "") ($current.Params.project | default "none") }}
-    {{- if not $match }}
-      {{- range .Params.tags }}
-        {{- if in ($current.Params.tags | default slice) . }}{{ $match = true }}{{ end }}
-      {{- end }}
-    {{- end }}
-    {{- if $match }}{{ $related = $related | append . }}{{ end }}
-  {{- end }}
-{{- end }}
-{{- with first 3 $related }}
+{{- with .Params.related }}
 <section class="related-posts">
   <h2>Related articles</h2>
   <ul>
     {{- range . }}
+      {{- with site.GetPage . }}
     <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="post-meta">{{ .Date | time.Format ":date_long" }}</span></li>
+      {{- end }}
     {{- end }}
   </ul>
 </section>

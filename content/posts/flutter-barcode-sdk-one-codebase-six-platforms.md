@@ -6,6 +6,7 @@ description: "The architecture behind a six-platform Flutter barcode plugin: fed
 lastmod: 2026-12-11
 tags: ["flutter", "barcode", "plugin", "dynamsoft"]
 project: flutter-barcode-sdk
+related: ["/posts/flutter-capture-vision-from-barcodes-to-passports", "/posts/why-agent-skills-for-dynamsoft-sdk"]
 faqs:
   - q: "Which platforms does flutter_barcode_sdk support?"
     a: "Android, iOS, web, Windows, Linux, and macOS — behind one Dart API (`decodeFile()` / `decodeImageBuffer()`), with each platform's native Dynamsoft Barcode Reader SDK bound underneath."
@@ -28,11 +29,7 @@ cover:
 `flutter_barcode_sdk` gives Flutter apps **one Dart API for 1D and 2D barcode recognition on Android, iOS, web, Windows, Linux, and macOS**. It is a federated plugin: each platform's native Dynamsoft Barcode Reader SDK sits behind a single `decodeFile()` / `decodeImageBuffer()` contract, the plugin itself opens no camera, and a Dynamsoft license key (trial available) is required.
 {{< /tldr >}}
 
-Flutter is a wonderful place to build a barcode scanner app — until you ship it to a desktop or a browser. The camera and scanning plugins that make mobile pleasant tend to stop at the mobile boundary: Android and iOS get first-class support, while Windows, Linux, macOS, and the web are left with partial implementations or nothing at all.
-
-That gap is why I built **[flutter_barcode_sdk](https://github.com/yushulx/flutter_barcode_sdk)**. It gives Flutter developers a single Dart API for barcode recognition on **Android, iOS, web, Windows, Linux, and macOS**. This article is about how it is built — the package architecture, the platform bindings, and the decisions that made "one codebase, six platforms" survive contact with reality.
-
-It was also the first package of a family. Once barcodes worked on six platforms, the next request was unavoidable: passports and document capture. That became [flutter_capture_vision](/posts/flutter-capture-vision-from-barcodes-to-passports/), built on the same architecture — but that is a story for the next article.
+This is the engineering write-up behind [Flutter Barcode SDK](/projects/flutter-barcode-sdk/) — installation, the API surface, and quick-start examples are on the project page. The design problem: Flutter's scanning plugins stop at mobile, while desktop and web targets (kiosks, POS terminals, document intake desks, web portals) are left with partial implementations or nothing. This article covers the architecture that resulted: one Dart API over six native Dynamsoft SDKs.
 
 ## What problem does one Flutter codebase have to solve?
 

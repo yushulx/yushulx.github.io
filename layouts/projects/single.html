@@ -17,6 +17,10 @@
             </div>
             {{- end }}
 
+            {{- with .Params.install }}
+            <code class="project-install">{{ . }}</code>
+            {{- end }}
+
             <div class="project-links">
                 {{- with .Params.github }}
                 <a href="{{ . }}" target="_blank" rel="noopener">GitHub →</a>
@@ -43,8 +47,9 @@
     {{- with $posts }}
     <section class="home-section">
         <div class="section-header">
-            <h2>Deep dives</h2>
+            <h2>Engineering write-ups</h2>
         </div>
+        <p class="section-intro">Longer articles on the architecture and pitfalls behind this package — not setup docs.</p>
         {{- range . }}
         <article class="post-entry">
             <header class="entry-header">
@@ -54,16 +59,13 @@
                 <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p>
             </div>
             <footer class="entry-footer">
-                <span class="post-meta">{{ .Date | time.Format ":date_long" }} · {{ .ReadingTime }} min read</span>
+                <span class="post-meta">Article · {{ .Date | time.Format ":date_long" }} · {{ .ReadingTime }} min read</span>
             </footer>
             <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
         </article>
         {{- end }}
     </section>
     {{- end }}
-
-    {{- partial "codepool-cta.html" (dict "campaign" (printf "project-%s" (path.Base .RelPermalink))) }}
-    {{- partial "author-box.html" . }}
 
     <footer class="post-footer">
         {{- with .Params.github }}
