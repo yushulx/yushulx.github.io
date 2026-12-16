@@ -137,12 +137,30 @@ video {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.7rem 0.75rem;
     margin: 1rem 0 1.75rem;
+}
+
+/* Platforms get their own row, so the install command and the action links
+   sit together on the next row instead of the links wrapping off on their own. */
+.project-detail-meta .platform-list {
+    flex: 0 0 100%;
+    margin-bottom: 0;
+}
+
+.project-detail-meta .project-install {
+    max-width: 100%;
+    overflow-x: auto;
 }
 
 .project-detail-meta .project-links {
     margin-left: auto;
+}
+
+@media (max-width: 640px) {
+    .project-detail-meta .project-links {
+        margin-left: 0;
+    }
 }
 
 /* ---------- CodePool CTA box ---------- */
