@@ -1,0 +1,208 @@
+<div id="doc-scanner" class="dsc-app" data-tool="document-scanner">
+    <div class="dsc-app-header">
+        <span class="dsc-app-name">Document Scanner</span>
+        <span class="dsc-app-badge">Free · Runs on your device</span>
+    </div>
+
+    <div id="init-overlay" class="dsc-overlay">
+        <div class="dsc-init-content">
+            <div class="dsc-spinner" aria-hidden="true"></div>
+            <p class="dsc-init-title">Loading document scanner</p>
+            <p id="init-status">Loading modules…</p>
+        </div>
+    </div>
+
+    <div id="start-screen" class="dsc-start">
+        <div class="dsc-start-inner">
+            <p class="dsc-eyebrow">On-device document capture</p>
+            <h2 id="dsc-start-title">Scan a document in seconds</h2>
+            <p class="dsc-start-copy">Use your camera for automatic page detection and capture, or import photos you
+                already have. Pages are straightened, enhanced, and exported as PDF or PNG — nothing is uploaded.</p>
+            <div class="dsc-start-actions">
+                <button type="button" id="start-camera-btn" class="dsc-btn dsc-btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    Start camera
+                </button>
+                <button type="button" id="start-import-btn" class="dsc-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    Import images
+                </button>
+            </div>
+            <p id="start-error" class="dsc-start-error" role="alert"></p>
+            <ul class="dsc-start-points">
+                <li>Automatic page detection and perspective correction</li>
+                <li>Multi-page PDF, PNG images, or a stitched long image</li>
+                <li>Free, no account, no watermark — images stay on this device</li>
+            </ul>
+            <p class="dsc-start-drop">You can also drag and drop photos anywhere into this panel.</p>
+        </div>
+    </div>
+
+    <div id="license-screen" class="dsc-start dsc-license hidden" role="alert" aria-labelledby="dsc-license-title">
+        <div class="dsc-start-inner dsc-license-inner">
+            <div class="dsc-license-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><line x1="12" y1="15" x2="12" y2="17"/></svg>
+            </div>
+            <p class="dsc-eyebrow dsc-eyebrow-warn">Scanner temporarily unavailable</p>
+            <h2 id="dsc-license-title">The scanner licence has expired</h2>
+            <p class="dsc-start-copy">This free tool's on-device detection licence <span id="dsc-license-when">is no longer valid</span>.
+                Live detection, perspective correction, and corner editing are paused until the licence is renewed.</p>
+            <p class="dsc-license-contact">Still need the scanner? Email
+                <a href="mailto:lingxiao1002@gmail.com?subject=Document%20Scanner%20licence%20renewal&amp;body=Hi%20Xiao%20Ling%2C%0A%0AI%27d%20like%20to%20keep%20using%20the%20Document%20Scanner%20%28yushulx.me%2Ftools%2Fdocument-scanner%2F%29.%0A%0AWhat%20I%27m%20using%20it%20for%3A%20%0AHow%20soon%20I%20need%20it%3A%20%0A%0AThanks%2C%0A">lingxiao1002@gmail.com</a>
+                — tell me what you're using it for and when you need it, and I'll update the licence as soon as I can.</p>
+            <div class="dsc-start-actions">
+                <a id="license-email-btn" class="dsc-btn dsc-btn-primary"
+                    href="mailto:lingxiao1002@gmail.com?subject=Document%20Scanner%20licence%20renewal&amp;body=Hi%20Xiao%20Ling%2C%0A%0AI%27d%20like%20to%20keep%20using%20the%20Document%20Scanner%20%28yushulx.me%2Ftools%2Fdocument-scanner%2F%29.%0A%0AWhat%20I%27m%20using%20it%20for%3A%20%0AHow%20soon%20I%20need%20it%3A%20%0A%0AThanks%2C%0A">Email to renew</a>
+                <button type="button" id="license-retry-btn" class="dsc-btn">Reload page</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="settings-overlay" class="dsc-overlay hidden">
+        <div class="dsc-modal" role="dialog" aria-modal="true" aria-labelledby="dsc-settings-title">
+            <div class="dsc-modal-header">
+                <h2 id="dsc-settings-title">Scanner settings</h2>
+                <button type="button" id="close-settings-btn" class="dsc-close-btn" aria-label="Close settings">&times;</button>
+            </div>
+            <div class="dsc-modal-body">
+                <div class="dsc-setting-item">
+                    <label for="resolution-select">Camera resolution</label>
+                    <select id="resolution-select" class="dsc-select">
+                        <option value="auto">Auto (camera default)</option>
+                        <option value="640x480">640 × 480 (SD)</option>
+                        <option value="1280x720">1280 × 720 (HD)</option>
+                        <option value="1920x1080" selected>1920 × 1080 (Full HD)</option>
+                        <option value="2560x1440">2560 × 1440 (QHD)</option>
+                        <option value="3840x2160">3840 × 2160 (4K UHD)</option>
+                    </select>
+                    <p class="dsc-setting-hint" id="resolution-hint">Higher resolution gives sharper captures; detection
+                        runs on a downscaled copy either way.</p>
+                </div>
+                <div class="dsc-setting-item">
+                    <label for="auto-toggle">Auto capture</label>
+                    <div class="dsc-switch-row">
+                        <label class="dsc-toggle">
+                            <input type="checkbox" id="auto-toggle">
+                            <span class="dsc-toggle-slider"></span>
+                        </label>
+                        <span class="dsc-toggle-label">Capture automatically when the page boundary is stable</span>
+                    </div>
+                </div>
+                <div class="dsc-setting-item">
+                    <label for="iou-threshold">Boundary stability (IoU) <span id="iou-threshold-value">0.85</span></label>
+                    <input type="range" id="iou-threshold" min="0.50" max="1.00" step="0.01" value="0.85">
+                </div>
+                <div class="dsc-setting-item">
+                    <label for="area-threshold">Area change tolerance <span id="area-threshold-value">0.15</span></label>
+                    <input type="range" id="area-threshold" min="0.01" max="0.50" step="0.01" value="0.15">
+                </div>
+                <div class="dsc-setting-item">
+                    <label for="stable-frame-count">Stable frames before capture <span id="stable-frame-count-value">3</span></label>
+                    <input type="range" id="stable-frame-count" min="1" max="10" step="1" value="3">
+                </div>
+                <div class="dsc-setting-item">
+                    <label for="debug-toggle">Debug overlay</label>
+                    <div class="dsc-switch-row">
+                        <label class="dsc-toggle">
+                            <input type="checkbox" id="debug-toggle">
+                            <span class="dsc-toggle-slider"></span>
+                        </label>
+                        <span class="dsc-toggle-label">Show detection speed and confidence</span>
+                    </div>
+                </div>
+            </div>
+            <div class="dsc-modal-footer">
+                <p class="dsc-license-status" id="dsc-license-status"></p>
+                <button type="button" id="save-settings-btn" class="dsc-btn dsc-btn-primary">Apply</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="save-menu" class="dsc-save-menu hidden" role="menu" aria-label="Export options">
+        <button type="button" id="save-pdf-btn" class="dsc-save-menu-item" role="menuitem">Export as PDF</button>
+        <button type="button" id="save-images-btn" class="dsc-save-menu-item" role="menuitem">Export as images (PNG)</button>
+        <button type="button" id="save-long-image-btn" class="dsc-save-menu-item" role="menuitem">Export as long image</button>
+    </div>
+
+    <div id="sort-overlay" class="dsc-overlay hidden">
+        <div class="dsc-modal" role="dialog" aria-modal="true" aria-labelledby="dsc-sort-title">
+            <div class="dsc-modal-header">
+                <h2 id="dsc-sort-title">Reorder pages</h2>
+                <button type="button" id="sort-done-btn" class="dsc-text-btn">Done</button>
+            </div>
+            <p class="dsc-sort-hint">Drag a row, or use the up and down buttons, to change the page order.</p>
+            <div id="sort-list" class="dsc-sort-list"></div>
+        </div>
+    </div>
+
+    <div id="edit-screen" class="dsc-screen hidden">
+        <div class="dsc-edit-header"><span>Adjust page corners</span></div>
+        <div class="dsc-edit-container">
+            <canvas id="edit-canvas"></canvas>
+        </div>
+        <div class="dsc-edit-footer">
+            <button type="button" id="edit-cancel-btn" class="dsc-edit-footer-btn">Cancel</button>
+            <button type="button" id="edit-apply-btn" class="dsc-edit-footer-btn dsc-primary-text">Apply</button>
+        </div>
+    </div>
+
+    <div id="scanner-screen" class="dsc-screen hidden">
+        <div id="camera-container">
+            <div id="camera-view">
+                <video id="camera-video" autoplay playsinline muted></video>
+                <canvas id="camera-overlay"></canvas>
+            </div>
+
+            <button type="button" id="settings-btn" class="dsc-icon-button dsc-top-right" aria-label="Scanner settings" title="Scanner settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+            <button type="button" id="switch-camera-btn" class="dsc-icon-button dsc-top-right dsc-camera-switch hidden" aria-label="Switch camera" title="Switch camera">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </button>
+            <div id="engine-hud" class="dsc-engine-hud hidden" aria-hidden="true">
+                <span id="engine-hud-name" class="dsc-engine-hud-name">DocScanner</span>
+                <span id="engine-hud-metrics" class="dsc-engine-hud-metrics">— ms</span>
+                <span id="engine-hud-alt" class="dsc-engine-hud-alt"></span>
+            </div>
+            <div id="auto-indicator" class="dsc-auto-indicator hidden" role="status">Document auto-captured</div>
+
+            <div id="thumbnail-bar" class="dsc-thumbnail-bar hidden"></div>
+        </div>
+
+        <div id="bottom-controls" class="dsc-bottom-controls">
+            <button type="button" id="gallery-btn" class="dsc-ghost-icon" aria-label="Import images from device" title="Import images"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></button>
+            <button type="button" id="capture-btn" class="dsc-capture-button" aria-label="Capture page" title="Capture page">
+                <span class="dsc-capture-inner"></span>
+            </button>
+            <button type="button" id="next-btn" class="dsc-ghost-icon disabled" aria-label="Open captured pages" title="Open captured pages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        </div>
+    </div>
+
+    <div id="result-screen" class="dsc-screen hidden">
+        <div class="dsc-top-action-bar">
+            <button type="button" id="continue-btn" class="dsc-icon-text-btn">Continue</button>
+            <button type="button" id="retake-btn" class="dsc-icon-text-btn">Retake</button>
+            <button type="button" id="edit-btn" class="dsc-icon-text-btn disabled">Edit</button>
+            <button type="button" id="rotate-btn" class="dsc-icon-text-btn">Rotate</button>
+            <button type="button" id="sort-btn" class="dsc-icon-text-btn">Sort</button>
+            <button type="button" id="save-btn" class="dsc-icon-text-btn">Save</button>
+        </div>
+
+        <div id="page-indicator" class="dsc-page-indicator">1 / 1</div>
+
+        <div class="dsc-result-view">
+            <button type="button" id="prev-page-btn" class="dsc-pager-btn" aria-label="Previous page">‹</button>
+            <canvas id="result-canvas"></canvas>
+            <button type="button" id="next-page-btn" class="dsc-pager-btn" aria-label="Next page">›</button>
+        </div>
+
+        <div class="dsc-filter-bar">
+            <button type="button" id="filter-color" class="dsc-filter-btn active">Color</button>
+            <button type="button" id="filter-grayscale" class="dsc-filter-btn">Grayscale</button>
+            <button type="button" id="filter-binary" class="dsc-filter-btn">Binary</button>
+        </div>
+    </div>
+
+    <div class="dsc-drop-hint" aria-hidden="true">Drop images to scan</div>
+
+    <input id="gallery-input" type="file" accept="image/*" multiple hidden>
+    <div id="toast" class="dsc-toast" role="status" aria-live="polite"></div>
+</div>

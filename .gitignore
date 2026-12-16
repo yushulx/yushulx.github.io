@@ -10,3 +10,6 @@ resources/_gen/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local workspace notes
+.workbuddy/

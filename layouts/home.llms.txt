@@ -14,6 +14,11 @@ Author entity: Xiao Ling, technical content writer for barcode scanning, QR code
   Platforms: {{ $plats }} | License: {{ .Params.license | default "see repository" }}{{ with .Params.github }} | Code: {{ . }}{{ end }}{{ with .Params.registry }} | Package: {{ . }}{{ end }}{{ with .Params.demo }} | Demo: {{ . }}{{ end }}
 {{- end }}
 
+## Tools
+{{- range where site.RegularPages "Type" "tools" }}
+- [{{ .Title }}]({{ .Permalink }}) (updated {{ .Lastmod.Format "2006-01-02" }}): {{ .Description | default .Summary }}
+{{- end }}
+
 ## Articles
 {{- range where site.RegularPages "Type" "posts" }}
 {{- $topics := "" }}{{- range $i, $p := (.Params.tags | default slice) }}{{- if $i }}{{- $topics = printf "%s, %s" $topics $p }}{{- else }}{{- $topics = $p }}{{ end }}{{ end }}
@@ -33,6 +38,7 @@ Author entity: Xiao Ling, technical content writer for barcode scanning, QR code
 - [About]({{ "about/" | absURL }}): who Xiao Ling is and what he writes about.
 - [Posts]({{ "posts/" | absURL }}): all articles.
 - [Projects]({{ "projects/" | absURL }}): all open-source packages.
+- [Tools]({{ "tools/" | absURL }}): free online tools that run entirely in your browser.
 - [Full text (llms-full.txt)]({{ "llms-full.txt" | absURL }}): complete plain text of all projects and articles on this site.
 - [Sitemap]({{ "sitemap.xml" | absURL }}): full URL list.
 - [RSS]({{ "index.xml" | absURL }}): feed of new articles.

@@ -1,0 +1,62 @@
+{{- define "main" }}
+
+<header class="page-header posts-header">
+    {{- partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="listing-desc">{{ . }}</p>
+    {{- end }}
+</header>
+
+{{- with .Content }}
+<div class="post-content md-content">
+    {{- . }}
+</div>
+{{- end }}
+
+{{- $paginator := .Paginate .RegularPages }}
+<div class="post-list">
+    {{- range $paginator.Pages }}
+    {{- $p := . }}
+    <article class="post-row">
+        {{- with $p.Params.cover.image }}
+        <a class="post-row-cover" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">
+            <img src="{{ . }}" alt="" loading="lazy" decoding="async">
+        </a>
+        {{- end }}
+        <div class="post-row-body">
+            <p class="post-row-meta">
+                <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date | time.Format ":date_long" }}</time>
+                <span aria-hidden="true">·</span>
+                <span>{{ $p.ReadingTime }} min read</span>
+            </p>
+            <h2 class="post-row-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+            {{- if (ne ($p.Param "hideSummary") true) }}
+            <p class="post-row-summary">{{ $p.Summary | plainify | htmlUnescape | truncate 190 }}</p>
+            {{- end }}
+            {{- with $p.GetTerms "tags" }}
+            <div class="post-row-tags">
+                {{- range . }}
+                <a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>
+                {{- end }}
+            </div>
+            {{- end }}
+        </div>
+    </article>
+    {{- end }}
+</div>
+
+{{- if gt $paginator.TotalPages 1 }}
+<footer class="page-footer">
+    <nav class="pagination" aria-label="Post pages">
+        {{- if $paginator.HasPrev }}
+        <a class="prev" href="{{ $paginator.Prev.URL | absURL }}">«&nbsp;Previous</a>
+        {{- end }}
+        {{- if $paginator.HasNext }}
+        <a class="next" href="{{ $paginator.Next.URL | absURL }}">Next&nbsp;»</a>
+        {{- end }}
+    </nav>
+</footer>
+{{- end }}
+
+{{- end }}

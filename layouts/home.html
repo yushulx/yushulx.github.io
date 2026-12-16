@@ -1,16 +1,36 @@
 {{- define "main" }}
 
-{{- $projects := where site.RegularPages "Type" "projects" }}
-{{- $projects = where $projects "Params.featured" true }}
+<section class="home-hero">
+    <p class="home-hero-eyebrow">Xiao Ling · Open-source developer &amp; technical writer</p>
+    <h1 class="home-hero-title">Barcode, document capture, and camera tooling for Flutter, Python, and the web</h1>
+    <p class="home-hero-lead">Open-source packages and free browser tools for scanning barcodes, passports, and documents — plus engineering notes on how they are built.</p>
+</section>
+
+{{- $projects := where (where site.RegularPages "Type" "projects") "Params.featured" true }}
 {{- if $projects }}
 <section class="home-section">
     <div class="section-header">
         <h2>Projects</h2>
         <a href="/projects/">All projects →</a>
     </div>
-    <div class="project-grid">
+    <div class="project-grid home-projects">
         {{- range $projects.ByWeight }}
         {{- partial "project-card.html" (dict "page" .) }}
+        {{- end }}
+    </div>
+</section>
+{{- end }}
+
+{{- $tools := where site.RegularPages "Type" "tools" }}
+{{- if $tools }}
+<section class="home-section">
+    <div class="section-header">
+        <h2>Free tools</h2>
+        <a href="/tools/">All tools →</a>
+    </div>
+    <div class="home-tools">
+        {{- range $tools.ByWeight }}
+        {{- partial "tool-strip.html" (dict "page" .) }}
         {{- end }}
     </div>
 </section>
@@ -23,27 +43,20 @@
         <h2>Recent posts</h2>
         <a href="/posts/">All posts →</a>
     </div>
-    <div class="home-posts">
+    <div class="home-post-grid">
         {{- range . }}
-        <article class="post-entry">
-            {{- $post := . }}
+        {{- $post := . }}
+        <article class="home-post-card">
             {{- with .Params.cover.image }}
-            <figure class="entry-cover home-entry-cover">
-                <img src="{{ . }}" alt="{{ $post.Params.cover.alt | default $post.Title }}" loading="lazy" decoding="async">
-            </figure>
+            <a class="home-post-cover" href="{{ $post.Permalink }}" tabindex="-1" aria-hidden="true">
+                <img src="{{ . }}" alt="" loading="lazy" decoding="async">
+            </a>
             {{- end }}
-            <header class="entry-header">
-                <h2 class="entry-hint-parent">
-                    {{ .Title }}
-                </h2>
-            </header>
-            <div class="entry-content">
-                <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p>
+            <div class="home-post-body">
+                <h3 class="home-post-title"><a href="{{ $post.Permalink }}">{{ $post.Title }}</a></h3>
+                <p class="home-post-summary">{{ $post.Summary | plainify | htmlUnescape | truncate 120 }}</p>
+                <p class="home-post-meta">{{ $post.Date | time.Format ":date_long" }} · {{ $post.ReadingTime }} min read</p>
             </div>
-            <footer class="entry-footer">
-                <span class="post-meta">{{ .Date | time.Format ":date_long" }} · {{ .ReadingTime }} min read</span>
-            </footer>
-            <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
         </article>
         {{- end }}
     </div>

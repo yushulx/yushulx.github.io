@@ -1,0 +1,23 @@
+{{- $page := .page }}
+<article class="tool-strip">
+    <div class="tool-strip-body">
+        <p class="tool-strip-kicker">Free browser tool</p>
+        <h3><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h3>
+        <p class="tool-strip-desc">{{ $page.Description | default $page.Summary }}</p>
+        <div class="tool-strip-footer">
+            {{- with $page.Params.features }}
+            <div class="platform-list">
+                {{- range . }}
+                <span class="platform-badge">{{ . }}</span>
+                {{- end }}
+            </div>
+            {{- end }}
+            <a class="tool-strip-cta" href="{{ $page.RelPermalink }}">Open tool →</a>
+        </div>
+    </div>
+    {{- with $page.Params.cover.image }}
+    <a class="tool-strip-cover" href="{{ $page.RelPermalink }}" aria-label="{{ $page.Title }}">
+        <img src="{{ . }}" alt="{{ $page.Params.cover.alt | default $page.Title }}" loading="lazy" decoding="async">
+    </a>
+    {{- end }}
+</article>

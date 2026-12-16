@@ -1,0 +1,20 @@
+{{- $page := .page }}
+<article class="project-card tool-card">
+    {{- with $page.Params.cover.image }}
+    <a class="project-card-cover" href="{{ $page.RelPermalink }}" aria-label="{{ $page.Title }}">
+        <img src="{{ . }}" alt="{{ $page.Params.cover.alt | default $page.Title }}" loading="lazy" decoding="async">
+    </a>
+    {{- end }}
+    <h2><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h2>
+    <p class="project-summary">{{ $page.Description }}</p>
+    {{- with $page.Params.features }}
+    <div class="platform-list">
+        {{- range . }}
+        <span class="platform-badge">{{ . }}</span>
+        {{- end }}
+    </div>
+    {{- end }}
+    <div class="project-links">
+        <a href="{{ $page.RelPermalink }}">Open tool →</a>
+    </div>
+</article>

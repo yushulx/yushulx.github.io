@@ -1,0 +1,393 @@
+/* ---------- Home page: compact hero + dense grids ---------- */
+
+body.home-page {
+    --main-width: 1000px;
+    --nav-width: 1000px;
+}
+
+.home-page .main {
+    padding-top: 20px;
+}
+
+.home-hero {
+    padding: 1.6rem 1.8rem 1.55rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--entry) 0%, var(--code-bg) 100%);
+}
+
+.home-hero-eyebrow {
+    margin: 0 0 0.45rem;
+    color: var(--accent);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.home-hero-title {
+    margin: 0;
+    max-width: 860px;
+    font-size: clamp(1.55rem, 3.2vw, 2.2rem);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: var(--primary);
+}
+
+.home-hero-lead {
+    margin: 0.6rem 0 0;
+    max-width: 760px;
+    color: var(--secondary);
+    font-size: 0.96rem;
+    line-height: 1.6;
+}
+
+/* ---------- Sections ---------- */
+
+body.home-page .home-section {
+    margin-top: 1.9rem;
+}
+
+body.home-page .home-section .section-header {
+    align-items: baseline;
+    margin-bottom: 0.7rem;
+}
+
+body.home-page .home-section .section-header h2 {
+    font-size: 1.12rem;
+    letter-spacing: 0.01em;
+}
+
+body.home-page .home-section .section-header a {
+    font-size: 0.82rem;
+}
+
+/* ---------- Projects: four compact cards in one row ---------- */
+
+.home-projects {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.8rem;
+}
+
+body.home-page .home-projects .project-card {
+    padding: 0.8rem;
+    border-radius: 10px;
+}
+
+body.home-page .home-projects .project-card:hover {
+    transform: translateY(-2px);
+}
+
+body.home-page .home-projects .project-card-cover {
+    margin-bottom: 0.55rem;
+}
+
+body.home-page .home-projects .project-card-cover img {
+    height: 106px;
+    border-radius: 6px;
+}
+
+body.home-page .home-projects .project-card h2 {
+    margin: 0 0 0.3rem;
+    font-size: 0.95rem;
+    line-height: 1.3;
+}
+
+body.home-page .home-projects .project-summary {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0 0 0.6rem;
+    font-size: 0.79rem;
+    line-height: 1.48;
+}
+
+body.home-page .home-projects .platform-list {
+    display: none;
+}
+
+body.home-page .home-projects .project-links {
+    gap: 0.1rem 0.65rem;
+    margin-top: auto;
+    font-size: 0.76rem;
+}
+
+/* ---------- Tools: one full-width strip ---------- */
+
+.tool-strip {
+    display: flex;
+    align-items: stretch;
+    gap: 1.2rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--entry);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.tool-strip:hover {
+    border-color: var(--secondary);
+    transform: translateY(-1px);
+}
+
+.tool-strip-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.tool-strip-kicker {
+    margin: 0 0 0.25rem;
+    color: var(--accent);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.tool-strip h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.12rem;
+    line-height: 1.28;
+}
+
+.tool-strip h3 a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.tool-strip h3 a:hover {
+    color: var(--accent);
+}
+
+.tool-strip-desc {
+    margin: 0 0 0.7rem;
+    max-width: 640px;
+    color: var(--secondary);
+    font-size: 0.85rem;
+    line-height: 1.55;
+}
+
+.tool-strip-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+    margin-top: auto;
+}
+
+.tool-strip-footer .platform-list {
+    margin-bottom: 0;
+}
+
+.tool-strip-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 0 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--code-bg);
+    color: var(--primary);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.tool-strip-cta:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.tool-strip-cover {
+    flex: 0 0 278px;
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.tool-strip-cover img {
+    display: block;
+    width: 100%;
+    height: 146px;
+    object-fit: cover;
+}
+
+/* ---------- Recent posts: three compact cards ---------- */
+
+.home-post-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
+}
+
+.home-post-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--entry);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.home-post-card:hover {
+    border-color: var(--secondary);
+    transform: translateY(-2px);
+}
+
+.home-post-cover {
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--code-bg);
+}
+
+.home-post-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+.home-post-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 0.7rem 0.8rem 0.75rem;
+}
+
+.home-post-title {
+    margin: 0 0 0.3rem;
+    font-size: 0.92rem;
+    line-height: 1.36;
+}
+
+.home-post-title a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.home-post-title a:hover {
+    color: var(--accent);
+}
+
+.home-post-summary {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0 0 0.55rem;
+    color: var(--secondary);
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+.home-post-meta {
+    margin: auto 0 0;
+    color: var(--secondary);
+    font-size: 0.72rem;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+    .home-projects {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body.home-page .home-projects .project-card-cover img {
+        height: 124px;
+    }
+}
+
+@media (max-width: 720px) {
+    body.home-page {
+        --main-width: 100%;
+        --nav-width: 100%;
+    }
+
+    .home-page .main {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .home-hero {
+        padding: 1.2rem 1.15rem 1.15rem;
+    }
+
+    .home-hero-lead {
+        font-size: 0.9rem;
+    }
+
+    .home-post-grid {
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+    }
+
+    .home-post-card {
+        flex-direction: row;
+    }
+
+    .home-post-cover {
+        flex: 0 0 112px;
+        aspect-ratio: auto;
+    }
+
+    .home-post-body {
+        padding: 0.55rem 0.7rem;
+    }
+
+    .home-post-title {
+        font-size: 0.86rem;
+    }
+
+    .home-post-summary {
+        -webkit-line-clamp: 2;
+        font-size: 0.75rem;
+        margin-bottom: 0.35rem;
+    }
+
+    .tool-strip {
+        flex-direction: column-reverse;
+        gap: 0.7rem;
+        padding: 0.85rem;
+    }
+
+    .tool-strip-cover {
+        flex: none;
+    }
+
+    .tool-strip-cover img {
+        height: auto;
+        aspect-ratio: 1200 / 630;
+    }
+}
+
+@media (max-width: 520px) {
+    body.home-page .home-projects .project-card-cover img {
+        height: 88px;
+    }
+
+    body.home-page .home-projects .project-summary {
+        -webkit-line-clamp: 2;
+        font-size: 0.74rem;
+    }
+
+    body.home-page .home-projects .project-card {
+        padding: 0.65rem;
+    }
+
+    body.home-page .home-projects .project-card h2 {
+        font-size: 0.86rem;
+    }
+}

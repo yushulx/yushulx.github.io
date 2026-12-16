@@ -1,0 +1,26 @@
+{{- define "main" }}
+
+<header class="page-header">
+    {{- partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+    <div class="post-description">{{ . | markdownify }}</div>
+    {{- end }}
+</header>
+
+{{- with .Content }}
+<div class="post-content md-content tool-index-intro">
+    {{- . }}
+</div>
+{{- end }}
+
+{{- $tools := where site.RegularPages "Type" "tools" }}
+{{- if $tools }}
+<div class="project-grid tool-grid">
+    {{- range $tools.ByWeight }}
+    {{- partial "tool-card.html" (dict "page" .) }}
+    {{- end }}
+</div>
+{{- end }}
+
+{{- end }}

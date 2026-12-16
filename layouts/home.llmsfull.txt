@@ -14,6 +14,15 @@ URL: {{ .Permalink }}
 {{ end }}
 {{ .Plain }}
 {{- end }}
+{{- range where site.RegularPages "Type" "tools" }}
+{{ printf "\n---\n" }}
+## {{ .Title }}
+URL: {{ .Permalink }}
+Updated: {{ .Lastmod.Format "2006-01-02" }}
+{{ with .Description }}Summary: {{ . }}
+{{ end }}
+{{ .Plain }}
+{{- end }}
 {{- range where site.RegularPages "Type" "posts" }}
 {{ printf "\n---\n" }}
 ## {{ .Title }}

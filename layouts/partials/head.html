@@ -183,6 +183,11 @@
 </script>
 {{- end }}
 
+{{- /* Tool page app stylesheet (served from static/tools/<app>/) */ -}}
+{{- if and (eq .Type "tools") .Params.app -}}
+<link rel="stylesheet" href="{{ printf "tools/%s/styles.css" .Params.app | relURL }}">
+{{- end -}}
+
 {{- partial "extend_head.html" . -}}
 
 {{- /* Misc */}}
