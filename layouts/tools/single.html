@@ -17,13 +17,15 @@
 
     {{- with .Params.app }}
     {{- partial (printf "tool-%s.html" .) $ }}
+    {{- if eq . "document-scanner" }}
     <script src="{{ printf "tools/%s/vendor/jspdf/jspdf.umd.min.js" . | relURL }}" defer></script>
-    <script src="{{ printf "tools/%s/app.js?v=20261216a" . | relURL }}"></script>
+    {{- end }}
+    <script src="{{ printf "tools/%s/app.js?v=%s" . ($.Params.app_version | default "20261216a") | relURL }}"></script>
     {{- end }}
 
-    <p class="tool-hint" role="note">
-        Tip: Use <strong>Start camera</strong> for live scanning, or <strong>Import images</strong> (or drag and drop) to scan photos you already have.
-    </p>
+    {{- $defaultHint := "Tip: Use <strong>Start camera</strong> for live scanning, or <strong>Import images</strong> (or drag and drop) to scan photos you already have." }}
+    {{- $hint := .Params.tool_hint | default $defaultHint }}
+    <p class="tool-hint" role="note">{{ $hint | safeHTML }}</p>
 
     {{- if .Content }}
     <div class="post-content md-content tool-content">

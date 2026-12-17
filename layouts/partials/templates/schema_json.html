@@ -53,7 +53,9 @@
   {{- with .Params.registry }}{{ $main = merge $main (dict "downloadUrl" .) }}{{ end }}
   {{- if eq (.Params.license | default "") "MIT" }}{{ $main = merge $main (dict "license" "https://opensource.org/licenses/MIT") }}{{ end }}
 {{- else if and (eq .Kind "page") (eq .Type "tools") }}
-  {{- $main = dict "@type" "WebApplication" "@id" (printf "%s#app" .Permalink) "name" (.Title | plainify) "description" $desc "url" .Permalink "applicationCategory" "UtilityApplication" "applicationSubCategory" "Document scanner" "operatingSystem" "Any (modern desktop or mobile browser)" "browserRequirements" "Requires JavaScript and WebAssembly; live camera scanning also requires HTTPS and camera permission" "inLanguage" "en" "isAccessibleForFree" true "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "USD") "datePublished" (.PublishDate.Format $dateFmt) "dateModified" (.Lastmod.Format $dateFmt) "author" $personRef "publisher" $orgRef "isPartOf" $webRef "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink) }}
+  {{- $subCategory := .Params.schema_subcategory | default "Document scanner" }}
+  {{- $browserReq := .Params.schema_requirements | default "Requires JavaScript and WebAssembly; live camera scanning also requires HTTPS and camera permission" }}
+  {{- $main = dict "@type" "WebApplication" "@id" (printf "%s#app" .Permalink) "name" (.Title | plainify) "description" $desc "url" .Permalink "applicationCategory" "UtilityApplication" "applicationSubCategory" $subCategory "operatingSystem" "Any (modern desktop or mobile browser)" "browserRequirements" $browserReq "inLanguage" "en" "isAccessibleForFree" true "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "USD") "datePublished" (.PublishDate.Format $dateFmt) "dateModified" (.Lastmod.Format $dateFmt) "author" $personRef "publisher" $orgRef "isPartOf" $webRef "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink) }}
   {{- with .Params.features }}{{ $main = merge $main (dict "featureList" .) }}{{ end }}
   {{- with $img }}{{ $main = merge $main (dict "screenshot" $img) }}{{ end }}
 {{- else if in (slice "section" "term") .Kind }}
@@ -82,6 +84,8 @@
 {{- range $i, $s := . }}
   {{- $steps = $steps | append (dict "@type" "HowToStep" "position" (add $i 1) "name" $s.name "text" $s.text) }}
 {{- end }}
-<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "HowTo" "name" (printf "How to scan a document to PDF with %s" $.Title) "description" ($.Description | default "") "totalTime" "PT2M" "step" $steps | jsonify | safeJS }}</script>
+{{- $howtoName := $.Params.howto_name | default (printf "How to scan a document to PDF with %s" $.Title) }}
+{{- $totalTime := $.Params.howto_time | default "PT2M" }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "HowTo" "name" $howtoName "description" ($.Description | default "") "totalTime" $totalTime "step" $steps | jsonify | safeJS }}</script>
 {{- end }}
 {{- end }}

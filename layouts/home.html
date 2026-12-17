@@ -21,7 +21,12 @@
 </section>
 {{- end }}
 
-{{- $tools := where site.RegularPages "Type" "tools" }}
+{{- $tools := slice }}
+{{- range where site.RegularPages "Type" "tools" }}
+    {{- if not .Params.hide_from_home }}
+        {{- $tools = $tools | append . }}
+    {{- end }}
+{{- end }}
 {{- if $tools }}
 <section class="home-section">
     <div class="section-header">

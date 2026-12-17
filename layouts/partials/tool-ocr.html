@@ -1,0 +1,156 @@
+<div id="ocr-app" class="ocr-app" data-tool="ocr">
+    <div class="ocr-app-header">
+        <span class="ocr-app-name">Image OCR</span>
+        <span class="ocr-app-badge">Free · Runs on your device</span>
+    </div>
+
+    <div id="ocr-init" class="ocr-overlay" role="status" aria-live="polite">
+        <div class="ocr-init-content">
+            <div class="ocr-spinner" aria-hidden="true"></div>
+            <p class="ocr-init-title">Loading offline OCR engine</p>
+            <p id="ocr-init-status">Preparing WebAssembly and model files…</p>
+            <button type="button" id="ocr-init-retry" class="ocr-btn ocr-btn-primary ocr-btn-small hidden">Reload page</button>
+        </div>
+    </div>
+
+    <div id="ocr-start" class="ocr-start hidden">
+        <div class="ocr-start-inner">
+            <p class="ocr-eyebrow">On-device image OCR</p>
+            <h2 id="ocr-start-title">Read text from any image in seconds</h2>
+            <p class="ocr-start-copy">Use your camera, import photos, drag and drop files, or paste a screenshot. Click any image to extract its text locally with a compact neural OCR engine — free, no signup, nothing is uploaded.</p>
+            <div class="ocr-start-actions">
+                <button type="button" id="ocr-start-camera" class="ocr-btn ocr-btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    Start camera
+                </button>
+                <button type="button" id="ocr-start-import" class="ocr-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    Import images
+                </button>
+                <button type="button" id="ocr-start-paste" class="ocr-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+                    Paste image
+                </button>
+            </div>
+            <p id="ocr-start-error" class="ocr-start-error" role="alert"></p>
+            <ul class="ocr-start-points">
+                <li>Camera capture, file upload, drag and drop, and Ctrl+V paste</li>
+                <li>Click any image to extract text with on-device WebAssembly OCR</li>
+                <li>Free to use · Experimental OCR · Images stay on this device</li>
+            </ul>
+            <p class="ocr-start-drop">You can also drag and drop images onto this panel, or press Ctrl+V to paste a screenshot.</p>
+        </div>
+    </div>
+
+    <div id="ocr-workspace" class="ocr-workspace hidden">
+        <div class="ocr-toolbar">
+            <span class="ocr-count" id="ocr-count">0 images</span>
+            <div class="ocr-toolbar-actions">
+                <button type="button" id="ocr-add-btn" class="ocr-icon-text-btn" title="Import images">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    Import
+                </button>
+                <button type="button" id="ocr-camera-btn" class="ocr-icon-text-btn" title="Take a photo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    Camera
+                </button>
+                <button type="button" id="ocr-paste-btn" class="ocr-icon-text-btn" title="Paste from clipboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+                    Paste
+                </button>
+                <button type="button" id="ocr-clear-btn" class="ocr-icon-text-btn ocr-danger-btn" title="Remove all images">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                    Clear
+                </button>
+            </div>
+        </div>
+
+        <div class="ocr-main">
+            <div class="ocr-stage-wrap">
+                <div class="ocr-stage" id="ocr-stage">
+                    <canvas id="ocr-preview-canvas" role="img" aria-label="Selected image. Click the image to extract text."></canvas>
+                    <div class="ocr-stage-hint" id="ocr-stage-hint">Click the image to extract text</div>
+                    <div class="ocr-stage-loading hidden" id="ocr-stage-loading" role="status" aria-live="polite">
+                        <div class="ocr-spinner" aria-hidden="true"></div>
+                        <span>Extracting text…</span>
+                    </div>
+                </div>
+                <div class="ocr-thumbs" id="ocr-thumbs" role="list" aria-label="Added images"></div>
+            </div>
+
+            <aside class="ocr-result" id="ocr-result" aria-label="OCR result">
+                <div class="ocr-result-empty" id="ocr-result-empty">
+                    <div class="ocr-result-ico" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3"/><path d="M8 9h8M8 12h8M8 15h5"/></svg>
+                    </div>
+                    <h3>Click the image to extract text</h3>
+                    <p>Text is recognized locally in your browser. Detected lines and words are outlined on the image, and the extracted text appears here.</p>
+                </div>
+
+                <div class="ocr-result-loading hidden" id="ocr-result-loading" role="status" aria-live="polite">
+                    <div class="ocr-spinner" aria-hidden="true"></div>
+                    <h3>Extracting text…</h3>
+                    <p>The first run may take a moment while the model warms up.</p>
+                </div>
+
+                <div class="ocr-result-error hidden" id="ocr-result-error" role="alert">
+                    <div class="ocr-result-ico ocr-result-ico-error" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+                    </div>
+                    <h3>Could not read this image</h3>
+                    <p id="ocr-error-text">Something went wrong while extracting text.</p>
+                    <button type="button" id="ocr-retry-btn" class="ocr-btn ocr-btn-small">Try again</button>
+                </div>
+
+                <div class="ocr-result-body hidden" id="ocr-result-body">
+                    <div class="ocr-result-head">
+                        <div>
+                            <h3>Extracted text</h3>
+                            <p class="ocr-result-source" id="ocr-result-source"></p>
+                        </div>
+                        <div class="ocr-metrics" id="ocr-metrics"></div>
+                    </div>
+                    <pre id="ocr-text" class="ocr-text"></pre>
+                    <div class="ocr-result-actions">
+                        <button type="button" id="ocr-copy-btn" class="ocr-btn ocr-btn-small">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            Copy text
+                        </button>
+                        <button type="button" id="ocr-download-btn" class="ocr-btn ocr-btn-small">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Download .txt
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <div id="ocr-camera" class="ocr-camera hidden" role="dialog" aria-modal="true" aria-labelledby="ocr-camera-title">
+        <div class="ocr-camera-head">
+            <button type="button" id="ocr-camera-close" class="ocr-icon-btn" aria-label="Close camera" title="Close camera">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </button>
+            <h3 id="ocr-camera-title">Take a photo</h3>
+            <select id="ocr-camera-select" class="ocr-select" aria-label="Select camera"></select>
+        </div>
+        <div class="ocr-camera-stage">
+            <video id="ocr-video" autoplay playsinline muted></video>
+            <div class="ocr-camera-msg" id="ocr-camera-msg" role="status" aria-live="polite">Starting camera…</div>
+        </div>
+        <div class="ocr-camera-hint">Fill the frame with clear, upright text for the best result.</div>
+        <div class="ocr-camera-controls">
+            <button type="button" id="ocr-switch-camera" class="ocr-icon-btn" aria-label="Switch camera" title="Switch camera">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </button>
+            <button type="button" id="ocr-shutter" class="ocr-shutter" aria-label="Capture photo" title="Capture photo"><span></span></button>
+            <button type="button" id="ocr-camera-retry" class="ocr-icon-btn" aria-label="Retry camera" title="Retry camera">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="ocr-drop-hint" aria-hidden="true">Drop images to extract text</div>
+    <div id="ocr-toast" class="ocr-toast" role="status" aria-live="polite"></div>
+    <input id="ocr-file-input" type="file" accept="image/*" multiple hidden>
+</div>
