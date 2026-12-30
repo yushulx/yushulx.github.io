@@ -19,6 +19,7 @@ More than 200 of those tutorials are published on [Dynamsoft CodePool](https://w
 
 The open-source packages behind the tutorials:
 
+- [SymbolGen](/projects/symbolgen/) — pure-Rust generator for barcodes, structured payloads, and test datasets on six platforms.
 - [Flutter Barcode SDK](/projects/flutter-barcode-sdk/) — 1D/2D barcode recognition on six platforms.
 - [Flutter Capture Vision](/projects/flutter-capture-vision/) — barcode, MRZ, and document detection on six platforms.
 - [Flutter Lite Camera](/projects/flutter-lite-camera/) — lightweight camera preview and RGB888 frame capture on six platforms.

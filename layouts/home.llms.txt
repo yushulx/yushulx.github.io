@@ -1,7 +1,7 @@
 # Xiao Ling — Flutter Barcode, MRZ & Camera Tutorials
 > {{ site.Params.description }}
 
-This site belongs to Xiao Ling (yushulx): an open-source author and technical content writer. It hosts the packages he builds (Flutter and Python camera, barcode, MRZ, and document-capture tooling) and the engineering notes behind them. Most of his developer tutorials are published on Dynamsoft CodePool.
+This site belongs to Xiao Ling (yushulx): an open-source author and technical content writer. It hosts the packages he builds (Rust, Flutter, and Python barcode generation, camera, MRZ, and document-capture tooling) and the engineering notes behind them. Most of his developer tutorials are published on Dynamsoft CodePool.
 
 Author entity: Xiao Ling, technical content writer for barcode scanning, QR code recognition, MRZ (passport/ID) recognition, document capture, and camera APIs across Flutter, Python, C++, JavaScript, .NET, Java, Go, Node.js, Android, iOS, macOS, Windows, Linux, and the web.
 - GitHub: https://github.com/yushulx
@@ -11,7 +11,7 @@ Author entity: Xiao Ling, technical content writer for barcode scanning, QR code
 {{- range where site.RegularPages "Type" "projects" }}
 {{- $plats := "" }}{{- range $i, $p := (.Params.platforms | default slice) }}{{- if $i }}{{- $plats = printf "%s, %s" $plats $p }}{{- else }}{{- $plats = $p }}{{ end }}{{ end }}
 - [{{ .Title }}]({{ .Permalink }}) (updated {{ .Lastmod.Format "2006-01-02" }}): {{ .Description | default .Summary }}
-  Platforms: {{ $plats }} | License: {{ .Params.license | default "see repository" }}{{ with .Params.github }} | Code: {{ . }}{{ end }}{{ with .Params.registry }} | Package: {{ . }}{{ end }}{{ with .Params.demo }} | Demo: {{ . }}{{ end }}
+  Platforms: {{ $plats }} | License: {{ .Params.license | default "see repository" }}{{ with .Params.github }} | Code: {{ . }}{{ end }}{{ if .Params.registry }} | {{ .Params.registryLabel | default "Package" }}: {{ .Params.registry }}{{ end }}{{ with .Params.demo }} | Demo: {{ . }}{{ end }}
 {{- end }}
 
 ## Tools
@@ -27,6 +27,7 @@ Author entity: Xiao Ling, technical content writer for barcode scanning, QR code
 {{- end }}
 
 ## Topics
+- [Rust]({{ "tags/rust/" | absURL }}): SymbolGen — pure-Rust barcode, payload, and test-dataset generation.
 - [Flutter]({{ "tags/flutter/" | absURL }}): cross-platform barcode, MRZ, document, and camera plugins.
 - [Barcode]({{ "tags/barcode/" | absURL }}): 1D/2D barcode and QR code recognition.
 - [MRZ]({{ "tags/mrz/" | absURL }}): passport and ID machine-readable-zone recognition and parsing.

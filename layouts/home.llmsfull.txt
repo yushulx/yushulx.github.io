@@ -10,7 +10,7 @@ URL: {{ .Permalink }}
 {{ with .Description }}Summary: {{ . }}
 {{ end }}{{ $plats := "" }}{{ range $i, $p := (.Params.platforms | default slice) }}{{ if $i }}{{ $plats = printf "%s, %s" $plats $p }}{{ else }}{{ $plats = $p }}{{ end }}{{ end }}{{ with $plats }}Platforms: {{ . }}
 {{ end }}{{ with .Params.github }}Code: {{ . }}
-{{ end }}{{ with .Params.registry }}Package: {{ . }}
+{{ end }}{{ if .Params.registry }}{{ .Params.registryLabel | default "Package" }}: {{ .Params.registry }}
 {{ end }}
 {{ .Plain }}
 {{- end }}
