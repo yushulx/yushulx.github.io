@@ -1,7 +1,8 @@
 ---
 title: "Free Online Document Scanner — Scan to PDF"
 date: 2026-12-16
-lastmod: 2026-12-16
+lastmod: 2026-12-30
+app_version: "20261230a"
 description: "Scan documents in your browser using your camera or photos. Automatic page detection, perspective correction, filters, and PDF export — free, no uploads."
 summary: "A free browser-based document scanner with multi-page capture, automatic edge detection, perspective correction, and PDF, PNG, or long-image export. Runs entirely on your device."
 keywords: ["free document scanner", "online document scanner", "scan to PDF", "multi-page document scanner", "camera document scanner", "perspective correction", "browser scanner", "no upload"]

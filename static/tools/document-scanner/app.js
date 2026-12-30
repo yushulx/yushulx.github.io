@@ -108,14 +108,14 @@ let stableCounter = 0;
 let editState = null;
 
 /* 7-day offline licence for the bundled DocScanner engine (Ed25519 token).
- * Renewed 2026-12-16; expires 2026-12-23 (renewed weekly). When it expires the
+ * Renewed 2026-12-30; expires 2027-01-07 (renewed weekly). When it expires the
  * engine locks and the UI switches to the #license-screen state, which asks
  * visitors to contact lingxiao1002@gmail.com for renewal. To renew: issue a
  * new 7-day token with tools/license_gen.py in the document-scanner repo,
  * paste it here, and bump the app.js ?v= query in layouts/tools/single.html
  * so browsers fetch the updated file. */
 const DOCSCANNER_LICENSE =
-    "eyJleHAiOjE3OTc5OTA0MjcsImZlYXR1cmVzIjpbXSwiaWF0IjoxNzk3Mzg1NjI3LCJsaWNlbnNlZSI6Inl1c2h1bHgubWUgZG9jdW1lbnQgc2Nhbm5lciAoNy1kYXkpIiwidiI6MX0.3Fsv2V5UcbhieHr_1x9J8T1fh2w7ERfJJndhYK4sHKVdl9eOS69H5Z4lkA4Y4xREX4jP9Y0RVzxi_B98WFm7DA";
+    "eyJleHAiOjE3OTkzNjYzOTksImZlYXR1cmVzIjpbXSwiaWF0IjoxNzk4NjIyMTc1LCJsaWNlbnNlZSI6Inl1c2h1bHgubWUgZG9jdW1lbnQgc2Nhbm5lciAodW50aWwgMjAyNy0wMS0wNykiLCJ2IjoxfQ.6QLTLWD7TL3fmUqFtCWVqg-CTAVO3KHzdq7eni79xPEvkIwdEoVpWusFN5i5x5dvH3egnY60n-JQpsS5ZWYWBw";
 
 /* Scanner state. The engine instance keeps temporal filter state, so it is
  * created once and reused across camera frames; one-off stills reset it. */
