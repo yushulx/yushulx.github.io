@@ -14,7 +14,8 @@
         <a href="/projects/">All projects →</a>
     </div>
     <div class="project-grid home-projects">
-        {{- range $projects.ByWeight }}
+        {{- /* Home shows the four most recent projects only; the rest stay in /projects/. */}}
+        {{- range first 4 $projects.ByWeight }}
         {{- partial "project-card.html" (dict "page" .) }}
         {{- end }}
     </div>
