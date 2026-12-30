@@ -5,42 +5,43 @@ body.home-page {
     --nav-width: 1120px;
 }
 
-.home-page .main {
-    padding-top: 20px;
-}
-
+/* The home header uses the same page-header geometry as every inner page
+   (same top offset, same left edge, same title scale) so navigating between
+   the home page and Projects / Tools / Posts never shifts the content. */
 .home-hero {
-    padding: 1.6rem 1.8rem 1.55rem;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: linear-gradient(135deg, var(--entry) 0%, var(--code-bg) 100%);
+    margin: 24px 0 var(--content-gap);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
 }
 
 .home-hero-eyebrow {
-    margin: 0 0 0.45rem;
+    margin: 0 0 0.55rem;
     color: var(--accent);
-    font-size: 0.74rem;
+    font-size: 0.76rem;
     font-weight: 700;
-    letter-spacing: 0.09em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 
 .home-hero-title {
     margin: 0;
-    max-width: 860px;
-    font-size: clamp(1.55rem, 3.2vw, 2.2rem);
-    line-height: 1.18;
+    max-width: 980px;
+    font-size: clamp(1.85rem, 4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.14;
     letter-spacing: -0.02em;
     text-wrap: balance;
     color: var(--primary);
 }
 
 .home-hero-lead {
-    margin: 0.6rem 0 0;
-    max-width: 760px;
+    margin: 0.75rem 0 0;
+    max-width: 860px;
     color: var(--secondary);
-    font-size: 0.96rem;
-    line-height: 1.6;
+    font-size: 1.02rem;
+    line-height: 1.62;
 }
 
 /* ---------- Sections ---------- */
@@ -322,7 +323,8 @@ body.home-page .home-projects .project-links {
     }
 
     .home-hero {
-        padding: 1.2rem 1.15rem 1.15rem;
+        margin: 18px 0 1rem;
+        padding: 0;
     }
 
     .home-hero-lead {
