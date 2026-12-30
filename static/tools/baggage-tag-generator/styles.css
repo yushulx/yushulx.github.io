@@ -1,0 +1,9 @@
+@import url("/tools/shared/generator-tool.css?v=20261231b");
+
+/* Baggage Tag Generator — page-specific tweaks. */.sgt-app .preview-stage canvas {
+    width: auto;
+    max-width: 100%;
+    max-height: 620px;
+    height: auto;
+}
+

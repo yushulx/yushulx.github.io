@@ -1,0 +1,11 @@
+@import url("/tools/shared/generator-tool.css?v=20261231b");
+
+/* Camera Calibration & Test Chart Generator — page-specific tweaks. */.sgt-app .preview-stage img {
+    max-height: 560px;
+    width: auto;
+}.sgt-app .chart-panel .hint {
+    margin-top: 0;
+}.sgt-app #meta-json {
+    max-height: 300px;
+}
+

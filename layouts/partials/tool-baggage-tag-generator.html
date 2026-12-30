@@ -1,0 +1,160 @@
+<div id="baggage-tag-generator-app" class="sgt-app" data-tool="baggage-tag-generator">
+    <div class="sgt-app-header">
+        <span class="sgt-app-name">Baggage Tag Generator</span>
+        <span class="sgt-app-badge">Free · Runs on your device</span>
+    </div>
+
+    <div class="notice-banner" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+        </svg>
+        <div>
+            <strong>Specimen tags only — not a real IATA message.</strong> The payload follows a documented
+            BSM-style test format rather than an airline departure-control contract. Use it for scanning
+            and printing tests, never for actual baggage handling.
+        </div>
+    </div>
+
+    <div class="tool-grid">
+        <div class="card">
+            <div class="card-header">
+                <h2>Baggage and flight</h2>
+                <span class="card-badge" id="route-badge">YUL → FRA</span>
+            </div>
+            <div class="card-body">
+                <div class="form-row">
+                    <div class="field-grid">
+                        <div class="form-group">
+                            <label for="carrier">Airline code (2 letters)</label>
+                            <input id="carrier" class="form-control" type="text" maxlength="2" value="AC" autocomplete="off" spellcheck="false">
+                        </div>
+                        <div class="form-group">
+                            <label for="airline-numeric">Airline numeric code (3 digits)</label>
+                            <input id="airline-numeric" class="form-control" type="text" maxlength="3" value="014" inputmode="numeric">
+                        </div>
+                        <div class="form-group">
+                            <label for="flight-number">Flight number</label>
+                            <input id="flight-number" class="form-control" type="text" maxlength="4" value="875" inputmode="numeric">
+                        </div>
+                        <div class="form-group">
+                            <label for="flight-date">Flight date</label>
+                            <input id="flight-date" class="form-control" type="date" value="2026-02-14">
+                            <span class="field-hint" id="julian-hint">Julian date 045</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="field-grid">
+                        <div class="form-group">
+                            <label for="origin">Origin (IATA airport code)</label>
+                            <input id="origin" class="form-control" type="text" maxlength="3" value="YUL" autocomplete="off" spellcheck="false">
+                        </div>
+                        <div class="form-group">
+                            <label for="destination">Destination (IATA airport code)</label>
+                            <input id="destination" class="form-control" type="text" maxlength="3" value="FRA" autocomplete="off" spellcheck="false">
+                        </div>
+                        <div class="form-group">
+                            <label for="tag-number">Baggage tag number (10 digits)</label>
+                            <input id="tag-number" class="form-control" type="text" maxlength="10" value="0140001234" inputmode="numeric" autocomplete="off" spellcheck="false">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="field-grid">
+                        <div class="form-group">
+                            <label for="passenger">Passenger name</label>
+                            <input id="passenger" class="form-control" type="text" maxlength="48" value="SPECIMEN/PASSENGER" autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label for="pnr">PNR / record locator</label>
+                            <input id="pnr" class="form-control" type="text" maxlength="8" value="ABC123" autocomplete="off" spellcheck="false">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="field-grid">
+                        <div class="form-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input id="weight" class="form-control" type="number" min="1" max="99" step="0.5" value="23">
+                        </div>
+                        <div class="form-group">
+                            <label for="pieces">Pieces</label>
+                            <select id="pieces" class="form-control">
+                                <option value="1" selected>1 piece</option>
+                                <option value="2">2 pieces</option>
+                                <option value="3">3 pieces</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="cabin-class">Cabin</label>
+                            <select id="cabin-class" class="form-control">
+                                <option value="Y" selected>Economy (Y)</option>
+                                <option value="W">Premium economy (W)</option>
+                                <option value="C">Business (C)</option>
+                                <option value="F">First (F)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="field-grid">
+                        <div class="form-group">
+                            <label for="symbology">Barcode symbology</label>
+                            <select id="symbology" class="form-control">
+                                <option value="pdf417" selected>PDF417 (baggage tag standard)</option>
+                                <option value="code128">Code 128</option>
+                                <option value="qrcode">QR Code</option>
+                                <option value="datamatrix">Data Matrix</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button id="randomize" class="btn btn-primary" type="button">Randomize tag</button>
+                    <button id="reset" class="btn btn-secondary" type="button">Restore defaults</button>
+                </div>
+                <p class="status-line" id="status" role="status"></p>
+            </div>
+        </div>
+    
+        <div class="tool-stack">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Tag preview</h2>
+                    <span class="card-badge" id="size-badge">—</span>
+                </div>
+                <div class="card-body">
+                    <div class="preview-stage">
+                        <canvas id="tag-canvas" width="900" height="1620" aria-label="Baggage tag preview"></canvas>
+                    </div>
+                    <div class="button-group">
+                        <button id="download-png" class="btn btn-primary" type="button">Download tag PNG</button>
+                        <button id="download-barcode" class="btn btn-secondary" type="button">Download barcode PNG</button>
+                        <button id="download-json" class="btn btn-secondary" type="button">Download payload JSON</button>
+                    </div>
+                    <p class="hint">The tag is 100 × 180 mm at 9 px/mm (about 229 DPI). The barcode encodes the BSM-style test payload shown below.</p>
+                </div>
+            </div>
+    
+            <div class="card">
+                <div class="card-header">
+                    <h2>Payload and ground truth</h2>
+                    <span class="card-badge" id="payload-badge">—</span>
+                </div>
+                <div class="card-body">
+                    <div class="output-label">BSM-style payload</div>
+                    <div class="code-block">
+                        <button type="button" class="copy-btn" data-copy-target="bsm-payload">Copy</button>
+                        <pre id="bsm-payload"></pre>
+                    </div>
+                    <div class="meta-grid" id="meta-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="{{ "tools/shared/symbolgen/symbolgen-global.js?v=20261231a" | relURL }}"></script>
+<script src="{{ "tools/shared/generator-tool.js?v=20261231a" | relURL }}"></script>

@@ -1,0 +1,27 @@
+@import url("/tools/shared/generator-tool.css?v=20261231b");
+
+/* Rail Ticket Generator — page-specific tweaks. */.sgt-app .preview-stage canvas {
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+}.sgt-app .layout-table {
+    max-height: none;
+    overflow-x: auto;
+    border: 1px solid var(--dy-gray-200);
+    border-radius: var(--radius-sm);
+}.sgt-app .layout-table .spec-table td {
+    padding: 0.3rem 0.25rem;
+    border-bottom: 1px solid var(--dy-gray-100);
+}.sgt-app .layout-table .cell-num {
+    width: 52px;
+    padding: 0.4rem 0.3rem;
+    text-align: center;
+}.sgt-app .layout-table input.form-control {
+    font-size: 0.82rem;
+    padding: 0.4rem 0.45rem;
+}.sgt-app #payload-text {
+    max-height: 170px;
+}.sgt-app #parsed-json {
+    max-height: 300px;
+}
+

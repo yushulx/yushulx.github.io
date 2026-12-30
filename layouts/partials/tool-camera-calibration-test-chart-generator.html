@@ -1,0 +1,195 @@
+<div id="camera-calibration-test-chart-generator-app" class="sgt-app" data-tool="camera-calibration-test-chart-generator">
+    <div class="sgt-app-header">
+        <span class="sgt-app-name">Camera Calibration Test Chart Generator</span>
+        <span class="sgt-app-badge">Free · Runs on your device</span>
+    </div>
+
+    <div class="notice-banner" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+        </svg>
+        <div>
+            <strong>Print at 100% scale.</strong> Printer "fit to page" scaling changes the physical size.
+            The geometry JSON reports millimetre coordinates at the configured DPI so you can verify the
+            scale after printing or feed the coordinates into calibration code.
+        </div>
+    </div>
+
+    <div class="tool-grid">
+        <div class="card">
+            <div class="card-header">
+                <h2>Chart settings</h2>
+                <span class="card-badge" id="chart-badge">Checkerboard</span>
+            </div>
+            <div class="card-body">
+                <div class="tabs" role="tablist" aria-label="Chart type" id="chart-tabs">
+                    <button type="button" class="tab" role="tab" data-value="checkerboard" aria-selected="true">Checkerboard</button>
+                    <button type="button" class="tab" role="tab" data-value="dots" aria-selected="false">Dot grid</button>
+                    <button type="button" class="tab" role="tab" data-value="charuco" aria-selected="false">ChArUco</button>
+                    <button type="button" class="tab" role="tab" data-value="sfr" aria-selected="false">Slanted edge</button>
+                    <button type="button" class="tab" role="tab" data-value="grayscale" aria-selected="false">Grayscale &amp; colour</button>
+                    <button type="button" class="tab" role="tab" data-value="distortion_grid" aria-selected="false">Distortion grid</button>
+                    <button type="button" class="tab" role="tab" data-value="quality_card" aria-selected="false">Quality card</button>
+                </div>
+    
+                <div class="chart-panel" data-kind="checkerboard">
+                    <p class="hint" style="margin-top:0;margin-bottom:1rem;">Black and white chessboard with inner corner coordinates for camera intrinsics and lens distortion calibration.</p>
+                    <div class="form-row">
+                        <div class="field-grid">
+                            <div class="form-group"><label for="cb-cols">Columns (2–60)</label><input id="cb-cols" class="form-control" type="number" data-field="cols" data-type="int" min="2" max="60" value="9"></div>
+                            <div class="form-group"><label for="cb-rows">Rows (2–60)</label><input id="cb-rows" class="form-control" type="number" data-field="rows" data-type="int" min="2" max="60" value="6"></div>
+                            <div class="form-group"><label for="cb-square">Square size (mm)</label><input id="cb-square" class="form-control" type="number" data-field="squareMm" data-type="num" min="2" max="100" step="0.5" value="20"></div>
+                            <div class="form-group"><label for="cb-margin">Margin (mm)</label><input id="cb-margin" class="form-control" type="number" data-field="marginMm" data-type="num" min="0" max="50" step="0.5" value="4"></div>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="chart-panel" data-kind="dots" hidden>
+                    <p class="hint" style="margin-top:0;margin-bottom:1rem;">Grid of circular dots with centre coordinates, useful for sub-pixel calibration and centring checks.</p>
+                    <div class="form-row">
+                        <div class="field-grid">
+                            <div class="form-group"><label for="dots-cols">Columns (2–80)</label><input id="dots-cols" class="form-control" type="number" data-field="cols" data-type="int" min="2" max="80" value="7"></div>
+                            <div class="form-group"><label for="dots-rows">Rows (2–80)</label><input id="dots-rows" class="form-control" type="number" data-field="rows" data-type="int" min="2" max="80" value="5"></div>
+                            <div class="form-group"><label for="dots-spacing">Spacing (mm)</label><input id="dots-spacing" class="form-control" type="number" data-field="spacingMm" data-type="num" min="3" max="100" value="10"></div>
+                            <div class="form-group"><label for="dots-dot">Dot diameter (mm)</label><input id="dots-dot" class="form-control" type="number" data-field="dotMm" data-type="num" min="0.5" max="20" step="0.1" value="3"></div>
+                            <div class="form-group"><label for="dots-margin">Margin (mm)</label><input id="dots-margin" class="form-control" type="number" data-field="marginMm" data-type="num" min="0" max="50" value="8"></div>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="chart-panel" data-kind="charuco" hidden>
+                    <p class="hint" style="margin-top:0;margin-bottom:1rem;">Deterministic 4x4 marker board with corner coordinates; useful for pose and detection tests.</p>
+                    <div class="form-row">
+                        <div class="field-grid">
+                            <div class="form-group"><label for="cu-x">Squares X (2–20)</label><input id="cu-x" class="form-control" type="number" data-field="squaresX" data-type="int" min="2" max="20" value="5"></div>
+                            <div class="form-group"><label for="cu-y">Squares Y (2–20)</label><input id="cu-y" class="form-control" type="number" data-field="squaresY" data-type="int" min="2" max="20" value="4"></div>
+                            <div class="form-group"><label for="cu-square">Square size (mm)</label><input id="cu-square" class="form-control" type="number" data-field="squareMm" data-type="num" min="3" max="100" value="20"></div>
+                            <div class="form-group"><label for="cu-ratio">Marker ratio (0.4–0.9)</label><input id="cu-ratio" class="form-control" type="number" data-field="markerRatio" data-type="num" min="0.4" max="0.9" step="0.02" value="0.72"></div>
+                            <div class="form-group"><label for="cu-margin">Margin (mm)</label><input id="cu-margin" class="form-control" type="number" data-field="marginMm" data-type="num" min="0" max="50" value="6"></div>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="chart-panel" data-kind="sfr" hidden>
+                    <p class="hint" style="margin-top:0;margin-bottom:1rem;">ISO 12233-style slanted-edge target with a configurable angle and background level for SFR/MTF measurements.</p>
+                    <div class="form-row">
+                        <div class="field-grid">
+                            <div class="form-group"><label for="sfr-size">Target width (mm)</label><input id="sfr-size" class="form-control" type="number" data-field="sizeMm" data-type="num" min="10" max="200" value="40"></div>
+                            <div class="form-group"><label for="sfr-angle">Edge angle (deg)</label><input id="sfr-angle" class="form-control" type="number" data-field="angleDeg" data-type="num" min="1" max="20" step="0.5" value="5"></div>
+                            <div class="form-group"><label for="sfr-margin">Margin (mm)</label><input id="sfr-margin" class="form-control" type="number" data-field="marginMm" data-type="num" min="0" max="50" value="6"></div>
+                            <div class="form-group"><label for="sfr-bg">Background level (0–1)</label><input id="sfr-bg" class="form-control" type="number" data-field="backgroundLevel" data-type="num" min="0" max="1" step="0.05" value="0.5"></div>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="chart-panel" data-kind="grayscale" hidden>
+                    <p class="hint" style="margin-top:0;margin-bottom:1rem;">21-step grayscale wedge (5 to 32 steps) plus a 24-patch colour reference chart for exposure and colour-cast checks.</p>
+                    <div class="form-row">
+                        <div class="field-grid">
+                            <div class="form-group"><label for="gs-width">Width (mm)</label><input id="gs-width" class="form-control" type="number" data-field="widthMm" data-type="num" min="100" max="420" value="190"></div>
+                            <div class="form-group"><label for="gs-height">Height (mm)</label><input id="gs-height" class="form-control" type="number" data-field="heightMm" data-type="num" min="70" max="297" value="120"></div>
+                            <div class="form-group"><label for="gs-steps">Grayscale steps (5–32)</label><input id="gs-steps" class="form-control" type="number" data-field="grayscaleSteps" data-type="int" min="5" max="32" value="21"></div>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="chart-panel" data-kind="distortion_grid" hidden>
+                    <p class="hint" style="margin-top:0;margin-bottom:1rem;">Regular line grid with intersection coordinates for measuring barrel or pincushion distortion.</p>
+                    <div class="form-row">
+                        <div class="field-grid">
+                            <div class="form-group"><label for="dg-cols">Columns (2–60)</label><input id="dg-cols" class="form-control" type="number" data-field="cols" data-type="int" min="2" max="60" value="10"></div>
+                            <div class="form-group"><label for="dg-rows">Rows (2–60)</label><input id="dg-rows" class="form-control" type="number" data-field="rows" data-type="int" min="2" max="60" value="8"></div>
+                            <div class="form-group"><label for="dg-spacing">Spacing (mm)</label><input id="dg-spacing" class="form-control" type="number" data-field="spacingMm" data-type="num" min="3" max="100" value="10"></div>
+                            <div class="form-group"><label for="dg-margin">Margin (mm)</label><input id="dg-margin" class="form-control" type="number" data-field="marginMm" data-type="num" min="0" max="50" value="8"></div>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="chart-panel" data-kind="quality_card" hidden>
+                    <p class="hint" style="margin-top:0;margin-bottom:1rem;">ISO 15416/15415-style gradient array: each cell renders the same payload at a different contrast and module size.</p>
+                    <div class="form-row">
+                        <div class="field-grid">
+                            <div class="form-group">
+                                <label for="qc-symbology">Symbology</label>
+                                <select id="qc-symbology" class="form-control" data-field="symbology" data-type="str">
+                                    <option value="code128">Code 128</option>
+                                    <option value="qrcode">QR Code</option>
+                                    <option value="datamatrix">Data Matrix</option>
+                                    <option value="ean13">EAN-13</option>
+                                    <option value="pdf417">PDF417</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label for="qc-payload">Payload</label><input id="qc-payload" class="form-control" type="text" data-field="payload" data-type="str" value="0123456789"></div>
+                            <div class="form-group"><label for="qc-cols">Columns (1–8)</label><input id="qc-cols" class="form-control" type="number" data-field="cols" data-type="int" min="1" max="8" value="4"></div>
+                            <div class="form-group"><label for="qc-rows">Rows (1–8)</label><input id="qc-rows" class="form-control" type="number" data-field="rows" data-type="int" min="1" max="8" value="4"></div>
+                            <div class="form-group"><label for="qc-cw">Cell width (mm)</label><input id="qc-cw" class="form-control" type="number" data-field="cellWidthMm" data-type="num" min="20" max="120" value="52"></div>
+                            <div class="form-group"><label for="qc-ch">Cell height (mm)</label><input id="qc-ch" class="form-control" type="number" data-field="cellHeightMm" data-type="num" min="15" max="80" value="34"></div>
+                            <div class="form-group"><label for="qc-margin">Margin (mm)</label><input id="qc-margin" class="form-control" type="number" data-field="marginMm" data-type="num" min="0" max="30" value="6"></div>
+                            <div class="form-group"><label for="qc-cmin">Contrast min (0–1)</label><input id="qc-cmin" class="form-control" type="number" data-field="contrastMin" data-type="num" min="0" max="1" step="0.05" value="0.25"></div>
+                            <div class="form-group"><label for="qc-cmax">Contrast max (0–1)</label><input id="qc-cmax" class="form-control" type="number" data-field="contrastMax" data-type="num" min="0.1" max="1" step="0.05" value="1"></div>
+                            <div class="form-group"><label for="qc-mmin">Module min (px)</label><input id="qc-mmin" class="form-control" type="number" data-field="moduleMinPx" data-type="num" min="1" max="6" step="0.5" value="2"></div>
+                            <div class="form-group"><label for="qc-mmax">Module max (px)</label><input id="qc-mmax" class="form-control" type="number" data-field="moduleMaxPx" data-type="num" min="2" max="10" step="0.5" value="5"></div>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="form-row" style="margin-top:1.1rem;">
+                    <div class="field-grid">
+                        <div class="form-group">
+                            <label for="dpi">Raster resolution</label>
+                            <select id="dpi" class="form-control">
+                                <option value="150" selected>150 DPI (fast preview)</option>
+                                <option value="200">200 DPI</option>
+                                <option value="300">300 DPI (print quality)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="button-group">
+                    <button id="reset-chart" class="btn btn-secondary" type="button">Restore defaults</button>
+                </div>
+                <p class="status-line" id="status" role="status"></p>
+            </div>
+        </div>
+    
+        <div class="tool-stack">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Chart preview</h2>
+                    <span class="card-badge" id="size-badge">—</span>
+                </div>
+                <div class="card-body">
+                    <div class="preview-stage">
+                        <img id="preview" alt="Generated calibration or test chart preview" width="600" height="400">
+                    </div>
+                    <div class="button-group">
+                        <button id="download-png" class="btn btn-primary" type="button">Download PNG</button>
+                        <button id="download-pdf" class="btn btn-secondary" type="button">Download PDF</button>
+                        <button id="download-json" class="btn btn-secondary" type="button">Download geometry JSON</button>
+                    </div>
+                    <p class="hint" id="chart-hint"></p>
+                </div>
+            </div>
+    
+            <div class="card">
+                <div class="card-header">
+                    <h2>Geometry metadata</h2>
+                    <span class="card-badge" id="meta-badge">—</span>
+                </div>
+                <div class="card-body">
+                    <div class="meta-grid" id="meta-grid"></div>
+                    <div class="code-block">
+                        <button type="button" class="copy-btn" data-copy-target="meta-json">Copy</button>
+                        <pre id="meta-json">{}</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="{{ "tools/shared/symbolgen/symbolgen-global.js?v=20261231a" | relURL }}"></script>
+<script src="{{ "tools/shared/generator-tool.js?v=20261231a" | relURL }}"></script>

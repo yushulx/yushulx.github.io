@@ -1,0 +1,147 @@
+<div id="receipt-ocr-test-document-generator-app" class="sgt-app" data-tool="receipt-ocr-test-document-generator">
+    <div class="sgt-app-header">
+        <span class="sgt-app-name">Receipt & OCR Test Document Generator</span>
+        <span class="sgt-app-badge">Free · Runs on your device</span>
+    </div>
+
+    <div class="notice-banner" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+        </svg>
+        <div>
+            <strong>Synthetic test documents only.</strong> Totals, items, stores and barcodes are invented for
+            OCR and document-pipeline testing. Every page is stamped SPECIMEN and is not a real receipt.
+        </div>
+    </div>
+
+    <div class="tool-grid">
+        <div class="card">
+            <div class="card-header">
+                <h2>Document settings</h2>
+                <span class="card-badge" id="kind-badge">Receipt</span>
+            </div>
+            <div class="card-body">
+                <div class="tabs" role="tablist" aria-label="Document type" id="kind-tabs">
+                    <button type="button" class="tab" role="tab" data-value="receipt" aria-selected="true">Receipt</button>
+                    <button type="button" class="tab" role="tab" data-value="text_block" aria-selected="false">Text block</button>
+                </div>
+    
+                <div class="kind-panel" data-kind="receipt">
+                    <div class="form-row">
+                        <div class="field-grid">
+                            <div class="form-group">
+                                <label for="store">Store name</label>
+                                <input id="store" class="form-control" type="text" data-field="store" data-type="str" maxlength="48" value="SYMBOLGEN CORNER MARKET">
+                            </div>
+                            <div class="form-group">
+                                <label for="receipt-barcode">Footer barcode text</label>
+                                <input id="receipt-barcode" class="form-control" type="text" data-field="barcodeText" data-type="str" maxlength="32" value="RECEIPT-0001">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group grow-2">
+                            <label for="address">Address line</label>
+                            <input id="address" class="form-control" type="text" data-field="address" data-type="str" maxlength="64" value="123 TEST STREET, DEMO CITY">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group grow-2">
+                            <label for="receipt-items">Line items — one per line: name|qty|price</label>
+                            <textarea id="receipt-items" class="form-control" rows="4" spellcheck="false">TEST COLA 33CL|2|1.25
+    TEST CHIPS 150G|1|2.49
+    TEST WATER 1L|3|0.80</textarea>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="field-grid">
+                            <div class="form-group"><label for="tax-rate">Tax rate (0.08 = 8%)</label><input id="tax-rate" class="form-control" type="number" data-field="taxRate" data-type="num" min="0" max="1" step="0.01" value="0.08"></div>
+                            <div class="form-group"><label for="payment">Payment</label><input id="payment" class="form-control" type="number" data-field="payment" data-type="num" min="0" max="9999" step="0.01" value="20"></div>
+                            <div class="form-group"><label for="r-width">Width (mm)</label><input id="r-width" class="form-control" type="number" data-field="widthMm" data-type="num" min="50" max="120" value="80"></div>
+                            <div class="form-group"><label for="r-size">Text size (mm)</label><input id="r-size" class="form-control" type="number" data-field="sizeMm" data-type="num" min="1.8" max="5" step="0.1" value="2.7"></div>
+                            <div class="form-group"><label for="r-margin">Margin (mm)</label><input id="r-margin" class="form-control" type="number" data-field="marginMm" data-type="num" min="1" max="20" value="4"></div>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="kind-panel" data-kind="text_block" hidden>
+                    <div class="form-row">
+                        <div class="form-group grow-2">
+                            <label for="block-text">Text to wrap</label>
+                            <textarea id="block-text" class="form-control" rows="6" data-field="text" data-type="str" spellcheck="false">SPECIMEN TEXT BLOCK
+    Generated by SymbolGen.
+    
+    The quick brown fox jumps over the lazy dog. 0123456789
+    PACK MY BOX WITH FIVE DOZEN LIQUOR JUGS.</textarea>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="field-grid">
+                            <div class="form-group"><label for="b-width">Width (mm)</label><input id="b-width" class="form-control" type="number" data-field="widthMm" data-type="num" min="40" max="210" value="100"></div>
+                            <div class="form-group"><label for="b-size">Text size (mm)</label><input id="b-size" class="form-control" type="number" data-field="sizeMm" data-type="num" min="1.8" max="8" step="0.1" value="3"></div>
+                            <div class="form-group"><label for="b-margin">Margin (mm)</label><input id="b-margin" class="form-control" type="number" data-field="marginMm" data-type="num" min="1" max="20" value="5"></div>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="form-row" style="margin-top:1.1rem;">
+                    <div class="field-grid">
+                        <div class="form-group">
+                            <label for="dpi">Raster resolution</label>
+                            <select id="dpi" class="form-control">
+                                <option value="150">150 DPI</option>
+                                <option value="200" selected>200 DPI</option>
+                                <option value="300">300 DPI (print quality)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button id="randomize" class="btn btn-secondary" type="button">Randomize receipt</button>
+                </div>
+                <p class="status-line" id="status" role="status"></p>
+            </div>
+        </div>
+    
+        <div class="tool-stack">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Document preview</h2>
+                    <span class="card-badge" id="size-badge">—</span>
+                </div>
+                <div class="card-body">
+                    <div class="preview-stage">
+                        <img id="preview" alt="Generated OCR test document preview" width="400" height="500">
+                    </div>
+                    <div class="button-group">
+                        <button id="download-png" class="btn btn-primary" type="button">Download PNG</button>
+                        <button id="download-pdf" class="btn btn-secondary" type="button">Download PDF</button>
+                        <button id="download-json" class="btn btn-secondary" type="button">Download metadata JSON</button>
+                    </div>
+                    <p class="hint">Raster pages use the built-in 5x7 font and the PDF uses vector Courier text with the
+                        same millimetre layout, so OCR and PDF text extraction can be compared.</p>
+                </div>
+            </div>
+    
+            <div class="card">
+                <div class="card-header">
+                    <h2>Ground truth</h2>
+                    <span class="card-badge" id="truth-badge">—</span>
+                </div>
+                <div class="card-body">
+                    <div class="meta-grid" id="meta-grid"></div>
+                    <div class="output-label">Metadata JSON</div>
+                    <div class="code-block">
+                        <button type="button" class="copy-btn" data-copy-target="meta-json">Copy</button>
+                        <pre id="meta-json">{}</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="{{ "tools/shared/symbolgen/symbolgen-global.js?v=20261231a" | relURL }}"></script>
+<script src="{{ "tools/shared/generator-tool.js?v=20261231a" | relURL }}"></script>

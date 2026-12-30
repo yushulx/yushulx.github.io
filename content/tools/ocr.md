@@ -6,6 +6,7 @@ description: "Extract text from images, photos, and screenshots in your browser.
 summary: "A free browser-based OCR tool that turns images, camera photos, and screenshots into selectable text using WebAssembly. Runs on your device; the OCR model is experimental and limited by its training data."
 keywords: ["free online OCR", "image to text", "extract text from image", "OCR in browser", "offline OCR", "private OCR", "screenshot to text", "camera OCR", "WebAssembly OCR", "no upload"]
 tags: ["document", "tool"]
+tool_category: "Scanning & OCR"
 weight: 20
 app: "ocr"
 app_version: "20261217a"

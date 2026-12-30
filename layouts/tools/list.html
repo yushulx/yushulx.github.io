@@ -16,11 +16,226 @@
 
 {{- $tools := where site.RegularPages "Type" "tools" }}
 {{- if $tools }}
-<div class="project-grid tool-grid">
-    {{- range $tools.ByWeight }}
-    {{- partial "tool-card.html" (dict "page" .) }}
-    {{- end }}
+{{- $cats := slice }}
+{{- range $tools }}{{ $cats = $cats | append (.Params.tool_category | default "Other") }}{{ end }}
+<div class="tools-catalog" id="tools-catalog">
+    <div class="tools-toolbar">
+        <div class="tools-search">
+            <svg class="tools-search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+                <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                <line x1="15.4" y1="15.4" x2="20" y2="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <label class="tools-sr" for="tool-search">Search tools</label>
+            <input id="tool-search" type="search" placeholder="Search tools by name, format, feature or keyword…" autocomplete="off" spellcheck="false">
+            <button type="button" class="tools-search-clear" id="tools-search-clear" aria-label="Clear search" hidden>&times;</button>
+        </div>
+        <div class="tools-views" role="group" aria-label="Show">
+            <button type="button" class="tools-view is-active" data-view="all" aria-pressed="true">All tools</button>
+            <button type="button" class="tools-view" data-view="fav" aria-pressed="false">Favorites <span class="tools-count" data-count="fav">0</span></button>
+            <button type="button" class="tools-view" data-view="recent" aria-pressed="false">Recent</button>
+        </div>
+    </div>
+    <div class="tools-chips" role="group" aria-label="Filter by category">
+        <button type="button" class="tools-chip is-active" data-filter="all" aria-pressed="true">All</button>
+        {{- range slice "Scanning & OCR" "Documents & Forms" "Barcodes & Labels" "Developer Tools" }}
+        {{- if in $cats . }}
+        <button type="button" class="tools-chip" data-filter="{{ . | urlize }}" aria-pressed="false">{{ . }}</button>
+        {{- end }}
+        {{- end }}
+    </div>
+    <p class="tools-result" id="tools-result" aria-live="polite"></p>
+    <p class="tools-empty" id="tools-empty" hidden></p>
+    <div class="project-grid tool-grid" id="tools-grid">
+        {{- range $tools.ByWeight }}
+        {{- partial "tool-card.html" (dict "page" .) }}
+        {{- end }}
+    </div>
 </div>
+
+<noscript>
+    <style>.tools-toolbar,.tools-chips,.tools-result,.tool-fav{display:none}</style>
+</noscript>
+
+<script>
+(function () {
+    'use strict';
+
+    var FAV_KEY = 'yushulx.tools.fav';
+    var RECENT_KEY = 'yushulx.tools.recent';
+    var RECENT_MAX = 8;
+
+    var root = document.getElementById('tools-catalog');
+    if (!root) return;
+
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.tool-card'));
+    var grid = document.getElementById('tools-grid');
+    var searchInput = document.getElementById('tool-search');
+    var searchClear = document.getElementById('tools-search-clear');
+    var emptyState = document.getElementById('tools-empty');
+    var resultLine = document.getElementById('tools-result');
+    var favCount = root.querySelector('[data-count="fav"]');
+
+    var view = 'all';
+    var filter = 'all';
+    var query = '';
+
+    function readList(key) {
+        try {
+            var raw = JSON.parse(localStorage.getItem(key) || '[]');
+            return Array.isArray(raw) ? raw.filter(function (s) { return typeof s === 'string'; }) : [];
+        } catch (e) { return []; }
+    }
+
+    function writeList(key, list) {
+        try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) { /* private mode */ }
+    }
+
+    var favorites = readList(FAV_KEY);
+    var recent = readList(RECENT_KEY);
+
+    function isFav(slug) { return favorites.indexOf(slug) !== -1; }
+
+    function paintStars() {
+        Array.prototype.forEach.call(root.querySelectorAll('.tool-fav'), function (btn) {
+            var on = isFav(btn.getAttribute('data-slug'));
+            var card = btn.closest('.tool-card');
+            var title = card ? card.getAttribute('data-title') : 'tool';
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            btn.setAttribute('aria-label', (on ? 'Remove ' : 'Add ') + title + (on ? ' from favorites' : ' to favorites'));
+            btn.title = on ? 'In favorites' : 'Add to favorites';
+        });
+        if (favCount) favCount.textContent = String(favorites.length);
+    }
+
+    function matches(card) {
+        if (filter !== 'all' && card.getAttribute('data-category') !== filter) return false;
+        if (view === 'fav' && !isFav(card.getAttribute('data-slug'))) return false;
+        if (view === 'recent' && recent.indexOf(card.getAttribute('data-slug')) === -1) return false;
+        if (query && (card.getAttribute('data-keywords') || '').indexOf(query) === -1) return false;
+        return true;
+    }
+
+    function escapeHtml(s) {
+        return s.replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+
+    function apply() {
+        var total = 0;
+        cards.forEach(function (card) {
+            var show = matches(card);
+            card.hidden = !show;
+            if (show) total++;
+            if (view === 'recent') {
+                var idx = recent.indexOf(card.getAttribute('data-slug'));
+                card.style.order = idx === -1 ? '99' : String(idx);
+            } else {
+                card.style.order = '';
+            }
+        });
+
+        if (resultLine) {
+            if (view === 'all' && filter === 'all' && !query) {
+                resultLine.textContent = cards.length + (cards.length === 1 ? ' tool' : ' tools');
+            } else {
+                resultLine.textContent = total + (total === 1 ? ' tool matches' : ' tools match');
+            }
+        }
+
+        if (emptyState) {
+            emptyState.hidden = total > 0;
+            if (total === 0) {
+                if (query) {
+                    emptyState.innerHTML = 'No tool matches &ldquo;' + escapeHtml(query)
+                        + '&rdquo;. <button type="button" class="tools-linkbtn" id="tools-empty-reset">Clear search and filters</button>';
+                } else if (view === 'fav') {
+                    emptyState.textContent = 'No favorites yet. Tap the star on any tool card to keep it here.';
+                } else if (view === 'recent') {
+                    emptyState.textContent = 'Nothing here yet. Tools you open are listed here so you can find them again.';
+                } else {
+                    emptyState.textContent = 'No tools in this category.';
+                }
+            }
+            var reset = document.getElementById('tools-empty-reset');
+            if (reset) reset.addEventListener('click', clearAll);
+        }
+        if (searchClear) searchClear.hidden = !query;
+    }
+
+    function setView(next) {
+        view = next;
+        Array.prototype.forEach.call(root.querySelectorAll('[data-view]'), function (btn) {
+            var on = btn.getAttribute('data-view') === next;
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            btn.classList.toggle('is-active', on);
+        });
+        apply();
+    }
+
+    function setFilter(next) {
+        filter = next;
+        Array.prototype.forEach.call(root.querySelectorAll('[data-filter]'), function (btn) {
+            var on = btn.getAttribute('data-filter') === next;
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            btn.classList.toggle('is-active', on);
+        });
+        apply();
+    }
+
+    function clearAll() {
+        query = '';
+        if (searchInput) searchInput.value = '';
+        setFilter('all');
+        setView('all');
+    }
+
+    root.addEventListener('click', function (event) {
+        var star = event.target.closest('.tool-fav');
+        if (star) {
+            event.preventDefault();
+            var slug = star.getAttribute('data-slug');
+            var at = favorites.indexOf(slug);
+            if (at === -1) favorites.unshift(slug); else favorites.splice(at, 1);
+            writeList(FAV_KEY, favorites);
+            paintStars();
+            if (view === 'fav') apply();
+            return;
+        }
+        var viewBtn = event.target.closest('[data-view]');
+        if (viewBtn) { setView(viewBtn.getAttribute('data-view')); return; }
+        var chip = event.target.closest('[data-filter]');
+        if (chip) { setFilter(chip.getAttribute('data-filter')); return; }
+        var link = event.target.closest('a[href]');
+        if (link && link.closest('.tool-card')) {
+            var card = link.closest('.tool-card');
+            var id = card.getAttribute('data-slug');
+            if (id) {
+                recent = [id].concat(recent.filter(function (x) { return x !== id; })).slice(0, RECENT_MAX);
+                writeList(RECENT_KEY, recent);
+            }
+        }
+    });
+
+    if (searchInput) {
+        searchInput.addEventListener('input', function () {
+            query = searchInput.value.trim().toLowerCase();
+            apply();
+        });
+        searchInput.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') { searchInput.value = ''; query = ''; apply(); }
+        });
+    }
+    if (searchClear) {
+        searchClear.addEventListener('click', function () {
+            searchInput.value = ''; query = ''; apply(); searchInput.focus();
+        });
+    }
+
+    paintStars();
+    apply();
+})();
+</script>
 {{- end }}
 
 {{- end }}

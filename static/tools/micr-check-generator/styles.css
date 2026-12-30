@@ -1,0 +1,13 @@
+@import url("/tools/shared/generator-tool.css?v=20261231b");
+
+/* MICR Check Generator — page-specific tweaks. */.sgt-app .preview-stage img {
+    width: 100%;
+    max-width: 720px;
+}.sgt-app #micr-line {
+    white-space: pre-wrap;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+}.sgt-app #meta-json {
+    max-height: 280px;
+}
+

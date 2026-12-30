@@ -1,0 +1,9 @@
+@import url("/tools/shared/generator-tool.css?v=20261231b");
+
+/* Document Security Mark Generator — page-specific tweaks. */.sgt-app .preview-stage img {
+    max-height: 420px;
+    width: auto;
+}.sgt-app #meta-json {
+    max-height: 300px;
+}
+

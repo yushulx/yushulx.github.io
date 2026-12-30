@@ -1,0 +1,166 @@
+<div id="medical-label-generator-app" class="sgt-app" data-tool="medical-label-generator">
+    <div class="sgt-app-header">
+        <span class="sgt-app-name">Medical Label Generator</span>
+        <span class="sgt-app-badge">Free · Runs on your device</span>
+    </div>
+
+    <div class="notice-banner" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+        </svg>
+        <div>
+            <strong>Specimen labels only.</strong> This page produces synthetic test barcodes and labels for
+            scanner, printer and parser tests. It is not a certified ISBT 128 or HIBCC labeling system and
+            must not be used for clinical products.
+        </div>
+    </div>
+
+    <div class="tool-grid">
+        <div class="card">
+            <div class="card-header">
+                <h2>Label fields</h2>
+                <span class="card-badge" id="standard-badge">ISBT 128</span>
+            </div>
+            <div class="card-body">
+                <div class="tabs" role="tablist" aria-label="Healthcare barcode standard" id="standard-tabs">
+                    <button type="button" class="tab" role="tab" data-value="isbt128" aria-selected="true">ISBT 128</button>
+                    <button type="button" class="tab" role="tab" data-value="hibcc" aria-selected="false">HIBCC</button>
+                </div>
+    
+                <div class="standard-panel" data-kind="isbt128">
+                    <p class="hint" style="margin-top:0;margin-bottom:1rem;">Donation / product data content: <code>=DIN&gt;PRODUCT}EXPIRY~COLLECTION\ABO|NNN</code>.</p>
+                    <div class="form-row">
+                        <div class="field-grid">
+                            <div class="form-group">
+                                <label for="din">Donation ID (13 alphanumeric)</label>
+                                <input id="din" class="form-control" type="text" maxlength="13" value="A999923456789" autocomplete="off" spellcheck="false">
+                            </div>
+                            <div class="form-group">
+                                <label for="product-code">Product code (1–8 alphanumeric)</label>
+                                <input id="product-code" class="form-control" type="text" maxlength="8" value="E0331V1" autocomplete="off" spellcheck="false">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="field-grid">
+                            <div class="form-group">
+                                <label for="expiry">Expiry date (YYMMDD or YYYYMMDD)</label>
+                                <input id="expiry" class="form-control" type="text" maxlength="8" value="271231" inputmode="numeric" autocomplete="off">
+                            </div>
+                            <div class="form-group">
+                                <label for="collection">Collection date (optional)</label>
+                                <input id="collection" class="form-control" type="text" maxlength="8" value="261215" inputmode="numeric" autocomplete="off">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="field-grid">
+                            <div class="form-group">
+                                <label for="abo">ABO group</label>
+                                <select id="abo" class="form-control">
+                                    <option value="" selected>Not encoded</option>
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                    <option value="AB">AB</option>
+                                    <option value="O">O</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="rh">Rh factor</label>
+                                <select id="rh" class="form-control">
+                                    <option value="" selected>Not encoded</option>
+                                    <option value="+">Positive (+)</option>
+                                    <option value="-">Negative (-)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="standard-panel" data-kind="hibcc" hidden>
+                    <p class="hint" style="margin-top:0;margin-bottom:1rem;">Primary HIBCC data: <code>+LIC(4)+PCN+check</code> using the Code 39 alphabet and mod-43 check character.</p>
+                    <div class="form-row">
+                        <div class="field-grid">
+                            <div class="form-group">
+                                <label for="lic">Labeler ID code (LIC, 4 characters)</label>
+                                <input id="lic" class="form-control" type="text" maxlength="4" value="A123" autocomplete="off" spellcheck="false">
+                            </div>
+                            <div class="form-group">
+                                <label for="pcn">Product / catalog number (1–18)</label>
+                                <input id="pcn" class="form-control" type="text" maxlength="18" value="BJC5D6E71" autocomplete="off" spellcheck="false">
+                            </div>
+                            <div class="form-group">
+                                <label for="expected-check">Check character (optional)</label>
+                                <input id="expected-check" class="form-control" type="text" maxlength="1" value="" placeholder="calculated if blank" autocomplete="off" spellcheck="false">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="form-row" style="margin-top:1.1rem;">
+                    <div class="field-grid">
+                        <div class="form-group">
+                            <label for="symbology">Barcode carrier</label>
+                            <select id="symbology" class="form-control">
+                                <option value="code128" selected>Code 128</option>
+                                <option value="datamatrix">Data Matrix</option>
+                                <option value="qrcode">QR Code</option>
+                                <option value="code39">Code 39 (HIBCC)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button id="randomize" class="btn btn-primary" type="button">Randomize fields</button>
+                    <button id="reset" class="btn btn-secondary" type="button">Restore defaults</button>
+                </div>
+                <p class="status-line" id="status" role="status"></p>
+            </div>
+        </div>
+    
+        <div class="tool-stack">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Label preview</h2>
+                    <span class="card-badge" id="size-badge">—</span>
+                </div>
+                <div class="card-body">
+                    <div class="preview-stage">
+                        <canvas id="label-canvas" width="1100" height="720" aria-label="Specimen medical label preview"></canvas>
+                    </div>
+                    <div class="button-group">
+                        <button id="download-label" class="btn btn-primary" type="button">Download label PNG</button>
+                        <button id="download-barcode" class="btn btn-secondary" type="button">Download barcode PNG</button>
+                        <button id="download-json" class="btn btn-secondary" type="button">Download JSON</button>
+                    </div>
+                    <p class="hint">ISBT labels use <code>=DIN&gt;PRODUCT}EXPIRY~COLLECTION\ABO|NNN</code>; HIBCC uses <code>+LIC+PCN+check</code>. The parsed JSON shows how the payload decodes.</p>
+                </div>
+            </div>
+    
+            <div class="card">
+                <div class="card-header">
+                    <h2>Payload &amp; parsed truth</h2>
+                    <span class="card-badge" id="check-badge">—</span>
+                </div>
+                <div class="card-body">
+                    <div class="output-label">Payload</div>
+                    <div class="code-block">
+                        <button type="button" class="copy-btn" data-copy-target="payload-text">Copy</button>
+                        <pre id="payload-text"></pre>
+                    </div>
+                    <div class="meta-grid" id="meta-grid"></div>
+                    <div class="output-label">Parsed result</div>
+                    <div class="code-block">
+                        <button type="button" class="copy-btn" data-copy-target="parsed-json">Copy</button>
+                        <pre id="parsed-json">{}</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="{{ "tools/shared/symbolgen/symbolgen-global.js?v=20261231a" | relURL }}"></script>
+<script src="{{ "tools/shared/generator-tool.js?v=20261231a" | relURL }}"></script>

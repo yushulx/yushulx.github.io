@@ -1,3 +1,9 @@
+/* Unify content and header width across all pages (match the Tools catalog). */
+:root {
+    --main-width: 1120px;
+    --nav-width: 1120px;
+}
+
 /* ---------- Media sizing ---------- */
 
 /* Never let an image outgrow its column, and keep tall screenshots sane on phones. */

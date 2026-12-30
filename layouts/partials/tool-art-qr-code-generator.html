@@ -1,0 +1,158 @@
+<div id="art-qr-code-generator-app" class="sgt-app" data-tool="art-qr-code-generator">
+    <div class="sgt-app-header">
+        <span class="sgt-app-name">Art QR Code Generator</span>
+        <span class="sgt-app-badge">Free · Runs on your device</span>
+    </div>
+
+    <div class="notice-banner" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+        </svg>
+        <div>
+            <strong>Always test with a real scanner.</strong> The report flags common risk factors such as
+            low contrast, tiny modules, short quiet zone or very large gaps, but it cannot guarantee every
+            camera and decoder will read a heavily stylised code. Print a proof at final size and scan it.
+        </div>
+    </div>
+
+    <div class="tool-grid">
+        <div class="card">
+            <div class="card-header">
+                <h2>QR content and style</h2>
+                <span class="card-badge" id="ec-badge">H</span>
+            </div>
+            <div class="card-body">
+                <div class="form-row">
+                    <div class="form-group grow-2">
+                        <label for="qr-text">Text or URL</label>
+                        <textarea id="qr-text" class="form-control" rows="2" maxlength="1200" spellcheck="false">https://www.dynamsoft.com/codepool/demos/</textarea>
+                        <span class="field-hint">The payload encoded in the QR code. Short URLs produce larger, more readable modules.</span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="field-grid">
+                        <div class="form-group">
+                            <label for="ec-level">Error correction</label>
+                            <select id="ec-level" class="form-control">
+                                <option value="L">L — 7% recovery</option>
+                                <option value="M">M — 15% recovery</option>
+                                <option value="Q">Q — 25% recovery</option>
+                                <option value="H" selected>H — 30% recovery (recommended)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="shape">Module shape</label>
+                            <select id="shape" class="form-control">
+                                <option value="square">Square</option>
+                                <option value="rounded" selected>Rounded</option>
+                                <option value="dots">Dots</option>
+                                <option value="diamond">Diamond</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="finder-style">Finder style</label>
+                            <select id="finder-style" class="form-control">
+                                <option value="square">Square</option>
+                                <option value="rounded" selected>Rounded</option>
+                                <option value="circle">Circle</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="field-grid">
+                        <div class="form-group">
+                            <label for="gap">Module gap (<span id="gap-value">0.12</span>)</label>
+                            <input id="gap" class="form-control" type="range" min="0" max="0.35" step="0.01" value="0.12">
+                            <span class="field-hint">Fraction of each data module left as background; above 0.2 can hurt decoding.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="module-size">Module size (px)</label>
+                            <input id="module-size" class="form-control" type="number" min="2" max="24" value="8">
+                        </div>
+                        <div class="form-group">
+                            <label for="quiet-zone">Quiet zone (modules)</label>
+                            <input id="quiet-zone" class="form-control" type="number" min="0" max="8" value="4">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="field-grid">
+                        <div class="form-group">
+                            <label for="fg-color">Foreground</label>
+                            <input id="fg-color" class="form-control color-input" type="color" value="#101828">
+                        </div>
+                        <div class="form-group">
+                            <label for="gradient">Gradient</label>
+                            <select id="gradient" class="form-control">
+                                <option value="none" selected>None (solid)</option>
+                                <option value="linear">Linear (left to right)</option>
+                                <option value="vertical">Vertical (top to bottom)</option>
+                                <option value="diagonal">Diagonal</option>
+                                <option value="radial">Radial</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="fg-color-2">Second colour</label>
+                            <input id="fg-color-2" class="form-control color-input" type="color" value="#2f6fed" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label for="bg-color">Background</label>
+                            <input id="bg-color" class="form-control color-input" type="color" value="#ffffff">
+                        </div>
+                        <div class="form-group">
+                            <label for="finder-color">Finder colour (optional)</label>
+                            <input id="finder-color" class="form-control color-input" type="color" value="#101828">
+                        </div>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button id="preset-classic" class="btn btn-secondary" type="button">Classic preset</button>
+                    <button id="preset-brand" class="btn btn-secondary" type="button">Brand gradient preset</button>
+                </div>
+                <p class="status-line" id="status" role="status"></p>
+            </div>
+        </div>
+    
+        <div class="tool-stack">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Art QR preview</h2>
+                    <span class="card-badge" id="size-badge">—</span>
+                </div>
+                <div class="card-body">
+                    <div class="preview-stage">
+                        <img id="preview" alt="Generated art QR code preview" width="400" height="400">
+                    </div>
+                    <div class="button-group">
+                        <button id="download-png" class="btn btn-primary" type="button">Download PNG</button>
+                        <button id="download-json" class="btn btn-secondary" type="button">Download report JSON</button>
+                    </div>
+                    <p class="hint">The quiet zone and all finder, timing and alignment patterns are protected.
+                        Styling is applied only to data modules.</p>
+                </div>
+            </div>
+    
+            <div class="card">
+                <div class="card-header">
+                    <h2>Scannability report</h2>
+                    <span class="card-badge" id="verdict-badge">—</span>
+                </div>
+                <div class="card-body">
+                    <div class="meta-grid" id="meta-grid"></div>
+                    <div id="warnings-box"></div>
+                    <div class="output-label">Report JSON</div>
+                    <div class="code-block">
+                        <button type="button" class="copy-btn" data-copy-target="report-json">Copy</button>
+                        <pre id="report-json">{}</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="{{ "tools/shared/symbolgen/symbolgen-global.js?v=20261231a" | relURL }}"></script>
+<script src="{{ "tools/shared/generator-tool.js?v=20261231a" | relURL }}"></script>

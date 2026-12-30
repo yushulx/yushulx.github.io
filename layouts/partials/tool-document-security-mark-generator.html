@@ -1,0 +1,132 @@
+<div id="document-security-mark-generator-app" class="sgt-app" data-tool="document-security-mark-generator">
+    <div class="sgt-app-header">
+        <span class="sgt-app-name">Document Security Mark Generator</span>
+        <span class="sgt-app-badge">Free · Runs on your device</span>
+    </div>
+
+    <div class="notice-banner" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+        </svg>
+        <div>
+            <strong>Specimen marks only.</strong> Stamps are marked SPECIMEN / NOT VALID and signatures are
+            procedurally invented. Use these images to test seal detection, signature extraction and print
+            resolution — they have no legal effect.
+        </div>
+    </div>
+
+    <div class="tool-grid">
+        <div class="card">
+            <div class="card-header">
+                <h2>Mark settings</h2>
+                <span class="card-badge" id="kind-badge">Stamp</span>
+            </div>
+            <div class="card-body">
+                <div class="tabs" role="tablist" aria-label="Security mark kind" id="kind-tabs">
+                    <button type="button" class="tab" role="tab" data-value="stamp" aria-selected="true">Stamp</button>
+                    <button type="button" class="tab" role="tab" data-value="signature" aria-selected="false">Signature</button>
+                    <button type="button" class="tab" role="tab" data-value="microtext" aria-selected="false">Microtext</button>
+                </div>
+    
+                <div class="kind-panel" data-kind="stamp">
+                    <div class="form-row">
+                        <div class="field-grid">
+                            <div class="form-group"><label for="st-width">Width (mm)</label><input id="st-width" class="form-control" type="number" data-field="widthMm" data-type="num" min="20" max="100" value="44"></div>
+                            <div class="form-group"><label for="st-height">Height (mm)</label><input id="st-height" class="form-control" type="number" data-field="heightMm" data-type="num" min="20" max="100" value="44"></div>
+                            <div class="form-group grow-2"><label for="st-top">Top arc text</label><input id="st-top" class="form-control" type="text" data-field="topText" data-type="str" maxlength="48" value="SYMBOLGEN TEST AUTHORITY"></div>
+                            <div class="form-group grow-2"><label for="st-bottom">Bottom arc text</label><input id="st-bottom" class="form-control" type="text" data-field="bottomText" data-type="str" maxlength="48" value="DOCUMENT CONTROL - SPECIMEN"></div>
+                            <div class="form-group"><label for="st-center">Centre text</label><input id="st-center" class="form-control" type="text" data-field="centerText" data-type="str" maxlength="16" value="SPECIMEN"></div>
+                            <div class="form-group"><label for="st-sub">Centre subtext</label><input id="st-sub" class="form-control" type="text" data-field="centerSub" data-type="str" maxlength="16" value="NOT VALID"></div>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="kind-panel" data-kind="signature" hidden>
+                    <div class="form-row">
+                        <div class="field-grid">
+                            <div class="form-group grow-2"><label for="sig-seed">Seed</label><input id="sig-seed" class="form-control" type="text" data-field="seed" data-type="str" maxlength="48" value="jordan-sample"><span class="field-hint">The same seed always draws the same signature strokes.</span></div>
+                            <div class="form-group"><label for="sig-width">Width (mm)</label><input id="sig-width" class="form-control" type="number" data-field="widthMm" data-type="num" min="30" max="160" value="70"></div>
+                            <div class="form-group"><label for="sig-height">Height (mm)</label><input id="sig-height" class="form-control" type="number" data-field="heightMm" data-type="num" min="10" max="60" value="24"></div>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="kind-panel" data-kind="microtext" hidden>
+                    <div class="form-row">
+                        <div class="form-group grow-2">
+                            <label for="mt-text">Repeated microtext</label>
+                            <input id="mt-text" class="form-control" type="text" data-field="text" data-type="str" maxlength="40" value="SPECIMEN ">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="field-grid">
+                            <div class="form-group"><label for="mt-width">Width (mm)</label><input id="mt-width" class="form-control" type="number" data-field="widthMm" data-type="num" min="40" max="210" value="80"></div>
+                            <div class="form-group"><label for="mt-lines">Lines (1–20)</label><input id="mt-lines" class="form-control" type="number" data-field="lines" data-type="int" min="1" max="20" value="4"></div>
+                            <div class="form-group"><label for="mt-charh">Char height (mm)</label><input id="mt-charh" class="form-control" type="number" data-field="charHeightMm" data-type="num" min="0.15" max="2" step="0.05" value="0.35"></div>
+                            <div class="form-group"><label for="mt-gap">Line gap (mm)</label><input id="mt-gap" class="form-control" type="number" data-field="lineGapMm" data-type="num" min="0.3" max="5" step="0.1" value="1"></div>
+                            <div class="form-group"><label for="mt-margin">Margin (mm)</label><input id="mt-margin" class="form-control" type="number" data-field="marginMm" data-type="num" min="0" max="20" value="4"></div>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="form-row" style="margin-top:1.1rem;">
+                    <div class="field-grid">
+                        <div class="form-group">
+                            <label for="dpi">Raster resolution</label>
+                            <select id="dpi" class="form-control">
+                                <option value="200">200 DPI</option>
+                                <option value="300" selected>300 DPI</option>
+                                <option value="600">600 DPI (microtext)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button id="randomize" class="btn btn-secondary" type="button">Randomize seed</button>
+                </div>
+                <p class="status-line" id="status" role="status"></p>
+            </div>
+        </div>
+    
+        <div class="tool-stack">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Mark preview</h2>
+                    <span class="card-badge" id="size-badge">—</span>
+                </div>
+                <div class="card-body">
+                    <div class="preview-stage">
+                        <img id="preview" alt="Generated document security mark preview" width="400" height="400">
+                    </div>
+                    <div class="button-group">
+                        <button id="download-png" class="btn btn-primary" type="button">Download PNG</button>
+                        <button id="download-pdf" class="btn btn-secondary" type="button">Download PDF</button>
+                        <button id="download-json" class="btn btn-secondary" type="button">Download JSON</button>
+                    </div>
+                    <p class="hint">Microtext is best viewed at 600 DPI; stamps and signatures render cleanly at 300 DPI.
+                        PDF output is vector for all three marks.</p>
+                </div>
+            </div>
+    
+            <div class="card">
+                <div class="card-header">
+                    <h2>Metadata</h2>
+                    <span class="card-badge" id="meta-badge">—</span>
+                </div>
+                <div class="card-body">
+                    <div class="meta-grid" id="meta-grid"></div>
+                    <div class="output-label">Metadata JSON</div>
+                    <div class="code-block">
+                        <button type="button" class="copy-btn" data-copy-target="meta-json">Copy</button>
+                        <pre id="meta-json">{}</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="{{ "tools/shared/symbolgen/symbolgen-global.js?v=20261231a" | relURL }}"></script>
+<script src="{{ "tools/shared/generator-tool.js?v=20261231a" | relURL }}"></script>

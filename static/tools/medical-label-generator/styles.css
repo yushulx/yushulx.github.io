@@ -1,0 +1,10 @@
+@import url("/tools/shared/generator-tool.css?v=20261231b");
+
+/* Medical Label Generator — page-specific tweaks. */.sgt-app .preview-stage canvas {
+    width: 100%;
+    max-width: 680px;
+    height: auto;
+}.sgt-app #parsed-json {
+    max-height: 260px;
+}
+

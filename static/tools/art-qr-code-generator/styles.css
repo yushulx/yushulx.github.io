@@ -1,0 +1,20 @@
+@import url("/tools/shared/generator-tool.css?v=20261231b");
+
+/* Art QR Code Generator — page-specific tweaks. */.sgt-app .color-input {
+    height: 40px;
+    padding: 3px 4px;
+    cursor: pointer;
+}.sgt-app .color-input:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}.sgt-app #gap {
+    padding: 0;
+    height: 34px;
+    accent-color: var(--dy-orange);
+}.sgt-app .preview-stage img {
+    max-width: 420px;
+    max-height: 420px;
+}.sgt-app #report-json {
+    max-height: 320px;
+}
+

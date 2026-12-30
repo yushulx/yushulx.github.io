@@ -1,0 +1,199 @@
+<div id="rail-ticket-generator-app" class="sgt-app" data-tool="rail-ticket-generator">
+    <div class="sgt-app-header">
+        <span class="sgt-app-name">Rail Ticket Generator</span>
+        <span class="sgt-app-badge">Free · Runs on your device</span>
+    </div>
+
+    <div class="notice-banner" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+        </svg>
+        <div>
+            <strong>Specimen ticket data only.</strong> This page produces synthetic UIC 918.3-style test
+            payloads for barcode scanner and parser development. It does not create tickets valid for travel.
+        </div>
+    </div>
+
+    <div class="tool-grid">
+        <div class="card">
+            <div class="card-header">
+                <h2>Ticket fields</h2>
+                <span class="card-badge" id="header-badge">U_HEAD · RCT2</span>
+            </div>
+            <div class="card-body">
+                <div class="form-row">
+                    <div class="field-grid">
+                        <div class="form-group">
+                            <label for="company-code">Company code (4 digits)</label>
+                            <input id="company-code" class="form-control" type="text" maxlength="4" value="0080" inputmode="numeric" autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label for="ticket-key">Ticket key (up to 20 characters)</label>
+                            <input id="ticket-key" class="form-control" type="text" maxlength="20" value="SYMBOLGEN00000000001" autocomplete="off" spellcheck="false">
+                        </div>
+                        <div class="form-group">
+                            <label for="edition-time">Edition time (DDMMYYYYHHMM)</label>
+                            <input id="edition-time" class="form-control" type="text" maxlength="12" value="311220261200" inputmode="numeric" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="field-grid">
+                        <div class="form-group">
+                            <label for="edition-language">Edition language</label>
+                            <input id="edition-language" class="form-control" type="text" maxlength="2" value="de" autocomplete="off" spellcheck="false">
+                        </div>
+                        <div class="form-group">
+                            <label for="second-language">Second language</label>
+                            <input id="second-language" class="form-control" type="text" maxlength="2" value="en" autocomplete="off" spellcheck="false">
+                        </div>
+                        <div class="form-group">
+                            <label>Flags</label>
+                            <div>
+                                <label class="checkbox-row"><input id="flag-international" type="checkbox" checked> International (bit 1)</label>
+                                <label class="checkbox-row"><input id="flag-agent" type="checkbox"> Travel agent (bit 2)</label>
+                                <label class="checkbox-row"><input id="flag-specimen" type="checkbox" checked> Specimen (bit 4)</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="form-row">
+                    <div class="form-group grow-2">
+                        <label>Layout fields (RCT2 grid: line 0–14, column 0–71)</label>
+                        <div class="table-scroll layout-table">
+                            <table class="spec-table" id="layout-table">
+                                <thead>
+                                    <tr>
+                                        <th>Line</th>
+                                        <th>Col</th>
+                                        <th>H</th>
+                                        <th>W</th>
+                                        <th>Fmt</th>
+                                        <th>Text</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><input class="form-control cell-num" type="number" min="0" max="14" value="3" data-layout="line"></td>
+                                        <td><input class="form-control cell-num" type="number" min="0" max="71" value="2" data-layout="column"></td>
+                                        <td><input class="form-control cell-num" type="number" min="1" max="9" value="1" data-layout="height"></td>
+                                        <td><input class="form-control cell-num" type="number" min="1" max="40" value="20" data-layout="width"></td>
+                                        <td><input class="form-control cell-num" type="number" min="0" max="9" value="0" data-layout="format"></td>
+                                        <td><input class="form-control" type="text" maxlength="80" value="Zürich HB" data-layout="text"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><input class="form-control cell-num" type="number" min="0" max="14" value="5" data-layout="line"></td>
+                                        <td><input class="form-control cell-num" type="number" min="0" max="71" value="2" data-layout="column"></td>
+                                        <td><input class="form-control cell-num" type="number" min="1" max="9" value="1" data-layout="height"></td>
+                                        <td><input class="form-control cell-num" type="number" min="1" max="40" value="20" data-layout="width"></td>
+                                        <td><input class="form-control cell-num" type="number" min="0" max="9" value="1" data-layout="format"></td>
+                                        <td><input class="form-control" type="text" maxlength="80" value="ICE 123" data-layout="text"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><input class="form-control cell-num" type="number" min="0" max="14" value="7" data-layout="line"></td>
+                                        <td><input class="form-control cell-num" type="number" min="0" max="71" value="2" data-layout="column"></td>
+                                        <td><input class="form-control cell-num" type="number" min="1" max="9" value="1" data-layout="height"></td>
+                                        <td><input class="form-control cell-num" type="number" min="1" max="40" value="40" data-layout="width"></td>
+                                        <td><input class="form-control cell-num" type="number" min="0" max="9" value="0" data-layout="format"></td>
+                                        <td><input class="form-control" type="text" maxlength="80" value="2026-12-31 12:00" data-layout="text"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><input class="form-control cell-num" type="number" min="0" max="14" value="9" data-layout="line"></td>
+                                        <td><input class="form-control cell-num" type="number" min="0" max="71" value="2" data-layout="column"></td>
+                                        <td><input class="form-control cell-num" type="number" min="1" max="9" value="1" data-layout="height"></td>
+                                        <td><input class="form-control cell-num" type="number" min="1" max="40" value="48" data-layout="width"></td>
+                                        <td><input class="form-control cell-num" type="number" min="0" max="9" value="0" data-layout="format"></td>
+                                        <td><input class="form-control" type="text" maxlength="80" value="1st Class · Coach 7 · Seat 14A" data-layout="text"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <span class="field-hint">Leave text empty to omit a row. Height/width are in grid cells.</span>
+                    </div>
+                </div>
+    
+                <div class="form-row">
+                    <div class="field-grid">
+                        <div class="form-group">
+                            <label for="extra-id">Extra record ID (optional)</label>
+                            <input id="extra-id" class="form-control" type="text" maxlength="6" value="0080VU" autocomplete="off" spellcheck="false">
+                        </div>
+                        <div class="form-group">
+                            <label for="extra-version">Version</label>
+                            <input id="extra-version" class="form-control" type="text" maxlength="2" value="01" inputmode="numeric">
+                        </div>
+                        <div class="form-group">
+                            <label for="extra-data">Data</label>
+                            <input id="extra-data" class="form-control" type="text" maxlength="60" value="VDVKA-DATA" autocomplete="off" spellcheck="false">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="field-grid">
+                        <div class="form-group">
+                            <label for="symbology">Barcode symbology</label>
+                            <select id="symbology" class="form-control">
+                                <option value="azteccode" selected>Aztec Code</option>
+                                <option value="pdf417">PDF417</option>
+                                <option value="qrcode">QR Code</option>
+                                <option value="datamatrix">Data Matrix</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button id="randomize" class="btn btn-primary" type="button">Randomize key</button>
+                    <button id="reset" class="btn btn-secondary" type="button">Restore defaults</button>
+                </div>
+                <p class="status-line" id="status" role="status"></p>
+            </div>
+        </div>
+    
+        <div class="tool-stack">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Ticket preview</h2>
+                    <span class="card-badge" id="size-badge">—</span>
+                </div>
+                <div class="card-body">
+                    <div class="preview-stage">
+                        <canvas id="ticket-canvas" width="1200" height="780" aria-label="Specimen rail ticket preview"></canvas>
+                    </div>
+                    <div class="button-group">
+                        <button id="download-ticket" class="btn btn-primary" type="button">Download ticket PNG</button>
+                        <button id="download-barcode" class="btn btn-secondary" type="button">Download barcode PNG</button>
+                        <button id="download-txt" class="btn btn-secondary" type="button">Download payload TXT</button>
+                        <button id="download-json" class="btn btn-secondary" type="button">Download JSON</button>
+                    </div>
+                    <p class="hint">The canvas lays out the RCT2 fields at their line and column positions and places the barcode beneath them. The payload is a UTF-8 record stream starting with <code>U_HEAD010053...</code>.</p>
+                </div>
+            </div>
+    
+            <div class="card">
+                <div class="card-header">
+                    <h2>Parsed ground truth</h2>
+                    <span class="card-badge" id="record-badge">—</span>
+                </div>
+                <div class="card-body">
+                    <div class="meta-grid" id="meta-grid"></div>
+                    <div class="output-label">Payload</div>
+                    <div class="code-block">
+                        <button type="button" class="copy-btn" data-copy-target="payload-text">Copy</button>
+                        <pre id="payload-text"></pre>
+                    </div>
+                    <div class="output-label">Records &amp; parsed JSON</div>
+                    <div class="code-block">
+                        <button type="button" class="copy-btn" data-copy-target="parsed-json">Copy</button>
+                        <pre id="parsed-json">{}</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="{{ "tools/shared/symbolgen/symbolgen-global.js?v=20261231a" | relURL }}"></script>
+<script src="{{ "tools/shared/generator-tool.js?v=20261231a" | relURL }}"></script>

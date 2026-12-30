@@ -1,0 +1,20 @@
+@import url("/tools/shared/generator-tool.css?v=20261231b");
+
+/* OMR Answer Sheet Generator — page-specific layout tweaks. */.sgt-app .preview-stage img {
+    max-height: 540px;
+    width: auto;
+}.sgt-app #truth-table tbody tr td:first-child {
+    white-space: nowrap;
+}.sgt-app #truth-table tbody tr td:last-child {
+    min-width: 88px;
+}.sgt-app .table-scroll {
+    max-height: 320px;
+    overflow: auto;
+    border: 1px solid var(--dy-gray-200);
+    border-radius: var(--radius-sm);
+}.sgt-app .table-scroll .spec-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+

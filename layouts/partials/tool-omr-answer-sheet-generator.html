@@ -1,0 +1,189 @@
+<div id="omr-answer-sheet-generator-app" class="sgt-app" data-tool="omr-answer-sheet-generator">
+    <div class="sgt-app-header">
+        <span class="sgt-app-name">OMR Answer Sheet Generator</span>
+        <span class="sgt-app-badge">Free · Runs on your device</span>
+    </div>
+
+    <div class="notice-banner" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+        </svg>
+        <div>
+            <strong>Test sheets only.</strong> The answer key and filled bubbles are generated from a seed or
+            typed by you. Use the exported JSON as ground truth when checking an OMR reader or a synthetic
+            degradation pipeline.
+        </div>
+    </div>
+
+    <div class="tool-grid">
+        <div class="card">
+            <div class="card-header">
+                <h2>Sheet settings</h2>
+                <span class="card-badge" id="sheet-badge">A4 · 20 questions</span>
+            </div>
+            <div class="card-body">
+                <div class="form-row">
+                    <div class="form-group grow-2">
+                        <label for="title">Sheet title</label>
+                        <input id="title" class="form-control" type="text" value="OMR ANSWER SHEET"
+                            maxlength="60" autocomplete="off">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="field-grid">
+                        <div class="form-group">
+                            <label for="questions">Questions (1–200)</label>
+                            <input id="questions" class="form-control" type="number" min="1" max="200"
+                                value="20" inputmode="numeric">
+                        </div>
+                        <div class="form-group">
+                            <label for="options">Options per question</label>
+                            <select id="options" class="form-control">
+                                <option value="2">2 (A–B)</option>
+                                <option value="3">3 (A–C)</option>
+                                <option value="4" selected>4 (A–D)</option>
+                                <option value="5">5 (A–E)</option>
+                                <option value="6">6 (A–F)</option>
+                                <option value="7">7 (A–G)</option>
+                                <option value="8">8 (A–H)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="columns">Columns</label>
+                            <select id="columns" class="form-control">
+                                <option value="1">1 column</option>
+                                <option value="2" selected>2 columns</option>
+                                <option value="3">3 columns</option>
+                                <option value="4">4 columns</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="field-grid">
+                        <div class="form-group">
+                            <label for="page">Page size</label>
+                            <select id="page" class="form-control">
+                                <option value="a4" selected>A4 — 210 × 297 mm</option>
+                                <option value="letter">US Letter — 215.9 × 279.4 mm</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="bubble-shape">Bubble shape</label>
+                            <select id="bubble-shape" class="form-control">
+                                <option value="circle" selected>Circle</option>
+                                <option value="rect">Rectangle</option>
+                                <option value="ellipse">Ellipse</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="seed">Seed</label>
+                            <input id="seed" class="form-control" type="text" value="omr-demo"
+                                maxlength="40" autocomplete="off" spellcheck="false">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row" id="custom-size-row" hidden>
+                    <div class="field-pair">
+                        <div class="form-group">
+                            <label for="width-mm">Width (mm)</label>
+                            <input id="width-mm" class="form-control" type="number" min="80" max="420"
+                                value="210" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="height-mm">Height (mm)</label>
+                            <input id="height-mm" class="form-control" type="number" min="80" max="594"
+                                value="297" inputmode="decimal">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="field-grid">
+                        <div class="form-group">
+                            <label for="partial-ratio">Partial fill ratio</label>
+                            <input id="partial-ratio" class="form-control" type="number" min="0.1" max="0.9"
+                                step="0.05" value="0.45" inputmode="decimal">
+                            <span class="field-hint">Applied to questions in the partial state (0.1–0.9).</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="dpi">Raster resolution</label>
+                            <select id="dpi" class="form-control">
+                                <option value="150" selected>150 DPI (fast preview)</option>
+                                <option value="300">300 DPI (print quality)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group grow-2">
+                        <label for="answers">Student answers (optional)</label>
+                        <textarea id="answers" class="form-control" rows="2" spellcheck="false"
+                            placeholder="1:A, 2:C, 5:B — leave blank for seeded simulated answers"></textarea>
+                        <span class="field-hint">Comma or newline separated <code>question:option</code> pairs. Questions listed here are marked as provided.</span>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button id="randomize" class="btn btn-primary" type="button">Randomize seed</button>
+                    <button id="reset" class="btn btn-secondary" type="button">Reset answers</button>
+                </div>
+                <p class="status-line" id="status" role="status"></p>
+            </div>
+        </div>
+    
+        <div class="tool-stack">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Sheet preview</h2>
+                    <span class="card-badge" id="size-badge">—</span>
+                </div>
+                <div class="card-body">
+                    <div class="preview-stage">
+                        <img id="preview" alt="Generated OMR answer sheet preview" width="600" height="848">
+                    </div>
+                    <div class="button-group">
+                        <button id="download-png" class="btn btn-primary" type="button">Download PNG</button>
+                        <button id="download-pdf" class="btn btn-secondary" type="button">Download PDF</button>
+                        <button id="download-json" class="btn btn-secondary" type="button">Download truth JSON</button>
+                    </div>
+                    <p class="hint">
+                        The sheet uses anchor squares in the four corners and timing marks down both sides.
+                        Printed at 100% scale, the anchor pitch is reported in millimetres in the truth JSON.
+                    </p>
+                </div>
+            </div>
+    
+            <div class="card">
+                <div class="card-header">
+                    <h2>Ground truth</h2>
+                    <span class="card-badge" id="truth-badge">—</span>
+                </div>
+                <div class="card-body">
+                    <div class="meta-grid" id="meta-grid"></div>
+                    <div class="table-scroll">
+                        <table class="spec-table" id="truth-table">
+                            <thead>
+                                <tr>
+                                    <th>Question</th>
+                                    <th>Key</th>
+                                    <th>Marked</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="code-block">
+                        <button type="button" class="copy-btn" data-copy-target="truth-json">Copy</button>
+                        <pre id="truth-json">{"questions": []}</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="{{ "tools/shared/symbolgen/symbolgen-global.js?v=20261231a" | relURL }}"></script>
+<script src="{{ "tools/shared/generator-tool.js?v=20261231a" | relURL }}"></script>

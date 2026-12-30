@@ -7,6 +7,7 @@ description: "Scan documents in your browser using your camera or photos. Automa
 summary: "A free browser-based document scanner with multi-page capture, automatic edge detection, perspective correction, and PDF, PNG, or long-image export. Runs entirely on your device."
 keywords: ["free document scanner", "online document scanner", "scan to PDF", "multi-page document scanner", "camera document scanner", "perspective correction", "browser scanner", "no upload"]
 tags: ["document", "tool"]
+tool_category: "Scanning & OCR"
 weight: 10
 featured: true
 app: "document-scanner"

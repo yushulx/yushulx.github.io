@@ -1,10 +1,19 @@
 {{- $page := .page }}
-<article class="project-card tool-card">
+{{- $slug := $page.File.ContentBaseName }}
+{{- $cat := $page.Params.tool_category | default "Other" }}
+{{- $keywords := printf "%s %s %s %s %s %s" $page.Title $cat (delimit ($page.Params.keywords | default (slice)) " ") (delimit ($page.Params.features | default (slice)) " ") $page.Description ($page.Params.summary | default "") | lower }}
+<article class="project-card tool-card" id="{{ $slug }}" data-slug="{{ $slug }}" data-category="{{ $cat | urlize }}" data-title="{{ $page.Title }}" data-keywords="{{ $keywords }}">
+    <button class="tool-fav" type="button" data-slug="{{ $slug }}" aria-pressed="false" aria-label="Add {{ $page.Title }} to favorites" title="Add to favorites">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+            <path d="M12 3.8l2.55 5.17 5.7.83-4.12 4.02.97 5.68L12 16.82l-5.1 2.68.97-5.68L3.75 9.8l5.7-.83z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        </svg>
+    </button>
     {{- with $page.Params.cover.image }}
-    <a class="project-card-cover" href="{{ $page.RelPermalink }}" aria-label="{{ $page.Title }}">
-        <img src="{{ . }}" alt="{{ $page.Params.cover.alt | default $page.Title }}" loading="lazy" decoding="async">
+    <a class="project-card-cover" href="{{ $page.RelPermalink }}" aria-label="{{ $page.Title }}" tabindex="-1">
+        <img src="{{ . }}" alt="{{ $page.Params.cover.alt | default $page.Title }}" width="1200" height="630" loading="lazy" decoding="async">
     </a>
     {{- end }}
+    <p class="tool-card-cat">{{ $cat }}</p>
     <h2><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h2>
     <p class="project-summary">{{ $page.Description }}</p>
     {{- with $page.Params.features }}

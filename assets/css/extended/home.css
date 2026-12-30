@@ -1,8 +1,8 @@
 /* ---------- Home page: compact hero + dense grids ---------- */
 
 body.home-page {
-    --main-width: 1000px;
-    --nav-width: 1000px;
+    --main-width: 1120px;
+    --nav-width: 1120px;
 }
 
 .home-page .main {
