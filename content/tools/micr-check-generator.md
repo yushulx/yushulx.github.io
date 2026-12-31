@@ -2,20 +2,20 @@
 title: "Free Online MICR Check Generator (E-13B & CMC-7)"
 date: 2026-12-30
 lastmod: 2026-12-30
-description: "Generate synthetic MICR check images in E-13B or CMC-7 with routing, account and check numbers, ABA validation, 300 DPI PNG, PDF and metadata JSON."
-summary: "A free browser-based MICR check generator that renders synthetic check test documents in E-13B or CMC-7 with validated ABA routing numbers, PNG/PDF export and structured MICR metadata."
+description: "Generate synthetic MICR check images in E-13B or CMC-7 with routing, account and check numbers, ABA validation, 300 DPI PNG and metadata JSON."
+summary: "A free browser-based MICR check generator that renders synthetic check test documents in E-13B or CMC-7 with validated ABA routing numbers, PNG export and structured MICR metadata."
 keywords: ["MICR check generator", "E-13B generator", "CMC-7 generator", "MICR line generator", "ABA routing number validator", "check test data", "synthetic check image", "MICR OCR testing"]
 tags: ["document", "tool"]
 tool_category: "Documents & Forms"
 weight: 50
 app: "micr-check-generator"
-app_version: "20261231a"
+app_version: "20261231b"
 hide_from_home: true
-features: ["E-13B & CMC-7", "ABA routing check", "PNG & PDF"]
+features: ["E-13B & CMC-7", "ABA routing check", "PNG & JSON"]
 cover:
   image: "/images/tools/micr-check-generator-preview.jpg"
   alt: "Free Online MICR Check Generator (E-13B & CMC-7) screen showing the MICR Check Generator preview"
-  caption: "A free browser-based MICR check generator that renders synthetic check test documents in E-13B or CMC-7 with validated ABA routing numbers, PNG/PDF export and structured MICR metadata."
+  caption: "A free browser-based MICR check generator that renders synthetic check test documents in E-13B or CMC-7 with validated ABA routing numbers, PNG export and structured MICR metadata."
 tool_hint: 'Tip: Choose E-13B or CMC-7, click <strong>Randomize</strong> for a valid routing number, or type your own and watch the ABA check-digit status update live.'
 howto_name: "How to generate a MICR check test document"
 howto_time: "PT1M"
@@ -29,7 +29,7 @@ howto:
   - name: "Verify the routing number"
     text: "The ABA check-digit status shows whether the routing number is valid; Randomize generates a compliant number for you."
   - name: "Download the check"
-    text: "Save the check as a 300 DPI PNG or vector PDF, and copy the metadata JSON with the exact MICR line."
+    text: "Save the check as a 300 DPI PNG, and copy the metadata JSON with the exact MICR line."
 faqs:
   - q: "Are these real checks?"
     a: "No. Every document is clearly marked SPECIMEN and is intended only for testing MICR reading, OCR, and document-capture pipelines."
@@ -38,11 +38,11 @@ faqs:
   - q: "Does the tool validate routing numbers?"
     a: "Yes. For E-13B the page checks the nine-digit ABA routing number with its weighted check digit and reports validity in the metadata."
   - q: "What resolution is the output?"
-    a: "The PNG renders at 300 DPI by default for print-quality MICR testing, and the vector PDF keeps the line sharp at any size."
+    a: "The PNG renders at 300 DPI by default for print-quality MICR testing."
 ---
 
 {{< tldr >}}
-This is a **free online MICR check generator** for synthetic bank check test data. It renders **E-13B** and **CMC-7** MICR lines with routing, account, and check numbers, optional amount, payee, and memo fields, validates the ABA routing check digit, and exports a 300 DPI **PNG**, a vector **PDF**, and **metadata JSON**. Synthetic documents only; everything runs locally in your browser.
+This is a **free online MICR check generator** for synthetic bank check test data. It renders **E-13B** and **CMC-7** MICR lines with routing, account, and check numbers, optional amount, payee, and memo fields, validates the ABA routing check digit, and exports a 300 DPI **PNG** and **metadata JSON**. Synthetic documents only; everything runs locally in your browser.
 {{< /tldr >}}
 
 ## What this MICR check generator does
@@ -58,4 +58,4 @@ The metadata JSON records the standard, the exact MICR line, the routing, accoun
 1. **Pick a MICR standard.** Select E-13B (North America) or CMC-7 (much of Europe and Latin America).
 2. **Fill in the check details.** Enter routing, account and check numbers plus optional amount, currency, date, bank name, payee and memo fields.
 3. **Verify the routing number.** The ABA check-digit status shows whether the routing number is valid; Randomize generates a compliant number for you.
-4. **Download the check.** Save the check as a 300 DPI PNG or vector PDF, and copy the metadata JSON with the exact MICR line.
+4. **Download the check.** Save the check as a 300 DPI PNG, and copy the metadata JSON with the exact MICR line.

@@ -21,7 +21,7 @@
         [
             'title', 'questions', 'options', 'columns', 'page', 'bubble-shape', 'seed',
             'width-mm', 'height-mm', 'partial-ratio', 'dpi', 'answers',
-            'randomize', 'reset', 'download-png', 'download-pdf', 'download-json',
+            'randomize', 'reset', 'download-png', 'download-json',
             'preview', 'status', 'sheet-badge', 'size-badge', 'truth-badge',
             'meta-grid', 'truth-table', 'truth-json', 'custom-size-row'
         ].forEach(function (id) {
@@ -182,10 +182,6 @@
         els.downloadPng.addEventListener('click', function () {
             if (!last) return;
             T.downloadBytes(T.timestampName('omr-answer-sheet', 'png'), last.result.png, 'image/png');
-        });
-        els.downloadPdf.addEventListener('click', function () {
-            if (!last) return;
-            T.downloadBytes(T.timestampName('omr-answer-sheet', 'pdf'), last.result.pdf, 'application/pdf');
         });
         els.downloadJson.addEventListener('click', function () {
             if (!last) return;

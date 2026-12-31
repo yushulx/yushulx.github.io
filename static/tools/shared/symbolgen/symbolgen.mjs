@@ -176,7 +176,6 @@ export class SymbolGen {
     try {
       const result = JSON.parse(wasm.template_meta(template, req));
       result.png = wasm.template_png(template, req);
-      result.pdf = wasm.template_pdf(template, req);
       return result;
     } catch (e) {
       throw toError(e);
@@ -188,7 +187,6 @@ export class SymbolGen {
     try {
       const result = JSON.parse(wasm.mark_meta(kind, req));
       result.png = wasm.mark_png(kind, req);
-      result.pdf = wasm.mark_pdf(kind, req);
       return result;
     } catch (e) {
       throw toError(e);

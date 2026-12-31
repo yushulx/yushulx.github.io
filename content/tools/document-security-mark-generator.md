@@ -2,20 +2,20 @@
 title: "Free Online Document Security Mark Generator (Stamp, Signature, Microtext)"
 date: 2026-12-30
 lastmod: 2026-12-30
-description: "Generate specimen document security marks - curved-text stamps, seeded signatures and microtext lines - as PNG, vector PDF or metadata JSON."
-summary: "A free browser-based generator for specimen document security marks: circular and elliptical stamps with arc text, deterministic seeded signatures, and microtext lines, with PNG, PDF and JSON output."
+description: "Generate specimen document security marks - curved-text stamps, seeded signatures and microtext lines - as PNG or metadata JSON."
+summary: "A free browser-based generator for specimen document security marks: circular and elliptical stamps with arc text, deterministic seeded signatures, and microtext lines, with PNG and JSON output."
 keywords: ["stamp generator", "signature generator", "microtext generator", "document security mark", "specimen stamp image", "synthetic signature", "print resolution test", "seal detection test"]
 tags: ["document", "tool"]
 tool_category: "Documents & Forms"
 weight: 120
 app: "document-security-mark-generator"
-app_version: "20261231a"
+app_version: "20261231b"
 hide_from_home: true
-features: ["Stamp / signature / microtext", "300-600 DPI", "PNG & PDF"]
+features: ["Stamp / signature / microtext", "300-600 DPI", "PNG & JSON"]
 cover:
   image: "/images/tools/document-security-mark-generator-preview.jpg"
   alt: "Free Online Document Security Mark Generator (Stamp, Signature, Microtext) screen showing the Document Security Mark Generator preview"
-  caption: "A free browser-based generator for specimen document security marks: circular and elliptical stamps with arc text, deterministic seeded signatures, and microtext lines, with PNG, PDF and JSON output."
+  caption: "A free browser-based generator for specimen document security marks: circular and elliptical stamps with arc text, deterministic seeded signatures, and microtext lines, with PNG and JSON output."
 tool_hint: 'Tip: Switch between <strong>Stamp</strong>, <strong>Signature</strong>, and <strong>Microtext</strong>, edit the text or seed, and choose 600 DPI to test microtext legibility.'
 howto_name: "How to generate a document security mark"
 howto_time: "PT1M"
@@ -28,8 +28,8 @@ howto:
     text: "Adjust the stamp legends, colours, and sizes, the signature seed or dimensions, or the microtext content, line count, and character height."
   - name: "Preview the mark"
     text: "The preview renders the mark at 300 DPI (or 600 DPI for microtext) with a size badge."
-  - name: "Download PNG, PDF or JSON"
-    text: "Save the mark as PNG or vector PDF, and download metadata JSON with the exact fields and dimensions."
+  - name: "Download PNG or JSON"
+    text: "Download metadata JSON with the exact fields and dimensions."
 faqs:
   - q: "Are these official stamps or signatures?"
     a: "No. Stamps are marked SPECIMEN / NOT VALID and signatures are procedurally generated from a seed. They have no legal effect."
@@ -42,7 +42,7 @@ faqs:
 ---
 
 {{< tldr >}}
-This is a **free online document security mark generator** for authentication and print-resolution tests. Produce an official-style **circular or elliptical stamp** with curved legends, centre text, and stars, a deterministic **seeded signature**, or anti-counterfeit **microtext** lines, and download each as **PNG**, vector **PDF**, or **metadata JSON**. Specimen marks only; everything runs locally in your browser.
+This is a **free online document security mark generator** for authentication and print-resolution tests. Produce an official-style **circular or elliptical stamp** with curved legends, centre text, and stars, a deterministic **seeded signature**, or anti-counterfeit **microtext** lines, and download each as **PNG** or **metadata JSON**. Specimen marks only; everything runs locally in your browser.
 {{< /tldr >}}
 
 ## What this document security mark generator does
@@ -58,4 +58,4 @@ Stamps, signatures, and microtext at 300 to 600 DPI are useful for testing seal 
 1. **Choose a mark type.** Select Stamp for a circular or elliptical seal, Signature for a seeded cursive signature, or Microtext for fine security lines.
 2. **Edit the fields.** Adjust the stamp legends, colours, and sizes, the signature seed or dimensions, or the microtext content, line count, and character height.
 3. **Preview the mark.** The preview renders the mark at 300 DPI (or 600 DPI for microtext) with a size badge.
-4. **Download PNG, PDF or JSON.** Save the mark as PNG or vector PDF, and download metadata JSON with the exact fields and dimensions.
+4. **Download PNG or JSON.** Download metadata JSON with the exact fields and dimensions.

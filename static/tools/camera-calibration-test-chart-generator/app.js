@@ -27,7 +27,7 @@
         checkerboard: 'innerCorners lists the top-left corner of every inner square junction in millimetres; squareMm is the printed square edge.',
         dots: 'centers lists each circular dot centre in millimetres; spacingMm is the distance between dot centres.',
         charuco: 'markers lists every 4x4 marker with its id, origin and corner coordinates; the board uses the symbolgen-4x4-50 dictionary.',
-        sfr: 'The slanted edge is rotated by angleDeg against a neutral background; measure the edge spread function from the PNG or PDF.',
+        sfr: 'The slanted edge is rotated by angleDeg against a neutral background; measure the edge spread function from the PNG.',
         grayscale: 'The wedge steps run from 0 to 100% in equal increments; the 24 colour patches follow a standard X-Rite-style arrangement.',
         distortion_grid: 'intersections lists every grid crossing in millimetres; compare detected positions against these ideal points.',
         quality_card: 'cells lists each tile with its contrast and module size so you can correlate verifier or scanner output with the intended condition.'
@@ -42,7 +42,7 @@
     function cacheElements() {
         [
             'chart-tabs', 'dpi', 'reset-chart', 'status', 'chart-badge', 'size-badge', 'meta-badge',
-            'preview', 'download-png', 'download-pdf', 'download-json', 'meta-grid', 'meta-json', 'chart-hint'
+            'preview', 'download-png', 'download-json', 'meta-grid', 'meta-json', 'chart-hint'
         ].forEach(function (id) {
             els[id.replace(/-([a-z])/g, function (_, c) { return c.toUpperCase(); })] = document.getElementById(id);
         });
@@ -183,10 +183,6 @@
         els.downloadPng.addEventListener('click', function () {
             if (!last) return;
             T.downloadBytes(T.timestampName('chart-' + last.kind, 'png'), last.result.png, 'image/png');
-        });
-        els.downloadPdf.addEventListener('click', function () {
-            if (!last) return;
-            T.downloadBytes(T.timestampName('chart-' + last.kind, 'pdf'), last.result.pdf, 'application/pdf');
         });
         els.downloadJson.addEventListener('click', function () {
             if (!last) return;

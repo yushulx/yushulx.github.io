@@ -25,7 +25,7 @@
     function cacheElements() {
         FIELD_IDS.concat([
             'dpi', 'randomize', 'reset', 'preview', 'status', 'micr-badge', 'size-badge',
-            'valid-badge', 'download-png', 'download-pdf', 'download-json', 'meta-grid',
+            'valid-badge', 'download-png', 'download-json', 'meta-grid',
             'micr-line', 'meta-json', 'routing-hint'
         ]).forEach(function (id) {
             els[id.replace(/-([a-z])/g, function (_, c) { return c.toUpperCase(); })] = document.getElementById(id);
@@ -170,10 +170,6 @@
         els.downloadPng.addEventListener('click', function () {
             if (!last) return;
             T.downloadBytes(T.timestampName('micr-check', 'png'), last.result.png, 'image/png');
-        });
-        els.downloadPdf.addEventListener('click', function () {
-            if (!last) return;
-            T.downloadBytes(T.timestampName('micr-check', 'pdf'), last.result.pdf, 'application/pdf');
         });
         els.downloadJson.addEventListener('click', function () {
             if (!last) return;

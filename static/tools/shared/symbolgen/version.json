@@ -1,6 +1,6 @@
 {
   "engine": "symbolgen",
-  "version": "0.2.3",
-  "wasmSha256": "9c2e09d1d0d29e57321f7904a58d9dfc66695dfa6d3a6d07533ea248117a0107",
-  "wasmBytes": 1488528
+  "version": "0.3.0",
+  "wasmSha256": "94c750fa409e7811513ed578fbe676c09fde2d524a5896123599d3ac61f5306f",
+  "wasmBytes": 1476548
 }

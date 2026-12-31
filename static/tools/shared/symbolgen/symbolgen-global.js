@@ -11,7 +11,7 @@
  *   </script>
  *
  * The script loads `symbolgen_glue.js` and `symbolgen_bg.wasm` synchronously from the same
- * directory as this file. Query string parameters such as `?v=0.2.3` are forwarded to both
+ * directory as this file. Query string parameters such as `?v=0.3.0` are forwarded to both
  * requests.
  */
 (function () {
@@ -216,7 +216,6 @@
     try {
       var result = JSON.parse(bindings.template_meta(template, req));
       result.png = bindings.template_png(template, req);
-      result.pdf = bindings.template_pdf(template, req);
       return result;
     } catch (e) {
       throw toError(e);
@@ -228,7 +227,6 @@
     try {
       var result = JSON.parse(bindings.mark_meta(kind, req));
       result.png = bindings.mark_png(kind, req);
-      result.pdf = bindings.mark_pdf(kind, req);
       return result;
     } catch (e) {
       throw toError(e);

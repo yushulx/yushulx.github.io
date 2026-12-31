@@ -21,7 +21,7 @@
     function cacheElements() {
         [
             'kind-tabs', 'kind-badge', 'dpi', 'randomize', 'status', 'preview', 'size-badge',
-            'download-png', 'download-pdf', 'download-json', 'truth-badge', 'meta-grid', 'meta-json'
+            'download-png', 'download-json', 'truth-badge', 'meta-grid', 'meta-json'
         ].forEach(function (id) {
             els[id.replace(/-([a-z])/g, function (_, c) { return c.toUpperCase(); })] = document.getElementById(id);
         });
@@ -209,10 +209,6 @@
         els.downloadPng.addEventListener('click', function () {
             if (!last) return;
             T.downloadBytes(T.timestampName('ocr-' + last.kind, 'png'), last.result.png, 'image/png');
-        });
-        els.downloadPdf.addEventListener('click', function () {
-            if (!last) return;
-            T.downloadBytes(T.timestampName('ocr-' + last.kind, 'pdf'), last.result.pdf, 'application/pdf');
         });
         els.downloadJson.addEventListener('click', function () {
             if (!last) return;
