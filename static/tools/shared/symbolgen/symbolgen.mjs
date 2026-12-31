@@ -13,9 +13,30 @@ function toError(e) {
   return new Error(String(e));
 }
 
+/**
+ * Serialises a request for the wasm layer. `bytes` may be given as a Uint8Array (or any
+ * ArrayBuffer view / ArrayBuffer) and is converted to the plain JSON array the engine expects,
+ * so binary QR payloads do not have to be materialised by the caller.
+ */
+function toJson(request) {
+  if (!request || typeof request !== 'object' || request.bytes == null || Array.isArray(request.bytes)) {
+    return JSON.stringify(request);
+  }
+  const b = request.bytes;
+  let list;
+  if (b instanceof ArrayBuffer) {
+    list = Array.from(new Uint8Array(b));
+  } else if (ArrayBuffer.isView(b)) {
+    list = Array.from(new Uint8Array(b.buffer, b.byteOffset, b.byteLength));
+  } else {
+    list = b;
+  }
+  return JSON.stringify(Object.assign({}, request, { bytes: list }));
+}
+
 function withRender(request, renderOptions) {
   const merged = Object.assign({}, request, renderOptions || {});
-  return JSON.stringify(merged);
+  return toJson(merged);
 }
 
 export class SymbolGenSymbol {
@@ -27,7 +48,7 @@ export class SymbolGenSymbol {
   structure() {
     if (this.freed) throw new Error('Symbol handle has been freed');
     try {
-      return JSON.parse(wasm.encode_json(JSON.stringify(this.request)));
+      return JSON.parse(wasm.encode_json(toJson(this.request)));
     } catch (e) {
       throw toError(e);
     }
@@ -104,7 +125,7 @@ export class SymbolGen {
 
   toPng(request) {
     try {
-      return wasm.render_png(JSON.stringify(request));
+      return wasm.render_png(toJson(request));
     } catch (e) {
       throw toError(e);
     }
@@ -112,7 +133,7 @@ export class SymbolGen {
 
   toRgba(request) {
     try {
-      return wasm.render_rgba(JSON.stringify(request));
+      return wasm.render_rgba(toJson(request));
     } catch (e) {
       throw toError(e);
     }
@@ -120,7 +141,7 @@ export class SymbolGen {
 
   toSvg(request) {
     try {
-      return wasm.render_svg(JSON.stringify(request));
+      return wasm.render_svg(toJson(request));
     } catch (e) {
       throw toError(e);
     }
@@ -128,7 +149,7 @@ export class SymbolGen {
 
   matrix(request) {
     try {
-      const m = wasm.module_matrix(JSON.stringify(request));
+      const m = wasm.module_matrix(toJson(request));
       return { width: m.width, height: m.height, modules: m.modules };
     } catch (e) {
       throw toError(e);

@@ -11,7 +11,7 @@
  *   </script>
  *
  * The script loads `symbolgen_glue.js` and `symbolgen_bg.wasm` synchronously from the same
- * directory as this file. Query string parameters such as `?v=0.3.0` are forwarded to both
+ * directory as this file. Query string parameters such as `?v=0.4.0` are forwarded to both
  * requests.
  */
 (function () {
@@ -81,6 +81,25 @@
   function requestJson(request) {
     if (!request || typeof request !== 'object') {
       throw new Error('SymbolGen: a request object is required');
+    }
+    if (request.bytes != null && !Array.isArray(request.bytes)) {
+      var b = request.bytes;
+      var list;
+      if (typeof ArrayBuffer !== 'undefined' && b instanceof ArrayBuffer) {
+        list = Array.prototype.slice.call(new Uint8Array(b));
+      } else if (typeof ArrayBuffer !== 'undefined' && ArrayBuffer.isView && ArrayBuffer.isView(b)) {
+        list = Array.prototype.slice.call(new Uint8Array(b.buffer, b.byteOffset, b.byteLength));
+      } else {
+        list = b;
+      }
+      var copy = {};
+      for (var k in request) {
+        if (Object.prototype.hasOwnProperty.call(request, k)) {
+          copy[k] = request[k];
+        }
+      }
+      copy.bytes = list;
+      return JSON.stringify(copy);
     }
     return JSON.stringify(request);
   }

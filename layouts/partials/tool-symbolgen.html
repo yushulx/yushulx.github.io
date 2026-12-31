@@ -1,0 +1,131 @@
+<div id="symbolgen-app" class="sgt-app sgx-app" data-tool="symbolgen">
+    <div class="sgt-app-header">
+        <span class="sgt-app-name">SymbolGen Generator</span>
+        <span class="sgt-app-badge">102 live samples · Runs on your device</span>
+    </div>
+
+    <div class="sgx-hero">
+        <div class="sgx-hero-copy">
+            <strong>Every image SymbolGen generates, live in your browser.</strong>
+            <span>62 barcode and 2D code samples (incl. a version-40 Dense QR), 12 structured payloads (MRZ, GS1, AAMVA, EMV...), 12 document
+                templates, 14 marks and test charts (receipts, stamps, MICR, OMR...), and Art QR. Pick any
+                sample or hit <strong>Random sample</strong> to explore all 102.</span>
+        </div>
+        <div class="sgx-hero-actions">
+            <button id="sgx-random" class="btn btn-primary sgx-random" type="button"
+                title="Pick a random sample (keyboard: R)">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 3 21 3 21 8" />
+                    <line x1="4" y1="20" x2="21" y2="3" />
+                    <polyline points="21 16 21 21 16 21" />
+                    <line x1="15" y1="15" x2="21" y2="21" />
+                    <line x1="4" y1="4" x2="9" y2="9" />
+                </svg>
+                <span>Random sample</span>
+                <kbd>R</kbd>
+            </button>
+        </div>
+    </div>
+
+    <div class="sgx-types" id="sgx-types" role="group" aria-label="Filter by generator family"></div>
+
+    <div class="sgx-showcase" id="sgx-showcase">
+        <div class="card sgx-stage-card">
+            <div class="sgx-stage-head">
+                <span class="sgx-counter" id="sgx-counter">01 / 102</span>
+                <div class="sgx-stage-nav">
+                    <button id="sgx-prev" class="sgx-icon-btn" type="button" aria-label="Previous sample"
+                        title="Previous sample">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="15 18 9 12 15 6" />
+                        </svg>
+                    </button>
+                    <button id="sgx-next" class="sgx-icon-btn" type="button" aria-label="Next sample"
+                        title="Next sample">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="preview-stage sgx-preview-stage">
+                <img id="sgx-preview" alt="Generated SymbolGen sample" width="450" height="450" decoding="async">
+                <p class="sgx-load-error" id="sgx-error" hidden></p>
+            </div>
+            <div class="sgx-stage-foot">
+                <span class="sgx-pill" id="sgx-category">Document Template</span>
+                <span class="sgx-foot-meta" id="sgx-geometry">—</span>
+                <span class="sgx-foot-meta" id="sgx-output">—</span>
+            </div>
+        </div>
+
+        <div class="card sgx-info-card">
+            <div class="sgx-info-body">
+                <div class="sgx-info-head">
+                    <div class="sgx-title-wrap">
+                        <h2 id="sgx-name">MRZ Passport Page</h2>
+                        <code class="sgx-code-pill" id="sgx-id">mrz_passport_page</code>
+                    </div>
+                    <span class="sgx-aim" id="sgx-aim">150 DPI preview</span>
+                </div>
+                <p class="sgx-desc" id="sgx-desc"></p>
+
+                <div class="sgx-block">
+                    <div class="sgx-block-head">
+                        <span id="sgx-payload-label">Request fields</span>
+                        <button type="button" class="sgx-copy" data-copy-target="sgx-payload">Copy</button>
+                    </div>
+                    <pre class="sgx-pre" id="sgx-payload"></pre>
+                </div>
+
+                <div class="sgx-block">
+                    <div class="sgx-block-head">
+                        <span>JavaScript SDK</span>
+                        <button type="button" class="sgx-copy" data-copy-target="sgx-snippet">Copy</button>
+                    </div>
+                    <pre class="sgx-pre sgx-pre-code" id="sgx-snippet"></pre>
+                </div>
+
+                <div class="sgx-actions">
+                    <button id="sgx-download-png" class="btn btn-primary" type="button">Download PNG</button>
+                    <button id="sgx-download-svg" class="btn btn-secondary" type="button">Download SVG</button>
+                </div>
+                <p class="status-line" id="sgx-status" role="status"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card sgx-gallery">
+        <div class="sgx-gallery-body">
+            <div class="sgx-gallery-head">
+                <div>
+                    <h2>Browse all 102 samples</h2>
+                    <p>Click any card to preview it live. Use the family tabs above, the symbology filters below,
+                        or search by name.</p>
+                </div>
+                <div class="sgx-search">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" aria-hidden="true">
+                        <circle cx="10.5" cy="10.5" r="6.5" />
+                        <line x1="15.4" y1="15.4" x2="20" y2="20" />
+                    </svg>
+                    <label class="sr-only" for="sgx-search">Search samples</label>
+                    <input id="sgx-search" type="search" placeholder="Search samples…" autocomplete="off"
+                        spellcheck="false">
+                    <button type="button" class="sgx-search-clear" id="sgx-search-clear" aria-label="Clear search"
+                        hidden>&times;</button>
+                </div>
+            </div>
+            <div class="sgx-chips" id="sgx-chips" role="group" aria-label="Filter symbologies by family"></div>
+            <p class="sgx-result" id="sgx-result" aria-live="polite">102 samples</p>
+            <div class="sgx-grid" id="sgx-grid"></div>
+            <p class="sgx-empty" id="sgx-empty" hidden>No sample matches your filter. <button type="button"
+                    class="sgx-linkbtn" id="sgx-reset">Clear filters</button></p>
+        </div>
+    </div>
+</div>
+<script src="{{ "tools/shared/symbolgen/symbolgen-global.js?v=0.4.0" | relURL }}"></script>
+<script src="{{ "tools/shared/generator-tool.js?v=20261231b" | relURL }}"></script>
