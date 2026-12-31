@@ -10,6 +10,7 @@ tags: ["document", "tool"]
 tool_category: "Scanning & OCR"
 weight: 10
 featured: true
+hide_from_home: true
 app: "document-scanner"
 features: ["Camera scan", "Multi-page PDF", "Runs on-device"]
 cover:

@@ -2,15 +2,14 @@
 title: "SymbolGen — Barcode, MRZ, Label, Receipt & Stamp Generator"
 date: 2026-12-31
 lastmod: 2026-12-31
-description: "Explore 102 live samples of the SymbolGen WebAssembly SDK: 62 barcode and 2D code samples (all 61 symbologies plus a Dense QR), 12 structured payloads (MRZ, GS1, AAMVA, EMV...), 12 labels, cards and document templates, 14 MICR, OMR, receipt, stamp and calibration marks, and Art QR — all rendered locally in your browser."
+description: "Generate 102 live samples of barcodes, Dense QR, MRZ passport pages, GS1 labels, boarding passes, receipts, stamps and Art QR in your browser — no uploads, no install."
 summary: "A free browser-based SymbolGen generator covering 102 live samples: barcodes and 2D codes, MRZ and other structured payloads, shipping labels, boarding passes, ID cards, receipts, stamps, MICR checks, OMR sheets, calibration charts and Art QR. Hit Random sample to switch, inspect the code, and download PNG or SVG."
 keywords: ["SymbolGen", "barcode generator", "QR code generator", "MRZ generator", "passport MRZ page", "GS1 label generator", "UDI label generator", "AAMVA ID card generator", "boarding pass generator", "tax stamp generator", "receipt generator", "stamp generator", "MICR check generator", "OMR answer sheet generator", "camera calibration chart generator", "Art QR code generator", "WebAssembly", "document image generator"]
 tags: ["developer", "tool"]
 tool_category: "Developer Tools"
-weight: 55
+weight: 10
 app: "symbolgen"
 app_version: "20261231f"
-hide_from_home: true
 features: ["102 live samples", "5 generator families", "PNG & SVG export"]
 cover:
   image: "/images/tools/symbolgen-preview.jpg"
